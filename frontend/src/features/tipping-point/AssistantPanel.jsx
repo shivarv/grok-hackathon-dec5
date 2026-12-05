@@ -6,7 +6,7 @@ import { MockNotice } from "./shared.jsx";
 
 const EXAMPLES = [
   "Which bridges should we invest in with $2 million?",
-  "What happens if our budget is reduced by 30%?",
+  "Reduce the budget by 30%.",
   "Why should we prioritize this bridge?",
   "Generate a funding justification for the recommended projects.",
 ];
@@ -26,11 +26,12 @@ export default function AssistantPanel() {
   const send = async (text) => {
     const message = text.trim();
     if (!message || busy) return;
+    const history = messages.filter((m) => !m.error).map(({ role, content }) => ({ role, content }));
     setMessages((m) => [...m, { role: "user", content: message }]);
     setInput("");
     setBusy(true);
     try {
-      const res = await tpApi.chat(message);
+      const res = await tpApi.chat(message, history);
       setIsMock(res.is_mock);
       setMessages((m) => [...m, { role: "assistant", content: res.reply }]);
     } catch (e) {

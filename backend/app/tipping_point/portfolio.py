@@ -1,11 +1,11 @@
-"""Portfolio service: joins bridges + risk provider + financial engine."""
+"""Portfolio service: joins bridges + prediction module + financial engine."""
 from __future__ import annotations
 
 from functools import lru_cache
 
+from app.tipping_point import integrations
 from app.tipping_point.data import get_bridge_dao
 from app.tipping_point.financial import estimate_cost
-from app.tipping_point.providers.risk import get_risk_provider
 
 ELEVATED_RISK = 0.5
 SCOUR_CRITICAL_CODES = {"0", "1", "2", "3"}  # NBI Item 113
@@ -31,7 +31,8 @@ def _mandatory_reason(bridge) -> str | None:
 def candidates(years: int = 5, effectiveness: float = 0.5) -> tuple[dict, ...]:
     dao = get_bridge_dao()
     bridges = dao.bridges()
-    probs = get_risk_provider().predict_risk(list(bridges.index), years)
+    predictions = integrations.prediction().predict_all_bridges(years=years)
+    probs = {str(p["bridge_id"]): integrations.probability_of(p) for p in predictions}
     rows = []
     for bid, b in bridges.iterrows():
         p = probs.get(bid)
@@ -62,7 +63,7 @@ def candidates(years: int = 5, effectiveness: float = 0.5) -> tuple[dict, ...]:
 def summary(years: int = 5, effectiveness: float = 0.5) -> dict:
     rows = candidates(years, effectiveness)
     favorable = [r for r in rows if not r["mandatory"] and (r.get("expected_net_benefit") or 0) > 0]
-    provider = get_risk_provider()
+    model = integrations.prediction()
     return {
         "total_bridges": len(rows),
         "good": sum(r["condition"] == "G" for r in rows),
@@ -76,6 +77,6 @@ def summary(years: int = 5, effectiveness: float = 0.5) -> dict:
         "total_net_benefit": round(sum(r["expected_net_benefit"] for r in favorable), 2),
         "horizon_years": years,
         "assumed_effectiveness": effectiveness,
-        "risk_model": provider.name,
-        "risk_is_mock": provider.is_mock,
+        "risk_model": integrations.module_name(model),
+        "risk_is_mock": integrations.is_mock(model),
     }

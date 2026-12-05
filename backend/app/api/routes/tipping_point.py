@@ -3,12 +3,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from app.tipping_point import audit, portfolio
+from app.tipping_point import audit, integrations, portfolio
 from app.tipping_point.data import get_bridge_dao
 from app.tipping_point.financial import estimate_cost
 from app.tipping_point.optimizer import optimize_budget
-from app.tipping_point.providers.agent import get_agent
-from app.tipping_point.providers.risk import get_risk_provider
 
 router = APIRouter(prefix="/tp", tags=["tipping-point"])
 
@@ -41,8 +39,9 @@ def bridge_cost(
 ):
     if get_bridge_dao().get_bridge(bridge_id) is None:
         raise HTTPException(404, f"Unknown bridge {bridge_id}")
-    provider = get_risk_provider()
-    model_p = provider.predict_risk([bridge_id], years).get(bridge_id)
+    model = integrations.prediction()
+    prediction = model.predict_risk(bridge_id, years=years)
+    model_p = integrations.probability_of(prediction)
     p = risk_probability if risk_probability is not None else model_p
     if p is None:
         raise HTTPException(422, "No deterioration probability for this bridge (already Poor?). Pass risk_probability to override.")
@@ -52,7 +51,13 @@ def bridge_cost(
         preventive_cost_override=preventive_cost,
         rehabilitation_cost_override=rehabilitation_cost,
     )
-    return {**result, "model_probability": model_p, "risk_model": provider.name, "risk_is_mock": provider.is_mock}
+    return {
+        **result,
+        "model_probability": model_p,
+        "prediction": prediction,
+        "risk_model": integrations.module_name(model),
+        "risk_is_mock": integrations.is_mock(model),
+    }
 
 
 @router.get("/bridges/{bridge_id}/history")
@@ -83,18 +88,46 @@ def optimize(req: OptimizeRequest):
 
 
 @router.get("/backtest")
-def backtest(years: int = Years):
-    return get_risk_provider().get_backtest(years)
+def backtest(
+    cutoff_year: int = Query(2015, ge=1997, le=2024),
+    end_year: int = Query(2025, ge=1998, le=2025),
+    top_k: int = Query(20, ge=1, le=200),
+):
+    if end_year <= cutoff_year:
+        raise HTTPException(422, "end_year must be after cutoff_year")
+    model = integrations.prediction()
+    result = model.run_backtest(cutoff_year=cutoff_year, end_year=end_year, top_k=top_k)
+    return {"is_mock": integrations.is_mock(model), "model": integrations.module_name(model), **result}
+
+
+@router.get("/trend")
+def condition_trend():
+    """Bridges per FHWA condition class per year (real NBI history)."""
+    hist = get_bridge_dao().history()
+    trend = (
+        hist[hist["NBI_YEAR"] >= 1997]
+        .groupby(["NBI_YEAR", "CONDITION"]).size().unstack(fill_value=0)
+        .reindex(columns=["G", "F", "P"], fill_value=0)
+    )
+    return [{"year": int(y), "good": int(r["G"]), "fair": int(r["F"]), "poor": int(r["P"])} for y, r in trend.iterrows()]
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
 
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    history: list[ChatMessage] = []
 
 
 @router.post("/chat")
 def chat(req: ChatRequest):
-    agent = get_agent()
-    return {"reply": agent.run_agent(req.message), "agent": agent.name, "is_mock": agent.is_mock}
+    agent = integrations.agent()
+    history = [m.model_dump() for m in req.history]
+    reply = agent.run_agent(req.message, conversation_history=history)
+    return {"reply": reply, "agent": integrations.module_name(agent), "is_mock": integrations.is_mock(agent)}
 
 
 class AuditRequest(BaseModel):

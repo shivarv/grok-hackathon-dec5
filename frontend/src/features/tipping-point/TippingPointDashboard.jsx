@@ -61,7 +61,7 @@ export default function TippingPointDashboard() {
             <CostOfWaitingSection key={`${years}-${eff}`} bridges={bridges} bridgeId={bridgeId} onSelectBridge={setBridgeId} years={years} effectiveness={eff} />
           )}
           {section === "planner" && <InvestmentPlannerSection years={years} effectiveness={eff} onSelectBridge={openBridge} />}
-          {section === "backtest" && <BacktestSection years={years} />}
+          {section === "backtest" && <BacktestSection />}
           {section === "assistant" && <AssistantPanel />}
         </div>
       )}

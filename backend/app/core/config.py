@@ -17,10 +17,9 @@ class Settings(BaseSettings):
 
     # Tipping Point (bridges track)
     bridge_data_dir: str = str(Path(__file__).resolve().parents[2] / "data" / "bridges")
-    # Python module paths for Person 2's model (predict_risk/get_backtest) and
-    # Person 1's agent (run_agent). Empty = use the labeled mocks.
-    risk_provider: str = ""
-    agent_provider: str = ""
+    # Module paths for teammates' code. Defaults are the labeled mocks.
+    prediction_module: str = "app.tipping_point.mocks.prediction"  # Person 2
+    agent_module: str = "app.tipping_point.mocks.agent"  # Person 1
     audit_log_path: str = str(Path(__file__).resolve().parents[2] / "data" / "audit_log.jsonl")
 
     @field_validator("database_url")
