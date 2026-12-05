@@ -129,7 +129,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
 
   return (
     <div className="flex flex-col gap-6">
-    {browseOpen && <RiskExplorerSection bridges={bridges} onSelectBridge={choose} selectedKey={bridgeId} onClose={bridgeId ? () => setBrowseOpen(false) : undefined} />}
+    {browseOpen && bridgeId && <RiskExplorerSection bridges={bridges} onSelectBridge={choose} selectedKey={bridgeId} onClose={bridgeId ? () => setBrowseOpen(false) : undefined} />}
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_1fr]">
       {/* Controls */}
       <Card className="h-fit">
@@ -137,13 +137,15 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
         <CardBody className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
             <Select label="Bridge" options={[{ value: "", label: "Select a bridge…" }, ...options]} value={bridgeId || ""} onChange={choose} />
+            {bridgeId && (
             <button
               onClick={() => setBrowseOpen((o) => !o)}
               className="inline-flex items-center gap-1.5 self-start rounded-lg px-1 text-xs font-semibold text-primary hover:underline"
             >
               <Icon name="layers" className="h-3.5 w-3.5" />
-              {browseOpen ? "Hide bridge list" : "Browse all bridges"}
+              {browseOpen && bridgeId ? "Hide bridge list" : "Browse all bridges"}
             </button>
+            )}
             {recentOthers.length > 0 && (
               <div className="mt-1">
                 <p className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted">
@@ -184,7 +186,9 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
 
       {/* Results */}
       <div className="flex min-w-0 flex-col gap-6">
-        {!bridgeId && <Card><CardBody className="py-12 text-center text-muted">Pick a bridge to see the cost of doing nothing.</CardBody></Card>}
+        {!bridgeId && (
+          <RiskExplorerSection bridges={bridges} onSelectBridge={choose} title="Pick a bridge to see the cost of doing nothing" compact />
+        )}
         {reviewOnly && (
           <>
             <Card>

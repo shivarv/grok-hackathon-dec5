@@ -15,8 +15,18 @@ const CLUSTER_OPTIONS = [
   { value: "Western MA", label: "Western MA" },
 ];
 
+const COMPACT_COLUMNS = ["bridge_id", "town", "facility", "condition", "risk_probability", "expected_net_benefit"];
+
 /** Searchable, filterable bridge list. Embedded in Cost of waiting as the bridge browser. */
-export default function RiskExplorerSection({ bridges, onSelectBridge, selectedKey, onClose, pageSize = 10 }) {
+export default function RiskExplorerSection({
+  bridges,
+  onSelectBridge,
+  selectedKey,
+  onClose,
+  pageSize = 10,
+  title = "Browse all bridges",
+  compact = false, // fewer columns, for narrow containers
+}) {
   const [condition, setCondition] = useState("all");
   const [cluster, setCluster] = useState("all");
   const [minRisk, setMinRisk] = useState(0);
@@ -36,7 +46,7 @@ export default function RiskExplorerSection({ bridges, onSelectBridge, selectedK
   return (
     <Card>
       <CardHeader
-        title="Browse all bridges"
+        title={title}
         description={`${rows.length} of ${bridges.length} bridges. Click one to analyze it.`}
         action={
           onClose && (
@@ -47,7 +57,7 @@ export default function RiskExplorerSection({ bridges, onSelectBridge, selectedK
         }
       />
       <CardBody className="flex flex-col gap-4">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className={compact ? "grid grid-cols-1 gap-4 sm:grid-cols-2" : "grid grid-cols-1 gap-4 md:grid-cols-4"}>
           <Input label="Search" placeholder="Town, road, bridge ID…" value={query} onChange={(e) => setQuery(e.target.value)} />
           <Select label="Condition" options={CONDITION_OPTIONS} value={condition} onChange={setCondition} />
           <Select label="Region" options={CLUSTER_OPTIONS} value={cluster} onChange={setCluster} />
@@ -60,7 +70,7 @@ export default function RiskExplorerSection({ bridges, onSelectBridge, selectedK
           initialSort={{ key: "risk_probability", dir: "desc" }}
           pageSize={pageSize}
           selectedKey={selectedKey}
-          columns={[
+          columns={(compact ? (cols) => cols.filter((c) => COMPACT_COLUMNS.includes(c.key)) : (cols) => cols)([
             { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
             { key: "town", label: "Location", render: (r) => <Location town={r.town} /> },
             { key: "facility", label: "Carries", className: "max-w-48 truncate" },
@@ -70,9 +80,9 @@ export default function RiskExplorerSection({ bridges, onSelectBridge, selectedK
             { key: "expected_waiting_cost", label: "Cost of waiting", align: "right", render: (r) => money(r.expected_waiting_cost) },
             { key: "expected_net_benefit", label: "Net benefit", align: "right", render: (r) => <span className={(r.expected_net_benefit ?? 0) < 0 ? "text-danger" : ""}>{money(r.expected_net_benefit)}</span> },
             { key: "traffic_detour_exposure", label: "Detour exposure", align: "right", render: (r) => num(r.traffic_detour_exposure) },
-          ]}
+          ])}
         />
-        <p className="text-xs text-muted">Detour exposure = average daily traffic × detour km: a disruption indicator, not a measured closure cost.</p>
+        {!compact && <p className="text-xs text-muted">Detour exposure = average daily traffic × detour km: a disruption indicator, not a measured closure cost.</p>}
       </CardBody>
     </Card>
   );
