@@ -82,9 +82,10 @@ export default function OverviewSection({ summary, bridges, onSelectBridge }) {
           label="Total bridges"
           value={num(summary.total_bridges)}
           icon="bridge"
-          hint={segment ? "Click to show all" : "Showing all bridges"}
+          hint="Every bridge in the inventory"
+          active={!segment}
           onClick={() => setSegment(null)}
-          actionHint={segment ? "Show everything" : "No filter applied"}
+          actionHint={segment ? "Click to show all" : "Showing all bridges"}
         />
         <StatCard
           label="Elevated risk"

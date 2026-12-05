@@ -6,9 +6,9 @@ const tones = {
     text: "text-foreground",
     bar: "from-slate-400 to-slate-300",
     chip: "bg-slate-100 text-slate-600",
-    solid: "bg-slate-700 text-white",
-    hover: "hover:border-slate-300",
-    active: "border-slate-400 bg-gradient-to-br from-slate-100 via-white to-white shadow-lg",
+    solid: "bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-[0_8px_20px_-8px_rgb(37_99_235/0.6)]",
+    hover: "hover:border-sky-300",
+    active: "border-sky-400 bg-gradient-to-br from-sky-50 via-white to-white shadow-[0_12px_30px_-12px_rgb(37_99_235/0.4)]",
   },
   primary: {
     text: "text-primary",
@@ -70,7 +70,7 @@ export default function StatCard({ label, value, hint, tone = "neutral", icon, c
     >
       {!clickable && <span className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", t.bar)} />}
       <div className="flex items-start justify-between gap-3">
-        <p className={cn("text-[11px] font-semibold uppercase tracking-wider", active ? t.text : "text-muted")}>{label}</p>
+        <p className={cn("text-[11px] font-semibold uppercase tracking-wider", active ? (tone === "neutral" ? "text-sky-700" : t.text) : "text-muted")}>{label}</p>
         {icon && (
           <span
             className={cn(
@@ -88,7 +88,7 @@ export default function StatCard({ label, value, hint, tone = "neutral", icon, c
         <p
           className={cn(
             "mt-2 flex items-center gap-1 text-[11px] font-semibold transition-colors",
-            active ? t.text : "text-slate-400 group-hover:text-slate-600",
+            active ? (tone === "neutral" ? "text-sky-700" : t.text) : "text-slate-400 group-hover:text-slate-600",
           )}
         >
           {active && <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} />}
