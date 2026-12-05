@@ -32,56 +32,58 @@ function Pagination({ page, pages, total, size, sizes, onPage, onSize }) {
   const from = total ? (page - 1) * size + 1 : 0;
   const to = Math.min(page * size, total);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 bg-gradient-to-b from-white to-slate-50/80 px-4 py-2.5">
-      <p className="text-xs text-muted">
+    <div className="grid grid-cols-1 items-center gap-3 border-t border-border/70 bg-gradient-to-b from-white to-slate-50/80 px-4 py-2.5 sm:grid-cols-[1fr_auto_1fr]">
+      <div className="flex justify-center sm:justify-start">
+          <label className="flex items-center gap-1.5 text-xs text-muted">
+            Rows
+            <span className="relative">
+              <select
+                value={size}
+                onChange={(e) => onSize(Number(e.target.value))}
+                className="h-8 appearance-none rounded-lg border border-border bg-surface pl-2.5 pr-7 text-xs font-medium text-foreground transition hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                {sizes.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-primary" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </label>
+      </div>
+      <div className="flex justify-center">
+          <nav className="flex items-center gap-1" aria-label="Pagination">
+            <button className={cn(pageBtn, "text-muted hover:bg-primary-soft hover:text-primary")} disabled={page === 1} onClick={() => onPage(page - 1)} aria-label="Previous page">
+              ‹
+            </button>
+            {pageList(page, pages).map((p) =>
+              typeof p === "string" ? (
+                <span key={p} className="px-1 text-sm text-slate-400">
+                  …
+                </span>
+              ) : (
+                <button
+                  key={p}
+                  onClick={() => onPage(p)}
+                  aria-current={p === page ? "page" : undefined}
+                  className={cn(pageBtn, p === page ? "bg-brand text-white shadow-glow" : "text-slate-600 hover:bg-primary-soft hover:text-primary")}
+                >
+                  {p}
+                </button>
+              ),
+            )}
+            <button className={cn(pageBtn, "text-muted hover:bg-primary-soft hover:text-primary")} disabled={page === pages} onClick={() => onPage(page + 1)} aria-label="Next page">
+              ›
+            </button>
+          </nav>
+      </div>
+      <p className="text-center text-xs text-muted sm:text-right">
         Showing <span className="font-semibold text-foreground">{from}–{to}</span> of{" "}
         <span className="font-semibold text-foreground">{total.toLocaleString()}</span>
       </p>
-      <div className="flex items-center gap-3">
-        <label className="flex items-center gap-1.5 text-xs text-muted">
-          Rows
-          <span className="relative">
-            <select
-              value={size}
-              onChange={(e) => onSize(Number(e.target.value))}
-              className="h-8 appearance-none rounded-lg border border-border bg-surface pl-2.5 pr-7 text-xs font-medium text-foreground transition hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              {sizes.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </select>
-            <svg viewBox="0 0 24 24" className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-primary" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </span>
-        </label>
-        <nav className="flex items-center gap-1" aria-label="Pagination">
-          <button className={cn(pageBtn, "text-muted hover:bg-primary-soft hover:text-primary")} disabled={page === 1} onClick={() => onPage(page - 1)} aria-label="Previous page">
-            ‹
-          </button>
-          {pageList(page, pages).map((p) =>
-            typeof p === "string" ? (
-              <span key={p} className="px-1 text-sm text-slate-400">
-                …
-              </span>
-            ) : (
-              <button
-                key={p}
-                onClick={() => onPage(p)}
-                aria-current={p === page ? "page" : undefined}
-                className={cn(pageBtn, p === page ? "bg-brand text-white shadow-glow" : "text-slate-600 hover:bg-primary-soft hover:text-primary")}
-              >
-                {p}
-              </button>
-            ),
-          )}
-          <button className={cn(pageBtn, "text-muted hover:bg-primary-soft hover:text-primary")} disabled={page === pages} onClick={() => onPage(page + 1)} aria-label="Next page">
-            ›
-          </button>
-        </nav>
-      </div>
     </div>
   );
 }
