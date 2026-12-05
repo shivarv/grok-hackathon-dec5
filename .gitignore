@@ -15,3 +15,7 @@ dist/
 # os / editor
 .DS_Store
 .idea/
+
+# local backend env and hackathon data
+backend/.venv/
+backend/data/
