@@ -10,6 +10,8 @@ export const tpApi = {
   backtest: ({ cutoffYear, endYear, topK }) =>
     request("/tp/backtest", { params: { cutoff_year: cutoffYear, end_year: endYear, top_k: topK } }),
   trend: () => request("/tp/trend"),
+  map: ({ budget, effectiveness, planYears = 5, maxYears = 10 }) =>
+    request("/tp/map", { params: { budget, effectiveness, plan_years: planYears, max_years: maxYears } }),
   chat: (message, history) => request("/tp/chat", { method: "POST", body: { message, history } }),
   addAudit: (body) => request("/tp/audit", { method: "POST", body }),
   audit: () => request("/tp/audit"),

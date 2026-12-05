@@ -154,6 +154,57 @@
   }
 }
 
+/* Leaflet face markers: no default white box */
+.tp-face {
+  background: transparent;
+  border: 0;
+}
+.tp-face:hover > div {
+  transform: scale(1.15);
+}
+/* Ring that pulses out of a face whose state changed this year */
+.tp-pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 3px solid var(--pulse);
+  animation: tp-pulse 1s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes tp-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.tp-face-changed > div {
+  animation: tp-pop 0.45s ease-out;
+}
+@keyframes tp-pop {
+  50% {
+    transform: scale(1.35);
+  }
+}
+.leaflet-container {
+  font-family: inherit;
+}
+/* Bridge info box on the map */
+.tp-popup .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgb(15 23 42 / 0.35);
+}
+.tp-popup .leaflet-popup-content {
+  margin: 12px 14px;
+}
+/* Mute the OSM basemap so the colored faces stand out */
+.tp-map .leaflet-tile-pane {
+  filter: grayscale(0.85) brightness(1.06) contrast(0.92);
+}
+
 @layer base {
   body {
     @apply bg-page text-foreground font-sans antialiased;
