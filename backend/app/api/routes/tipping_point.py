@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from app.tipping_point import audit, integrations, portfolio
+from app.tipping_point import audit, integrations, map_view, portfolio
 from app.tipping_point.data import get_bridge_dao
 from app.tipping_point.financial import estimate_cost
 from app.tipping_point.optimizer import optimize_budget
@@ -98,6 +98,17 @@ def backtest(
     model = integrations.prediction()
     result = model.run_backtest(cutoff_year=cutoff_year, end_year=end_year, top_k=top_k)
     return {"is_mock": integrations.is_mock(model), "model": integrations.module_name(model), **result}
+
+
+@router.get("/map")
+def bridge_map(
+    budget: float = Query(2_000_000, ge=0, le=50_000_000),
+    effectiveness: float = Effectiveness,
+    plan_years: int = Query(5, ge=1, le=20),
+    max_years: int = Query(10, ge=1, le=20),
+):
+    """Per-bridge risk for 0..max_years under do-nothing and act-now (budget) scenarios."""
+    return map_view.build_map(budget, effectiveness, plan_years, max_years)
 
 
 @router.get("/trend")

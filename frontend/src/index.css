@@ -154,6 +154,22 @@
   }
 }
 
+/* Leaflet face markers: no default white box */
+.tp-face {
+  background: transparent;
+  border: 0;
+}
+.tp-face:hover > div {
+  transform: scale(1.15);
+}
+.leaflet-container {
+  font-family: inherit;
+}
+/* Mute the OSM basemap so the colored faces stand out */
+.tp-map .leaflet-tile-pane {
+  filter: grayscale(0.85) brightness(1.06) contrast(0.92);
+}
+
 @layer base {
   body {
     @apply bg-page text-foreground font-sans antialiased;
