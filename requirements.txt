@@ -1,0 +1,2 @@
+# Dependencies for the Vercel Python function in api/ (not the Docker backend).
+fastapi==0.115.6
