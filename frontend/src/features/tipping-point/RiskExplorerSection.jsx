@@ -1,0 +1,66 @@
+import { useMemo, useState } from "react";
+import { Card, CardBody, CardHeader, DataTable, Input, Select, Slider } from "../../components/ui";
+import { money, num, pct } from "../../lib/format.js";
+import { ConditionBadge, RiskBadge, shortId } from "./shared.jsx";
+
+const CONDITION_OPTIONS = [
+  { value: "all", label: "All conditions" },
+  { value: "G", label: "Good" },
+  { value: "F", label: "Fair" },
+  { value: "P", label: "Poor" },
+];
+const CLUSTER_OPTIONS = [
+  { value: "all", label: "All regions" },
+  { value: "Greater Boston", label: "Greater Boston" },
+  { value: "Western MA", label: "Western MA" },
+];
+
+export default function RiskExplorerSection({ bridges, onSelectBridge }) {
+  const [condition, setCondition] = useState("all");
+  const [cluster, setCluster] = useState("all");
+  const [minRisk, setMinRisk] = useState(0);
+  const [query, setQuery] = useState("");
+
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return bridges.filter(
+      (b) =>
+        (condition === "all" || b.condition === condition) &&
+        (cluster === "all" || b.cluster === cluster) &&
+        (minRisk === 0 || (b.risk_probability ?? -1) >= minRisk) &&
+        (!q || [b.bridge_id, b.town, b.facility, b.feature].some((v) => v?.toLowerCase().includes(q))),
+    );
+  }, [bridges, condition, cluster, minRisk, query]);
+
+  return (
+    <Card>
+      <CardHeader title="Bridge risk explorer" description={`${rows.length} of ${bridges.length} bridges. Click a row for details.`} />
+      <CardBody className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <Input label="Search" placeholder="Town, road, bridge ID…" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Select label="Condition" options={CONDITION_OPTIONS} value={condition} onChange={setCondition} />
+          <Select label="Region" options={CLUSTER_OPTIONS} value={cluster} onChange={setCluster} />
+          <Slider label="Minimum risk" value={minRisk} onChange={setMinRisk} min={0} max={0.9} step={0.05} format={(v) => pct(v)} />
+        </div>
+        <DataTable
+          rows={rows}
+          rowKey={(r) => r.bridge_id}
+          onRowClick={(r) => onSelectBridge(r.bridge_id)}
+          initialSort={{ key: "risk_probability", dir: "desc" }}
+          columns={[
+            { key: "bridge_id", label: "Bridge", render: (r) => <span className="font-medium">{shortId(r.bridge_id)}</span> },
+            { key: "town", label: "Town" },
+            { key: "facility", label: "Carries", className: "max-w-48 truncate" },
+            { key: "condition", label: "Condition", render: (r) => <ConditionBadge code={r.condition} /> },
+            { key: "risk_probability", label: "Risk", align: "right", render: (r) => (r.mandatory && r.condition === "P" ? <span className="text-xs text-poor">Review</span> : <RiskBadge p={r.risk_probability} />) },
+            { key: "preventive_cost", label: "Preventive", align: "right", render: (r) => money(r.preventive_cost) },
+            { key: "expected_waiting_cost", label: "Cost of waiting", align: "right", render: (r) => money(r.expected_waiting_cost) },
+            { key: "expected_net_benefit", label: "Net benefit", align: "right", render: (r) => <span className={(r.expected_net_benefit ?? 0) < 0 ? "text-danger" : ""}>{money(r.expected_net_benefit)}</span> },
+            { key: "traffic_detour_exposure", label: "Detour exposure", align: "right", render: (r) => num(r.traffic_detour_exposure) },
+          ]}
+        />
+        <p className="text-xs text-muted">Detour exposure = average daily traffic × detour km: a disruption indicator, not a measured closure cost.</p>
+      </CardBody>
+    </Card>
+  );
+}

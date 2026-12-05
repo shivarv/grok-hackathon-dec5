@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -13,6 +14,14 @@ class Settings(BaseSettings):
     api_prefix: str = "/api"
     database_url: str = "postgresql+psycopg://app:app@localhost:5432/app"
     cors_origins: str = "http://localhost:5173"
+
+    # Tipping Point (bridges track)
+    bridge_data_dir: str = str(Path(__file__).resolve().parents[2] / "data" / "bridges")
+    # Python module paths for Person 2's model (predict_risk/get_backtest) and
+    # Person 1's agent (run_agent). Empty = use the labeled mocks.
+    risk_provider: str = ""
+    agent_provider: str = ""
+    audit_log_path: str = str(Path(__file__).resolve().parents[2] / "data" / "audit_log.jsonl")
 
     @field_validator("database_url")
     @classmethod

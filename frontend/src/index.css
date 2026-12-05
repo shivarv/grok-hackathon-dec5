@@ -18,6 +18,14 @@
   --color-success: #16a34a;
   --color-success-soft: #f0fdf4;
 
+  /* Bridge condition (FHWA good / fair / poor) */
+  --color-good: #15803d;
+  --color-good-soft: #dcfce7;
+  --color-fair: #b45309;
+  --color-fair-soft: #fef3c7;
+  --color-poor: #b91c1c;
+  --color-poor-soft: #fee2e2;
+
   --color-surface: #ffffff;
   --color-background: #f8fafc;
   --color-border: #e2e8f0;

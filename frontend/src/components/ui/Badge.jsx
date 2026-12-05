@@ -5,6 +5,10 @@ const variants = {
   primary: "bg-primary-soft text-primary",
   success: "bg-success-soft text-success",
   danger: "bg-danger-soft text-danger",
+  good: "bg-good-soft text-good",
+  fair: "bg-fair-soft text-fair",
+  poor: "bg-poor-soft text-poor",
+  warning: "bg-fair-soft text-fair",
 };
 
 export default function Badge({ variant = "neutral", className, children }) {

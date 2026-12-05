@@ -1,0 +1,70 @@
+import { useState } from "react";
+import { tpApi } from "../../api/tippingPointApi.js";
+import { Select, Slider, Tabs } from "../../components/ui";
+import { useAsync, useDebounced } from "../../hooks/useAsync.js";
+import { pct } from "../../lib/format.js";
+import AssistantPanel from "./AssistantPanel.jsx";
+import BacktestSection from "./BacktestSection.jsx";
+import CostOfWaitingSection from "./CostOfWaitingSection.jsx";
+import InvestmentPlannerSection from "./InvestmentPlannerSection.jsx";
+import OverviewSection from "./OverviewSection.jsx";
+import RiskExplorerSection from "./RiskExplorerSection.jsx";
+import { LoadError, Loading, MockNotice } from "./shared.jsx";
+
+const SECTIONS = [
+  { value: "overview", label: "Overview" },
+  { value: "explorer", label: "Risk explorer" },
+  { value: "cost", label: "Cost of waiting" },
+  { value: "planner", label: "Investment planner" },
+  { value: "backtest", label: "Backtesting" },
+  { value: "assistant", label: "Grok assistant" },
+];
+
+const HORIZONS = [1, 2, 3, 5, 7, 10].map((y) => ({ value: String(y), label: `${y}-year horizon` }));
+
+export default function TippingPointDashboard() {
+  const [section, setSection] = useState("overview");
+  const [years, setYears] = useState(5);
+  const [effectiveness, setEffectiveness] = useState(0.5);
+  const [bridgeId, setBridgeId] = useState(null);
+  const eff = useDebounced(effectiveness);
+
+  const data = useAsync(() => Promise.all([tpApi.summary(years, eff), tpApi.bridges(years, eff)]), [years, eff]);
+  const [summary, bridges] = data.data || [];
+
+  const openBridge = (id) => {
+    setBridgeId(id);
+    setSection("cost");
+  };
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="overflow-x-auto">
+          <Tabs options={SECTIONS} value={section} onChange={setSection} />
+        </div>
+        <div className="grid grid-cols-2 gap-4 lg:w-[28rem]">
+          <Select options={HORIZONS} value={String(years)} onChange={(v) => setYears(Number(v))} aria-label="Prediction horizon" />
+          <Slider label="Effectiveness" value={effectiveness} onChange={setEffectiveness} min={0} max={1} step={0.05} format={(v) => pct(v)} />
+        </div>
+      </div>
+
+      {summary?.risk_is_mock && <MockNotice what={`risk probabilities from "${summary.risk_model}". Costs use real 2026 MassDOT bids and NBI data.`} />}
+      {data.error && <LoadError error={data.error} onRetry={data.reload} />}
+      {!data.data && data.loading && <Loading />}
+
+      {summary && bridges && (
+        <div className={data.loading ? "opacity-60 transition-opacity" : ""}>
+          {section === "overview" && <OverviewSection summary={summary} bridges={bridges} onSelectBridge={openBridge} />}
+          {section === "explorer" && <RiskExplorerSection bridges={bridges} onSelectBridge={openBridge} />}
+          {section === "cost" && (
+            <CostOfWaitingSection key={`${years}-${eff}`} bridges={bridges} bridgeId={bridgeId} onSelectBridge={setBridgeId} years={years} effectiveness={eff} />
+          )}
+          {section === "planner" && <InvestmentPlannerSection years={years} effectiveness={eff} onSelectBridge={openBridge} />}
+          {section === "backtest" && <BacktestSection years={years} />}
+          {section === "assistant" && <AssistantPanel />}
+        </div>
+      )}
+    </div>
+  );
+}

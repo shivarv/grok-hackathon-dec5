@@ -15,3 +15,4 @@ dist/
 # os / editor
 .DS_Store
 .idea/
+backend/data/audit_log.jsonl
