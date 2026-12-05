@@ -31,12 +31,12 @@ export function BridgeLink({ id, onOpen }) {
         onOpen(id);
       }}
       title="Open bridge analysis"
-      className="group/link inline-flex items-center gap-1 rounded font-semibold text-blue-600 underline-offset-4 transition-colors hover:text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className="group/link inline-flex items-center gap-2 rounded font-semibold text-blue-600 underline-offset-4 transition-colors hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
     >
-      {shortId(id)}
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" />
-      </svg>
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-600 ring-1 ring-blue-100 transition-colors group-hover/link:bg-blue-600 group-hover/link:text-white">
+        <Icon name="bridge" className="h-4 w-4" strokeWidth={1.8} />
+      </span>
+      <span className="group-hover/link:underline">{shortId(id)}</span>
     </button>
   );
 }
