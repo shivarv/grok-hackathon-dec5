@@ -7,7 +7,7 @@ import { useAsync, useDebounced } from "../../hooks/useAsync.js";
 import { money, num, pct } from "../../lib/format.js";
 import AuditControls from "./AuditControls.jsx";
 import RiskExplorerSection from "./RiskExplorerSection.jsx";
-import { ConditionBadge, List, LoadError, Loading, MockNotice, shortId } from "./shared.jsx";
+import { BridgeHeader, ConditionBadge, List, LoadError, Loading, MockNotice, shortId } from "./shared.jsx";
 
 const toNumberOrUndefined = (v) => (v === "" || v === null ? undefined : Number(v));
 
@@ -192,11 +192,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
         {reviewOnly && (
           <>
             <Card>
-              <CardHeader
-                title={`${shortId(bridge.bridge_id)} · ${bridge.town}`}
-                description={`${bridge.facility} over ${bridge.feature} · built ${bridge.year_built}`}
-                action={<ConditionBadge code={bridge.condition} />}
-              />
+              <BridgeHeader bridge={bridge} />
               <CardBody className="flex flex-col gap-5">
                 <Alert variant="danger" title="Routed to engineering review">
                   {bridge.mandatory_reason}. Preventive cost-of-waiting analysis does not apply, and the budget optimizer never trades this bridge off for money.
@@ -216,11 +212,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
         {bridgeId && !reviewOnly && r && (
           <>
             <Card>
-              <CardHeader
-                title={`${shortId(r.bridge_id)} · ${bridge?.town ?? ""}`}
-                description={bridge ? `${bridge.facility} over ${bridge.feature} · built ${bridge.year_built}` : undefined}
-                action={bridge && <ConditionBadge code={bridge.condition} />}
-              />
+              <BridgeHeader bridge={bridge} />
               <CardBody className="flex flex-col gap-5">
                 {r.risk_is_mock && <MockNotice what="deterioration probability comes from a placeholder heuristic until Person 2's model is connected." />}
                 <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
