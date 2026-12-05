@@ -23,7 +23,7 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
       # Teammates' modules (defaults are labeled mocks)
-      PREDICTION_MODULE: ${PREDICTION_MODULE:-app.tipping_point.mocks.prediction}
+      PREDICTION_MODULE: ${PREDICTION_MODULE:-person2.prediction_engine}
       AGENT_MODULE: ${AGENT_MODULE:-app.tipping_point.mocks.agent}
       # Hot reload inside Docker on macOS needs polling
       WATCHFILES_FORCE_POLLING: "true"
