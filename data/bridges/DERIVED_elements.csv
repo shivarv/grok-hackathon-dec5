@@ -1,0 +1,1279 @@
+STRUCTURE_NUMBER_008,ELEMENT_NO,ELEMENT_NAME,PARENT_ELEMENT_NO,TOTAL_QTY,CS1_GOOD,CS2_FAIR,CS3_POOR,CS4_SEVERE
+B160114F2DOTNBI,144,Reinforced concrete arch,,207,74,118,15,0
+B160114F2DOTNBI,213,Masonry pier wall,,138,65,73,0,0
+B160114F2DOTNBI,217,Masonry abutment,,138,98,40,0,0
+B160114F2DOTNBI,331,Reinforced concrete bridge railing,,872,872,0,0,0
+B160134EMDOTNBI,12,Reinforced concrete deck,,3739,3739,0,0,0
+B160134EMDOTNBI,29,"Steel deck, concrete-filled grid",,3755,3755,0,0,0
+B160134EMDOTNBI,107,Steel open girder/beam,,1090,1087,3,0,0
+B160134EMDOTNBI,113,Steel stringer,,770,770,0,0,0
+B160134EMDOTNBI,152,Steel floor beam,,505,421,84,0,0
+B160134EMDOTNBI,210,Reinforced concrete pier wall,,160,94,20,46,0
+B160134EMDOTNBI,215,Reinforced concrete abutment,,142,130,3,9,0
+B160134EMDOTNBI,304,Open expansion joint,,191,191,0,0,0
+B160134EMDOTNBI,306,Other joint,,127,127,0,0,0
+B160134EMDOTNBI,311,Movable bearing,,26,26,0,0,0
+B160134EMDOTNBI,312,Enclosed/concealed bearing,,8,8,0,0,0
+B160134EMDOTNBI,313,Fixed bearing,,16,16,0,0,0
+B160134EMDOTNBI,330,Metal bridge railing,,220,220,0,0,0
+B160134EMDOTNBI,515,Steel protective coating,330,1952,1942,10,0,0
+B160134EMDOTNBI,515,Steel protective coating,152,5302,5134,0,0,168
+B160134EMDOTNBI,515,Steel protective coating,113,3272,3272,0,0,0
+B160134EMDOTNBI,515,Steel protective coating,107,8526,8525,0,0,1
+B160134EMDOTNBI,515,Steel protective coating,29,6101,6101,0,0,0
+B160134ETDOTNBI,12,Reinforced concrete deck,,7912,7555,357,0,0
+B160134ETDOTNBI,107,Steel open girder/beam,,2008,1288,600,120,0
+B160134ETDOTNBI,202,Steel column,,22,14,7,1,0
+B160134ETDOTNBI,210,Reinforced concrete pier wall,,161,130,5,26,0
+B160134ETDOTNBI,215,Reinforced concrete abutment,,269,236,9,24,0
+B160134ETDOTNBI,330,Metal bridge railing,,232,224,3,5,0
+B160134ETDOTNBI,510,Wearing surface,12,6192,6182,10,0,0
+B160134ETDOTNBI,515,Steel protective coating,202,783,783,0,0,0
+B1601637RMUNNBI,12,Reinforced concrete deck,,8114,8109,5,0,0
+B1601637RMUNNBI,107,Steel open girder/beam,,1003,990,10,3,0
+B1601637RMUNNBI,213,Masonry pier wall,,143,143,0,0,0
+B1601637RMUNNBI,217,Masonry abutment,,143,143,0,0,0
+B1601637RMUNNBI,302,Compression joint seal,,103,0,103,0,0
+B1601637RMUNNBI,311,Movable bearing,,18,16,0,2,0
+B1601637RMUNNBI,313,Fixed bearing,,18,12,4,2,0
+B1601637RMUNNBI,330,Metal bridge railing,,285,149,136,0,0
+B1601637RMUNNBI,510,Wearing surface,12,6520,3517,3003,0,0
+B1601637RMUNNBI,515,Steel protective coating,311,45,42,0,3,0
+B1601637RMUNNBI,515,Steel protective coating,330,1711,1711,0,0,0
+B1601637RMUNNBI,515,Steel protective coating,107,8644,8614,25,0,5
+B1601637RMUNNBI,515,Steel protective coating,313,45,40,0,5,0
+B160174WUDOTNBI,29,"Steel deck, concrete-filled grid",,74592,52214,22378,0,0
+B160174WUDOTNBI,107,Steel open girder/beam,,5169,0,1413,3755,1
+B160174WUDOTNBI,113,Steel stringer,,2060,1840,220,0,0
+B160174WUDOTNBI,152,Steel floor beam,,1876,1626,100,150,0
+B160174WUDOTNBI,202,Steel column,,42,0,0,42,0
+B160174WUDOTNBI,205,Reinforced concrete column,,16,0,2,14,0
+B160174WUDOTNBI,234,Reinforced concrete pier cap,,168,82,35,51,0
+B160174WUDOTNBI,300,Strip seal expansion joint,,288,0,150,138,0
+B160174WUDOTNBI,303,Assembly joint with seal,,108,0,63,45,0
+B160174WUDOTNBI,311,Movable bearing,,2,0,0,2,0
+B160174WUDOTNBI,313,Fixed bearing,,8,0,2,6,0
+B160174WUDOTNBI,316,Other bearing,,6,0,0,6,0
+B160174WUDOTNBI,330,Metal bridge railing,,4144,1875,2060,209,0
+B160174WUDOTNBI,510,Wearing surface,29,74592,66999,5595,1998,0
+B160174WUDOTNBI,515,Steel protective coating,316,48,48,0,0,0
+B160174WUDOTNBI,515,Steel protective coating,330,12432,7646,2611,1740,435
+B160174WUDOTNBI,515,Steel protective coating,202,12600,11055,662,662,221
+B160174WUDOTNBI,515,Steel protective coating,152,16415,14978,862,575,0
+B160174WUDOTNBI,515,Steel protective coating,113,9957,9522,174,174,87
+B160174WUDOTNBI,515,Steel protective coating,107,96829,82246,6172,6172,2239
+B160174WUDOTNBI,515,Steel protective coating,311,16,0,6,6,4
+B160174WUDOTNBI,515,Steel protective coating,313,64,56,0,4,4
+B160174WVDOTNBI,29,"Steel deck, concrete-filled grid",,68131,46374,21757,0,0
+B160174WVDOTNBI,107,Steel open girder/beam,,5225,2789,643,1793,0
+B160174WVDOTNBI,113,Steel stringer,,1783,1695,59,29,0
+B160174WVDOTNBI,152,Steel floor beam,,1596,1402,74,120,0
+B160174WVDOTNBI,202,Steel column,,30,0,0,30,0
+B160174WVDOTNBI,205,Reinforced concrete column,,8,2,2,4,0
+B160174WVDOTNBI,215,Reinforced concrete abutment,,44,0,35,9,0
+B160174WVDOTNBI,234,Reinforced concrete pier cap,,128,69,23,36,0
+B160174WVDOTNBI,300,Strip seal expansion joint,,288,60,176,52,0
+B160174WVDOTNBI,303,Assembly joint with seal,,108,12,61,35,0
+B160174WVDOTNBI,311,Movable bearing,,5,0,0,4,1
+B160174WVDOTNBI,313,Fixed bearing,,8,0,6,2,0
+B160174WVDOTNBI,316,Other bearing,,6,0,0,6,0
+B160174WVDOTNBI,330,Metal bridge railing,,3784,3303,440,41,0
+B160174WVDOTNBI,510,Wearing surface,29,68131,58843,5190,4098,0
+B160174WVDOTNBI,515,Steel protective coating,113,15058,10008,3461,1400,189
+B160174WVDOTNBI,515,Steel protective coating,107,107601,90923,8445,5983,2250
+B160174WVDOTNBI,515,Steel protective coating,313,32,24,4,4,0
+B160174WVDOTNBI,515,Steel protective coating,316,48,48,0,0,0
+B160174WVDOTNBI,515,Steel protective coating,202,10200,8949,536,536,179
+B160174WVDOTNBI,515,Steel protective coating,311,20,5,5,5,5
+B160174WVDOTNBI,515,Steel protective coating,330,11748,8224,1762,1175,587
+B160174WVDOTNBI,515,Steel protective coating,152,14930,14277,261,261,131
+B160174WXDOTNBI,29,"Steel deck, concrete-filled grid",,18445,17715,730,0,0
+B160174WXDOTNBI,113,Steel stringer,,1163,1055,66,42,0
+B160174WXDOTNBI,120,Steel truss,,878,229,0,649,0
+B160174WXDOTNBI,152,Steel floor beam,,598,26,242,330,0
+B160174WXDOTNBI,162,Steel gusset plate,,48,18,0,30,0
+B160174WXDOTNBI,202,Steel column,,4,0,4,0,0
+B160174WXDOTNBI,205,Reinforced concrete column,,4,4,0,0,0
+B160174WXDOTNBI,234,Reinforced concrete pier cap,,96,96,0,0,0
+B160174WXDOTNBI,300,Strip seal expansion joint,,36,6,20,10,0
+B160174WXDOTNBI,303,Assembly joint with seal,,72,22,35,15,0
+B160174WXDOTNBI,311,Movable bearing,,11,0,3,8,0
+B160174WXDOTNBI,313,Fixed bearing,,2,0,0,2,0
+B160174WXDOTNBI,330,Metal bridge railing,,878,632,189,57,0
+B160174WXDOTNBI,510,Wearing surface,29,15810,14610,1191,9,0
+B160174WXDOTNBI,515,Steel protective coating,120,73626,62583,3681,3681,3681
+B160174WXDOTNBI,515,Steel protective coating,113,9724,9081,364,252,27
+B160174WXDOTNBI,515,Steel protective coating,313,16,10,3,2,1
+B160174WXDOTNBI,515,Steel protective coating,202,1200,0,1200,0,0
+B160174WXDOTNBI,515,Steel protective coating,330,2726,2318,136,136,136
+B160174WXDOTNBI,515,Steel protective coating,162,4800,3120,960,500,220
+B160174WXDOTNBI,515,Steel protective coating,311,196,127,39,20,10
+B160174WXDOTNBI,515,Steel protective coating,152,32907,27761,1646,1646,1854
+B160174WYDOTNBI,29,"Steel deck, concrete-filled grid",,116085,116085,0,0,0
+B160174WYDOTNBI,107,Steel open girder/beam,,8213,887,4602,2711,13
+B160174WYDOTNBI,113,Steel stringer,,3479,3321,150,8,0
+B160174WYDOTNBI,152,Steel floor beam,,3230,3061,116,53,0
+B160174WYDOTNBI,202,Steel column,,48,12,22,14,0
+B160174WYDOTNBI,205,Reinforced concrete column,,26,0,10,16,0
+B160174WYDOTNBI,210,Reinforced concrete pier wall,,106,0,39,67,0
+B160174WYDOTNBI,215,Reinforced concrete abutment,,68,0,18,50,0
+B160174WYDOTNBI,234,Reinforced concrete pier cap,,310,120,105,85,0
+B160174WYDOTNBI,300,Strip seal expansion joint,,406,183,218,5,0
+B160174WYDOTNBI,301,Pourable joint seal,,60,60,0,0,0
+B160174WYDOTNBI,303,Assembly joint with seal,,200,70,100,30,0
+B160174WYDOTNBI,311,Movable bearing,,18,0,7,11,0
+B160174WYDOTNBI,313,Fixed bearing,,73,32,19,22,0
+B160174WYDOTNBI,316,Other bearing,,26,0,13,13,0
+B160174WYDOTNBI,330,Metal bridge railing,,6656,4915,1001,740,0
+B160174WYDOTNBI,510,Wearing surface,29,116085,116082,0,3,0
+B160174WYDOTNBI,515,Steel protective coating,152,31850,14425,600,16525,300
+B160174WYDOTNBI,515,Steel protective coating,202,17743,4593,3500,7900,1750
+B160174WYDOTNBI,515,Steel protective coating,113,28991,21591,250,7100,50
+B160174WYDOTNBI,515,Steel protective coating,330,19968,16468,2000,1000,500
+B160174WYDOTNBI,515,Steel protective coating,311,54,19,20,10,5
+B160174WYDOTNBI,515,Steel protective coating,107,148120,50120,17000,68000,13000
+B160174WYDOTNBI,515,Steel protective coating,313,146,86,30,20,10
+B160174WYDOTNBI,515,Steel protective coating,316,52,32,10,5,5
+B160174X2DOTNBI,29,"Steel deck, concrete-filled grid",,71556,62966,8178,412,0
+B160174X2DOTNBI,107,Steel open girder/beam,,3653,2575,14,1064,0
+B160174X2DOTNBI,113,Steel stringer,,4327,4207,0,120,0
+B160174X2DOTNBI,152,Steel floor beam,,1427,1364,0,63,0
+B160174X2DOTNBI,202,Steel column,,32,0,3,29,0
+B160174X2DOTNBI,300,Strip seal expansion joint,,360,0,146,213,1
+B160174X2DOTNBI,303,Assembly joint with seal,,72,0,22,50,0
+B160174X2DOTNBI,313,Fixed bearing,,16,2,14,0,0
+B160174X2DOTNBI,330,Metal bridge railing,,2145,1810,0,334,1
+B160174X2DOTNBI,331,Reinforced concrete bridge railing,,1000,710,250,40,0
+B160174X2DOTNBI,510,Wearing surface,29,71556,70153,577,826,0
+B160174X2DOTNBI,515,Steel protective coating,330,6435,5927,254,254,0
+B160174X2DOTNBI,515,Steel protective coating,107,87130,84877,1502,751,0
+B160174X2DOTNBI,515,Steel protective coating,113,32272,31304,647,321,0
+B160174X2DOTNBI,515,Steel protective coating,152,21405,20776,420,209,0
+B160174X2DOTNBI,515,Steel protective coating,202,92736,83564,4586,4586,0
+B160174X2DOTNBI,515,Steel protective coating,313,64,45,6,9,4
+B1603438BMUNNBI,15,Prestressed concrete top flange,,54490,54490,0,0,0
+B1603438BMUNNBI,38,Reinforced concrete slab,,2425,2425,0,0,0
+B1603438BMUNNBI,104,Prestressed concrete closed web/box girder,,16304,16280,12,12,0
+B1603438BMUNNBI,205,Reinforced concrete column,,108,96,11,1,0
+B1603438BMUNNBI,217,Masonry abutment,,194,0,97,97,0
+B1603438BMUNNBI,234,Reinforced concrete pier cap,,1423,1313,105,5,0
+B1603438BMUNNBI,302,Compression joint seal,,224,184,40,0,0
+B1603438BMUNNBI,310,Elastomeric bearing,,616,606,10,0,0
+B1603438BMUNNBI,330,Metal bridge railing,,1904,1899,0,5,0
+B1603438BMUNNBI,331,Reinforced concrete bridge railing,,1904,1047,852,5,0
+B1603438BMUNNBI,510,Wearing surface,38,2260,2230,30,0,0
+B1603438BMUNNBI,510,Wearing surface,15,50830,50409,421,0,0
+B1603438BMUNNBI,515,Steel protective coating,330,2985,445,2540,0,0
+B160434TFDOTNBI,12,Reinforced concrete deck,,14500,850,13075,575,0
+B160434TFDOTNBI,107,Steel open girder/beam,,2520,1550,960,10,0
+B160434TFDOTNBI,205,Reinforced concrete column,,13,0,7,2,4
+B160434TFDOTNBI,210,Reinforced concrete pier wall,,98,57,41,0,0
+B160434TFDOTNBI,215,Reinforced concrete abutment,,125,117,8,0,0
+B160434TFDOTNBI,234,Reinforced concrete pier cap,,350,70,225,55,0
+B160434TFDOTNBI,300,Strip seal expansion joint,,180,54,72,54,0
+B160434TFDOTNBI,311,Movable bearing,,49,0,48,1,0
+B160434TFDOTNBI,313,Fixed bearing,,50,0,49,1,0
+B160434TFDOTNBI,330,Metal bridge railing,,342,336,6,0,0
+B160434TFDOTNBI,510,Wearing surface,12,11150,8950,2200,0,0
+B160434TFDOTNBI,515,Steel protective coating,313,225,0,0,225,0
+B160434TFDOTNBI,515,Steel protective coating,107,49440,10000,17000,22440,0
+B160434TFDOTNBI,515,Steel protective coating,311,196,0,0,196,0
+B160444TEDOTNBI,12,Reinforced concrete deck,,10973,7617,150,3206,0
+B160444TEDOTNBI,107,Steel open girder/beam,,1832,0,1832,0,0
+B160444TEDOTNBI,205,Reinforced concrete column,,12,0,6,6,0
+B160444TEDOTNBI,210,Reinforced concrete pier wall,,78,38,9,25,6
+B160444TEDOTNBI,215,Reinforced concrete abutment,,102,94,8,0,0
+B160444TEDOTNBI,234,Reinforced concrete pier cap,,253,162,40,51,0
+B160444TEDOTNBI,300,Strip seal expansion joint,,186,186,0,0,0
+B160444TEDOTNBI,304,Open expansion joint,,79,79,0,0,0
+B160444TEDOTNBI,311,Movable bearing,,38,1,37,0,0
+B160444TEDOTNBI,313,Fixed bearing,,36,0,35,1,0
+B160444TEDOTNBI,330,Metal bridge railing,,285,280,2,3,0
+B160444TEDOTNBI,510,Wearing surface,12,8260,6700,1500,60,0
+B160444TEDOTNBI,515,Steel protective coating,311,93,93,0,0,0
+B160444TEDOTNBI,515,Steel protective coating,107,13275,0,13275,0,0
+B160444TEDOTNBI,515,Steel protective coating,313,108,108,0,0,0
+B160494T8DOTNBI,12,Reinforced concrete deck,,36823,27955,8695,173,0
+B160494T8DOTNBI,107,Steel open girder/beam,,5592,5513,73,6,0
+B160494T8DOTNBI,205,Reinforced concrete column,,38,7,24,7,0
+B160494T8DOTNBI,210,Reinforced concrete pier wall,,107,0,27,80,0
+B160494T8DOTNBI,215,Reinforced concrete abutment,,380,219,141,20,0
+B160494T8DOTNBI,234,Reinforced concrete pier cap,,691,300,216,175,0
+B160494T8DOTNBI,300,Strip seal expansion joint,,1660,389,1152,115,4
+B160494T8DOTNBI,301,Pourable joint seal,,268,268,0,0,0
+B160494T8DOTNBI,311,Movable bearing,,94,64,29,1,0
+B160494T8DOTNBI,313,Fixed bearing,,93,73,20,0,0
+B160494T8DOTNBI,330,Metal bridge railing,,299,291,8,0,0
+B160494T8DOTNBI,510,Wearing surface,12,28698,25524,3136,38,0
+B160494T8DOTNBI,515,Steel protective coating,107,53125,52435,690,0,0
+B160504T6DOTNBI,12,Reinforced concrete deck,,47449,46499,800,150,0
+B160504T6DOTNBI,107,Steel open girder/beam,,7000,3007,3668,325,0
+B160504T6DOTNBI,205,Reinforced concrete column,,54,36,15,3,0
+B160504T6DOTNBI,210,Reinforced concrete pier wall,,300,26,199,70,5
+B160504T6DOTNBI,215,Reinforced concrete abutment,,443,373,50,20,0
+B160504T6DOTNBI,234,Reinforced concrete pier cap,,1110,465,325,240,80
+B160504T6DOTNBI,302,Compression joint seal,,900,770,0,130,0
+B160504T6DOTNBI,311,Movable bearing,,150,85,65,0,0
+B160504T6DOTNBI,313,Fixed bearing,,150,110,40,0,0
+B160504T6DOTNBI,330,Metal bridge railing,,720,719,0,1,0
+B160504T6DOTNBI,510,Wearing surface,12,40600,38860,1680,60,0
+B160504T6DOTNBI,515,Steel protective coating,107,57287,16436,17237,13887,9727
+B160504T6DOTNBI,515,Steel protective coating,311,1137,227,171,398,341
+B160504T6DOTNBI,515,Steel protective coating,313,710,177,142,213,178
+B160524FEDOTNBI,12,Reinforced concrete deck,,19840,10414,8411,1000,15
+B160524FEDOTNBI,38,Reinforced concrete slab,,6048,6018,10,20,0
+B160524FEDOTNBI,107,Steel open girder/beam,,3055,0,3001,44,10
+B160524FEDOTNBI,110,Reinforced concrete open girder/beam,,1017,981,34,2,0
+B160524FEDOTNBI,202,Steel column,,22,0,22,0,0
+B160524FEDOTNBI,205,Reinforced concrete column,,12,6,4,2,0
+B160524FEDOTNBI,210,Reinforced concrete pier wall,,137,72,53,12,0
+B160524FEDOTNBI,215,Reinforced concrete abutment,,438,411,16,11,0
+B160524FEDOTNBI,234,Reinforced concrete pier cap,,384,281,77,19,7
+B160524FEDOTNBI,306,Other joint,,505,19,406,80,0
+B160524FEDOTNBI,311,Movable bearing,,60,0,0,55,5
+B160524FEDOTNBI,313,Fixed bearing,,60,0,0,59,1
+B160524FEDOTNBI,330,Metal bridge railing,,343,323,0,0,20
+B160524FEDOTNBI,331,Reinforced concrete bridge railing,,581,381,0,200,0
+B160524FEDOTNBI,510,Wearing surface,12,16137,14079,1670,248,140
+B160524FEDOTNBI,510,Wearing surface,38,3482,3407,0,75,0
+B160524FEDOTNBI,515,Steel protective coating,107,27556,0,0,24850,2706
+B160524FEDOTNBI,515,Steel protective coating,311,90,0,0,90,0
+B160524FEDOTNBI,515,Steel protective coating,313,90,0,0,90,0
+B160544T2DOTNBI,12,Reinforced concrete deck,,36598,8,36359,231,0
+B160544T2DOTNBI,38,Reinforced concrete slab,,35760,35585,0,175,0
+B160544T2DOTNBI,107,Steel open girder/beam,,5200,0,5195,5,0
+B160544T2DOTNBI,110,Reinforced concrete open girder/beam,,774,334,30,220,190
+B160544T2DOTNBI,210,Reinforced concrete pier wall,,849,584,100,165,0
+B160544T2DOTNBI,215,Reinforced concrete abutment,,4200,3450,175,500,75
+B160544T2DOTNBI,302,Compression joint seal,,1877,1223,0,274,380
+B160544T2DOTNBI,311,Movable bearing,,78,0,0,78,0
+B160544T2DOTNBI,313,Fixed bearing,,18,0,4,14,0
+B160544T2DOTNBI,330,Metal bridge railing,,825,809,0,16,0
+B160544T2DOTNBI,510,Wearing surface,12,30257,30169,88,0,0
+B160544T2DOTNBI,510,Wearing surface,38,29300,15198,0,14102,0
+B160544T2DOTNBI,515,Steel protective coating,330,2578,2578,0,0,0
+B160544T2DOTNBI,515,Steel protective coating,107,66235,0,54273,11962,0
+B160544T2DOTNBI,515,Steel protective coating,311,117,0,0,39,78
+B160544T2DOTNBI,515,Steel protective coating,313,27,0,0,9,18
+B160564REDOTNBI,12,Reinforced concrete deck,,43230,20096,22156,978,0
+B160564REDOTNBI,107,Steel open girder/beam,,6638,0,6020,609,9
+B160564REDOTNBI,205,Reinforced concrete column,,12,0,10,2,0
+B160564REDOTNBI,210,Reinforced concrete pier wall,,359,184,168,7,0
+B160564REDOTNBI,215,Reinforced concrete abutment,,230,187,18,25,0
+B160564REDOTNBI,217,Masonry abutment,,154,124,0,30,0
+B160564REDOTNBI,234,Reinforced concrete pier cap,,635,300,265,70,0
+B160564REDOTNBI,300,Strip seal expansion joint,,870,810,0,31,29
+B160564REDOTNBI,311,Movable bearing,,70,0,30,35,5
+B160564REDOTNBI,313,Fixed bearing,,70,0,30,36,4
+B160564REDOTNBI,330,Metal bridge railing,,948,930,18,0,0
+B160564REDOTNBI,515,Steel protective coating,313,210,0,0,90,120
+B160564REDOTNBI,515,Steel protective coating,107,81765,14724,14723,40883,11435
+B160564REDOTNBI,515,Steel protective coating,311,210,0,0,90,120
+B160604RJDOTNBI,12,Reinforced concrete deck,,6695,4061,2634,0,0
+B160604RJDOTNBI,107,Steel open girder/beam,,1012,787,97,128,0
+B160604RJDOTNBI,205,Reinforced concrete column,,5,3,1,1,0
+B160604RJDOTNBI,215,Reinforced concrete abutment,,170,85,75,10,0
+B160604RJDOTNBI,234,Reinforced concrete pier cap,,81,29,32,20,0
+B160604RJDOTNBI,302,Compression joint seal,,150,0,150,0,0
+B160604RJDOTNBI,311,Movable bearing,,16,0,16,0,0
+B160604RJDOTNBI,313,Fixed bearing,,16,0,16,0,0
+B160604RJDOTNBI,330,Metal bridge railing,,233,233,0,0,0
+B160604RJDOTNBI,331,Reinforced concrete bridge railing,,233,8,150,75,0
+B160604RJDOTNBI,510,Wearing surface,12,5822,5822,0,0,0
+B160604RJDOTNBI,515,Steel protective coating,107,8861,144,5941,2651,125
+B160604RJDOTNBI,515,Steel protective coating,311,80,0,0,0,80
+B160604RJDOTNBI,515,Steel protective coating,313,80,0,0,0,80
+B160604RKDOTNBI,12,Reinforced concrete deck,,6995,4286,2634,75,0
+B160604RKDOTNBI,107,Steel open girder/beam,,1012,829,145,38,0
+B160604RKDOTNBI,205,Reinforced concrete column,,5,1,4,0,0
+B160604RKDOTNBI,215,Reinforced concrete abutment,,164,76,80,8,0
+B160604RKDOTNBI,234,Reinforced concrete pier cap,,81,25,35,21,0
+B160604RKDOTNBI,302,Compression joint seal,,150,0,143,7,0
+B160604RKDOTNBI,311,Movable bearing,,16,0,12,4,0
+B160604RKDOTNBI,313,Fixed bearing,,16,0,16,0,0
+B160604RKDOTNBI,330,Metal bridge railing,,233,233,0,0,0
+B160604RKDOTNBI,331,Reinforced concrete bridge railing,,233,83,100,50,0
+B160604RKDOTNBI,510,Wearing surface,12,5822,5822,0,0,0
+B160604RKDOTNBI,515,Steel protective coating,107,8861,6263,1332,777,489
+B160604RKDOTNBI,515,Steel protective coating,311,80,0,0,0,80
+B160604RKDOTNBI,515,Steel protective coating,313,80,0,0,0,80
+B160614RMDOTNBI,12,Reinforced concrete deck,,3086,2886,200,0,0
+B160614RMDOTNBI,107,Steel open girder/beam,,480,0,475,5,0
+B160614RMDOTNBI,215,Reinforced concrete abutment,,129,0,95,34,0
+B160614RMDOTNBI,300,Strip seal expansion joint,,53,0,48,5,0
+B160614RMDOTNBI,311,Movable bearing,,8,0,0,8,0
+B160614RMDOTNBI,313,Fixed bearing,,8,0,5,3,0
+B160614RMDOTNBI,330,Metal bridge railing,,63,57,0,6,0
+B160614RMDOTNBI,331,Reinforced concrete bridge railing,,63,38,19,6,0
+B160614RMDOTNBI,510,Wearing surface,12,2861,2861,0,0,0
+B160614RMDOTNBI,515,Steel protective coating,107,4467,0,0,2765,1702
+B160614RMDOTNBI,515,Steel protective coating,311,10,0,0,0,10
+B160614RMDOTNBI,515,Steel protective coating,313,10,0,0,5,5
+B160614RMDOTNBI,515,Steel protective coating,330,64,64,0,0,0
+B1606638DMUNNBI,12,Reinforced concrete deck,,12820,12820,0,0,0
+B1606638DMUNNBI,107,Steel open girder/beam,,2992,0,2822,167,3
+B1606638DMUNNBI,210,Reinforced concrete pier wall,,75,75,0,0,0
+B1606638DMUNNBI,215,Reinforced concrete abutment,,86,0,0,43,43
+B1606638DMUNNBI,218,Other abutment,,86,0,0,86,0
+B1606638DMUNNBI,302,Compression joint seal,,110,0,0,0,110
+B1606638DMUNNBI,311,Movable bearing,,34,17,0,17,0
+B1606638DMUNNBI,313,Fixed bearing,,17,0,0,17,0
+B1606638DMUNNBI,330,Metal bridge railing,,350,0,250,100,0
+B1606638DMUNNBI,510,Wearing surface,12,9530,0,8121,1405,4
+B1606638DMUNNBI,515,Steel protective coating,107,27915,0,0,26329,1586
+B1606638DMUNNBI,515,Steel protective coating,311,50,0,0,0,50
+B1606638DMUNNBI,515,Steel protective coating,313,25,0,0,0,25
+B1606638DMUNNBI,515,Steel protective coating,330,1005,0,1005,0,0
+B160683GWDOT634,12,Reinforced concrete deck,,13740,0,13370,370,0
+B160683GWDOT634,107,Steel open girder/beam,,5204,0,1272,3927,5
+B160683GWDOT634,210,Reinforced concrete pier wall,,210,153,43,14,0
+B160683GWDOT634,215,Reinforced concrete abutment,,120,36,23,61,0
+B160683GWDOT634,218,Other abutment,,102,101,1,0,0
+B160683GWDOT634,305,Assembly joint without seal,,85,0,0,85,0
+B160683GWDOT634,311,Movable bearing,,64,0,41,23,0
+B160683GWDOT634,313,Fixed bearing,,20,0,0,20,0
+B160683GWDOT634,330,Metal bridge railing,,446,431,15,0,0
+B160683GWDOT634,331,Reinforced concrete bridge railing,,446,15,429,2,0
+B160683GWDOT634,510,Wearing surface,12,11819,2097,7627,2075,20
+B160683GWDOT634,515,Steel protective coating,107,43596,0,0,21427,22169
+B160683GWDOT634,515,Steel protective coating,311,160,0,0,160,0
+B160683GWDOT634,515,Steel protective coating,313,58,0,0,58,0
+B160813HPDOT634,12,Reinforced concrete deck,,22600,22257,333,10,0
+B160813HPDOT634,107,Steel open girder/beam,,6597,5847,390,360,0
+B160813HPDOT634,205,Reinforced concrete column,,45,16,16,10,3
+B160813HPDOT634,210,Reinforced concrete pier wall,,648,480,38,110,20
+B160813HPDOT634,215,Reinforced concrete abutment,,539,496,35,8,0
+B160813HPDOT634,234,Reinforced concrete pier cap,,648,455,125,68,0
+B160813HPDOT634,301,Pourable joint seal,,65,13,52,0,0
+B160813HPDOT634,302,Compression joint seal,,923,26,400,438,59
+B160813HPDOT634,306,Other joint,,340,140,150,50,0
+B160813HPDOT634,311,Movable bearing,,288,190,80,18,0
+B160813HPDOT634,313,Fixed bearing,,157,114,24,19,0
+B160813HPDOT634,330,Metal bridge railing,,400,391,5,4,0
+B160813HPDOT634,331,Reinforced concrete bridge railing,,80,72,7,1,0
+B160813HPDOT634,510,Wearing surface,12,14300,12728,828,735,9
+B160813HPDOT634,515,Steel protective coating,311,748,565,147,36,0
+B160813HPDOT634,515,Steel protective coating,313,486,378,72,36,0
+B160813HPDOT634,515,Steel protective coating,107,36903,28663,2925,5315,0
+B161263FHDOTNBI,12,Reinforced concrete deck,,30713,30644,39,15,15
+B161263FHDOTNBI,107,Steel open girder/beam,,4152,4132,20,0,0
+B161263FHDOTNBI,211,Other pier wall,,288,258,30,0,0
+B161263FHDOTNBI,215,Reinforced concrete abutment,,120,104,13,3,0
+B161263FHDOTNBI,217,Masonry abutment,,60,60,0,0,0
+B161263FHDOTNBI,234,Reinforced concrete pier cap,,340,315,23,0,2
+B161263FHDOTNBI,300,Strip seal expansion joint,,132,0,107,25,0
+B161263FHDOTNBI,301,Pourable joint seal,,44,44,0,0,0
+B161263FHDOTNBI,311,Movable bearing,,64,50,14,0,0
+B161263FHDOTNBI,313,Fixed bearing,,16,16,0,0,0
+B161263FHDOTNBI,330,Metal bridge railing,,1046,1042,4,0,0
+B161263FHDOTNBI,510,Wearing surface,12,22992,22741,241,10,0
+B161263FHDOTNBI,515,Steel protective coating,107,39667,39575,40,0,52
+B161263FHDOTNBI,515,Steel protective coating,313,64,64,0,0,0
+B161263FHDOTNBI,515,Steel protective coating,311,256,194,62,0,0
+B161304ERDOTNBI,12,Reinforced concrete deck,,13972,13948,21,3,0
+B161304ERDOTNBI,107,Steel open girder/beam,,2274,2111,163,0,0
+B161304ERDOTNBI,210,Reinforced concrete pier wall,,69,31,20,7,11
+B161304ERDOTNBI,215,Reinforced concrete abutment,,169,117,27,25,0
+B161304ERDOTNBI,234,Reinforced concrete pier cap,,69,27,32,5,5
+B161304ERDOTNBI,302,Compression joint seal,,150,25,90,15,20
+B161304ERDOTNBI,311,Movable bearing,,25,23,0,2,0
+B161304ERDOTNBI,313,Fixed bearing,,24,0,0,24,0
+B161304ERDOTNBI,330,Metal bridge railing,,387,387,0,0,0
+B161304ERDOTNBI,510,Wearing surface,12,9700,9290,410,0,0
+B161304ERDOTNBI,515,Steel protective coating,313,72,0,0,72,0
+B161304ERDOTNBI,515,Steel protective coating,311,100,92,0,8,0
+B161304ERDOTNBI,515,Steel protective coating,107,29551,28446,850,255,0
+B161663H4DOT634,15,Prestressed concrete top flange,,7000,7000,0,0,0
+B161663H4DOT634,104,Prestressed concrete closed web/box girder,,1602,1593,9,0,0
+B161663H4DOT634,217,Masonry abutment,,164,164,0,0,0
+B161663H4DOT634,301,Pourable joint seal,,112,56,56,0,0
+B161663H4DOT634,310,Elastomeric bearing,,36,36,0,0,0
+B161663H4DOT634,330,Metal bridge railing,,176,88,0,88,0
+B161663H4DOT634,510,Wearing surface,15,5120,21,4334,765,0
+B161772KYDOTNBI,144,Reinforced concrete arch,,291,276,15,0,0
+B161772KYDOTNBI,210,Reinforced concrete pier wall,,128,113,15,0,0
+B161772KYDOTNBI,213,Masonry pier wall,,100,100,0,0,0
+B161772KYDOTNBI,217,Masonry abutment,,50,50,0,0,0
+B161772KYDOTNBI,234,Reinforced concrete pier cap,,64,44,20,0,0
+B161772KYDOTNBI,330,Metal bridge railing,,251,251,0,0,0
+B161772KYDOTNBI,515,Steel protective coating,330,1009,1009,0,0,0
+B161814ENDOTNBI,12,Reinforced concrete deck,,2259,399,1306,554,0
+B161814ENDOTNBI,107,Steel open girder/beam,,740,136,424,180,0
+B161814ENDOTNBI,215,Reinforced concrete abutment,,126,0,79,30,17
+B161814ENDOTNBI,311,Movable bearing,,21,0,21,0,0
+B161814ENDOTNBI,313,Fixed bearing,,21,0,21,0,0
+B161814ENDOTNBI,330,Metal bridge railing,,216,216,0,0,0
+B161814ENDOTNBI,510,Wearing surface,12,1506,1506,0,0,0
+B161814ENDOTNBI,515,Steel protective coating,311,53,0,0,0,53
+B161814ENDOTNBI,515,Steel protective coating,313,53,0,0,0,53
+B161964F5DOTNBI,12,Reinforced concrete deck,,4496,4416,80,0,0
+B161964F5DOTNBI,107,Steel open girder/beam,,861,861,0,0,0
+B161964F5DOTNBI,215,Reinforced concrete abutment,,252,184,68,0,0
+B161964F5DOTNBI,310,Elastomeric bearing,,18,18,0,0,0
+B161964F5DOTNBI,330,Metal bridge railing,,363,359,4,0,0
+B161964F5DOTNBI,331,Reinforced concrete bridge railing,,363,363,0,0,0
+B161964F5DOTNBI,510,Wearing surface,12,4496,4426,70,0,0
+B161964F5DOTNBI,515,Steel protective coating,330,436,436,0,0,0
+B161964F5DOTNBI,515,Steel protective coating,107,6027,6027,0,0,0
+B161993H6DOT634,12,Reinforced concrete deck,,8579,3970,967,3642,0
+B161993H6DOT634,107,Steel open girder/beam,,192,0,192,0,0
+B161993H6DOT634,152,Steel floor beam,,1056,0,528,528,0
+B161993H6DOT634,202,Steel column,,7,0,7,0,0
+B161993H6DOT634,210,Reinforced concrete pier wall,,92,0,92,0,0
+B161993H6DOT634,215,Reinforced concrete abutment,,240,0,240,0,0
+B161993H6DOT634,311,Movable bearing,,17,17,0,0,0
+B161993H6DOT634,312,Enclosed/concealed bearing,,32,32,0,0,0
+B161993H6DOT634,313,Fixed bearing,,17,17,0,0,0
+B161993H6DOT634,331,Reinforced concrete bridge railing,,204,0,102,102,0
+B161993H6DOT634,510,Wearing surface,12,4294,3468,826,0,0
+B161993H6DOT634,515,Steel protective coating,311,68,0,0,68,0
+B161993H6DOT634,515,Steel protective coating,313,68,0,0,68,0
+B1623639PDOTNBI,12,Reinforced concrete deck,,9077,8694,383,0,0
+B1623639PDOTNBI,107,Steel open girder/beam,,1986,466,1520,0,0
+B1623639PDOTNBI,202,Steel column,,7,0,6,1,0
+B1623639PDOTNBI,215,Reinforced concrete abutment,,30,0,30,0,0
+B1623639PDOTNBI,231,Steel pier cap,,119,0,118,1,0
+B1623639PDOTNBI,302,Compression joint seal,,126,0,126,0,0
+B1623639PDOTNBI,311,Movable bearing,,28,0,28,0,0
+B1623639PDOTNBI,313,Fixed bearing,,28,0,28,0,0
+B1623639PDOTNBI,330,Metal bridge railing,,528,459,66,3,0
+B1623639PDOTNBI,331,Reinforced concrete bridge railing,,528,352,176,0,0
+B1623639PDOTNBI,510,Wearing surface,12,7681,7136,510,25,10
+B1623639PDOTNBI,515,Steel protective coating,311,209,1,125,52,31
+B1623639PDOTNBI,515,Steel protective coating,313,209,0,136,42,31
+B1623639PDOTNBI,515,Steel protective coating,202,1067,1021,23,15,8
+B1623639PDOTNBI,515,Steel protective coating,231,1607,1607,0,0,0
+B1623639PDOTNBI,515,Steel protective coating,107,19599,19599,0,0,0
+B1623639UDOTNBI,12,Reinforced concrete deck,,19610,19060,275,275,0
+B1623639UDOTNBI,107,Steel open girder/beam,,3363,3354,9,0,0
+B1623639UDOTNBI,202,Steel column,,8,5,3,0,0
+B1623639UDOTNBI,231,Steel pier cap,,247,47,50,150,0
+B1623639UDOTNBI,300,Strip seal expansion joint,,333,0,327,0,6
+B1623639UDOTNBI,311,Movable bearing,,61,0,58,3,0
+B1623639UDOTNBI,313,Fixed bearing,,56,30,26,0,0
+B1623639UDOTNBI,330,Metal bridge railing,,85,75,10,0,0
+B1623639UDOTNBI,331,Reinforced concrete bridge railing,,338,258,80,0,0
+B1623639UDOTNBI,510,Wearing surface,12,18749,18449,280,20,0
+B1623639UDOTNBI,515,Steel protective coating,202,11620,11560,60,0,0
+B1623639UDOTNBI,515,Steel protective coating,313,224,120,104,0,0
+B1623639UDOTNBI,515,Steel protective coating,231,6860,6174,686,0,0
+B1623639UDOTNBI,515,Steel protective coating,107,23541,23529,0,12,0
+B1623639UDOTNBI,515,Steel protective coating,311,244,183,61,0,0
+B1623639WDOTNBI,12,Reinforced concrete deck,,85484,81109,4205,170,0
+B1623639WDOTNBI,107,Steel open girder/beam,,12070,11519,496,55,0
+B1623639WDOTNBI,202,Steel column,,22,0,22,0,0
+B1623639WDOTNBI,231,Steel pier cap,,1326,1146,20,160,0
+B1623639WDOTNBI,302,Compression joint seal,,1300,1231,0,9,60
+B1623639WDOTNBI,311,Movable bearing,,170,100,55,15,0
+B1623639WDOTNBI,313,Fixed bearing,,170,99,69,2,0
+B1623639WDOTNBI,330,Metal bridge railing,,1419,1416,3,0,0
+B1623639WDOTNBI,331,Reinforced concrete bridge railing,,1419,74,420,925,0
+B1623639WDOTNBI,510,Wearing surface,12,83141,78957,4177,7,0
+B1623639WDOTNBI,515,Steel protective coating,313,600,600,0,0,0
+B1623639WDOTNBI,515,Steel protective coating,311,510,510,0,0,0
+B1623639WDOTNBI,515,Steel protective coating,231,21216,10616,5300,5300,0
+B1623639WDOTNBI,515,Steel protective coating,202,7040,7040,0,0,0
+B1623639WDOTNBI,515,Steel protective coating,107,84560,84560,0,0,0
+B1623639YDOTNBI,12,Reinforced concrete deck,,68985,54635,7250,4100,3000
+B1623639YDOTNBI,107,Steel open girder/beam,,15038,14240,399,399,0
+B1623639YDOTNBI,202,Steel column,,20,10,10,0,0
+B1623639YDOTNBI,215,Reinforced concrete abutment,,88,5,80,3,0
+B1623639YDOTNBI,231,Steel pier cap,,860,673,97,90,0
+B1623639YDOTNBI,301,Pourable joint seal,,427,307,120,0,0
+B1623639YDOTNBI,302,Compression joint seal,,427,107,143,131,46
+B1623639YDOTNBI,311,Movable bearing,,190,0,169,0,21
+B1623639YDOTNBI,313,Fixed bearing,,190,92,95,3,0
+B1623639YDOTNBI,330,Metal bridge railing,,1617,1486,81,20,30
+B1623639YDOTNBI,331,Reinforced concrete bridge railing,,1617,0,380,1145,92
+B1623639YDOTNBI,510,Wearing surface,12,62383,57383,4800,200,0
+B1623639YDOTNBI,515,Steel protective coating,313,665,598,33,17,17
+B1623639YDOTNBI,515,Steel protective coating,107,163991,147591,8200,4100,4100
+B1623639YDOTNBI,515,Steel protective coating,202,999,999,0,0,0
+B1623639YDOTNBI,515,Steel protective coating,231,27823,25041,1391,696,695
+B1623639YDOTNBI,515,Steel protective coating,311,570,513,29,14,14
+B1624537UMUNNBI,12,Reinforced concrete deck,,3762,3273,391,98,0
+B1624537UMUNNBI,107,Steel open girder/beam,,924,0,666,231,27
+B1624537UMUNNBI,215,Reinforced concrete abutment,,114,37,62,15,0
+B1624537UMUNNBI,311,Movable bearing,,14,0,0,14,0
+B1624537UMUNNBI,313,Fixed bearing,,14,0,0,14,0
+B1624537UMUNNBI,331,Reinforced concrete bridge railing,,132,38,34,60,0
+B1624537UMUNNBI,510,Wearing surface,12,1915,1565,340,10,0
+B1624537UMUNNBI,515,Steel protective coating,311,17,17,0,0,0
+B1624537UMUNNBI,515,Steel protective coating,313,17,17,0,0,0
+B1624537UMUNNBI,515,Steel protective coating,107,8122,8122,0,0,0
+B162503D1DOTNBI,12,Reinforced concrete deck,,57795,54304,3390,101,0
+B162503D1DOTNBI,107,Steel open girder/beam,,6610,6313,216,81,0
+B162503D1DOTNBI,113,Steel stringer,,4901,4823,48,30,0
+B162503D1DOTNBI,152,Steel floor beam,,2160,2115,27,18,0
+B162503D1DOTNBI,205,Reinforced concrete column,,21,9,6,6,0
+B162503D1DOTNBI,213,Masonry pier wall,,360,0,235,95,30
+B162503D1DOTNBI,215,Reinforced concrete abutment,,259,147,80,32,0
+B162503D1DOTNBI,234,Reinforced concrete pier cap,,590,204,341,45,0
+B162503D1DOTNBI,300,Strip seal expansion joint,,242,92,63,57,30
+B162503D1DOTNBI,306,Other joint,,224,164,30,30,0
+B162503D1DOTNBI,311,Movable bearing,,98,12,50,30,6
+B162503D1DOTNBI,313,Fixed bearing,,49,5,19,25,0
+B162503D1DOTNBI,331,Reinforced concrete bridge railing,,1896,1387,452,57,0
+B162503D1DOTNBI,510,Wearing surface,12,54852,52432,2107,313,0
+B162503D1DOTNBI,515,Steel protective coating,107,111877,82655,28256,483,483
+B162503D1DOTNBI,515,Steel protective coating,152,9704,9504,164,30,6
+B162503D1DOTNBI,515,Steel protective coating,311,480,100,180,120,80
+B162503D1DOTNBI,515,Steel protective coating,113,20984,17620,3014,220,130
+B162503D1DOTNBI,515,Steel protective coating,313,218,18,116,42,42
+B162584FNDOTNBI,12,Reinforced concrete deck,,4880,4818,62,0,0
+B162584FNDOTNBI,107,Steel open girder/beam,,302,235,34,12,21
+B162584FNDOTNBI,152,Steel floor beam,,926,779,71,76,0
+B162584FNDOTNBI,210,Reinforced concrete pier wall,,86,32,54,0,0
+B162584FNDOTNBI,215,Reinforced concrete abutment,,81,26,55,0,0
+B162584FNDOTNBI,306,Other joint,,104,44,51,9,0
+B162584FNDOTNBI,311,Movable bearing,,6,0,1,5,0
+B162584FNDOTNBI,313,Fixed bearing,,6,6,0,0,0
+B162584FNDOTNBI,330,Metal bridge railing,,304,304,0,0,0
+B162584FNDOTNBI,510,Wearing surface,12,4600,3927,605,68,0
+B162584FNDOTNBI,515,Steel protective coating,313,18,18,0,0,0
+B162584FNDOTNBI,515,Steel protective coating,152,6639,6081,519,39,0
+B162584FNDOTNBI,515,Steel protective coating,107,5737,5509,174,54,0
+B162584FNDOTNBI,515,Steel protective coating,330,365,365,0,0,0
+B162584FNDOTNBI,515,Steel protective coating,311,18,9,0,9,0
+B162703D4DOTNBI,12,Reinforced concrete deck,,12624,12524,100,0,0
+B162703D4DOTNBI,107,Steel open girder/beam,,1875,179,1676,20,0
+B162703D4DOTNBI,205,Reinforced concrete column,,7,6,0,1,0
+B162703D4DOTNBI,215,Reinforced concrete abutment,,257,38,198,21,0
+B162703D4DOTNBI,234,Reinforced concrete pier cap,,125,119,4,2,0
+B162703D4DOTNBI,301,Pourable joint seal,,365,284,0,0,81
+B162703D4DOTNBI,311,Movable bearing,,34,0,17,17,0
+B162703D4DOTNBI,313,Fixed bearing,,34,0,17,17,0
+B162703D4DOTNBI,331,Reinforced concrete bridge railing,,201,199,2,0,0
+B162703D4DOTNBI,510,Wearing surface,12,12006,11949,57,0,0
+B162703D4DOTNBI,515,Steel protective coating,313,99,1,49,49,0
+B162703D4DOTNBI,515,Steel protective coating,311,35,0,0,0,35
+B162703D4DOTNBI,515,Steel protective coating,107,15286,1461,11790,733,1302
+B162813DYDOTNBI,12,Reinforced concrete deck,,31350,31130,135,85,0
+B162813DYDOTNBI,107,Steel open girder/beam,,2746,2456,255,25,10
+B162813DYDOTNBI,113,Steel stringer,,1596,1501,95,0,0
+B162813DYDOTNBI,152,Steel floor beam,,301,0,201,100,0
+B162813DYDOTNBI,202,Steel column,,16,10,6,0,0
+B162813DYDOTNBI,231,Steel pier cap,,522,0,0,522,0
+B162813DYDOTNBI,304,Open expansion joint,,155,135,20,0,0
+B162813DYDOTNBI,330,Metal bridge railing,,1100,1083,0,9,8
+B162813DYDOTNBI,331,Reinforced concrete bridge railing,,1100,1027,34,39,0
+B162813DYDOTNBI,510,Wearing surface,12,27500,26832,664,4,0
+B162813DYDOTNBI,515,Steel protective coating,107,50801,23766,15785,11000,250
+B162813DYDOTNBI,515,Steel protective coating,113,11172,9837,1325,10,0
+B162813DYDOTNBI,515,Steel protective coating,152,4064,0,2032,2032,0
+B162813DYDOTNBI,515,Steel protective coating,202,5058,2958,1600,400,100
+B162813DYDOTNBI,515,Steel protective coating,231,10231,3165,0,5715,1351
+B162813EGDOTNBI,12,Reinforced concrete deck,,92304,92296,0,8,0
+B162813EGDOTNBI,107,Steel open girder/beam,,11448,7788,3160,500,0
+B162813EGDOTNBI,202,Steel column,,34,12,18,4,0
+B162813EGDOTNBI,210,Reinforced concrete pier wall,,96,58,20,18,0
+B162813EGDOTNBI,231,Steel pier cap,,1267,300,567,400,0
+B162813EGDOTNBI,234,Reinforced concrete pier cap,,139,124,15,0,0
+B162813EGDOTNBI,300,Strip seal expansion joint,,201,0,201,0,0
+B162813EGDOTNBI,302,Compression joint seal,,64,26,38,0,0
+B162813EGDOTNBI,304,Open expansion joint,,211,0,211,0,0
+B162813EGDOTNBI,311,Movable bearing,,8,8,0,0,0
+B162813EGDOTNBI,313,Fixed bearing,,24,19,4,1,0
+B162813EGDOTNBI,330,Metal bridge railing,,2402,2370,0,32,0
+B162813EGDOTNBI,510,Wearing surface,12,83897,83747,25,125,0
+B162813EGDOTNBI,515,Steel protective coating,231,33938,5354,20584,8000,0
+B162813EGDOTNBI,515,Steel protective coating,311,64,64,0,0,0
+B162813EGDOTNBI,515,Steel protective coating,313,96,96,0,0,0
+B162813EGDOTNBI,515,Steel protective coating,107,168604,114984,46320,7300,0
+B162813EGDOTNBI,515,Steel protective coating,202,12846,3553,7293,1000,1000
+B162813EGDOTNBI,521,Concrete protective coating,210,2618,0,0,2618,0
+B162813EGDOTNBI,521,Concrete protective coating,234,1939,0,0,1939,0
+B162818R8DOTNBI,12,Reinforced concrete deck,,26455,26324,131,0,0
+B162818R8DOTNBI,107,Steel open girder/beam,,3269,3103,36,116,14
+B162818R8DOTNBI,205,Reinforced concrete column,,12,4,8,0,0
+B162818R8DOTNBI,210,Reinforced concrete pier wall,,56,31,6,19,0
+B162818R8DOTNBI,215,Reinforced concrete abutment,,77,71,6,0,0
+B162818R8DOTNBI,234,Reinforced concrete pier cap,,256,162,74,20,0
+B162818R8DOTNBI,302,Compression joint seal,,65,19,43,3,0
+B162818R8DOTNBI,306,Other joint,,66,0,66,0,0
+B162818R8DOTNBI,311,Movable bearing,,35,0,0,35,0
+B162818R8DOTNBI,313,Fixed bearing,,26,18,8,0,0
+B162818R8DOTNBI,330,Metal bridge railing,,370,364,1,5,0
+B162818R8DOTNBI,331,Reinforced concrete bridge railing,,740,424,0,316,0
+B162818R8DOTNBI,510,Wearing surface,12,24235,275,23960,0,0
+B162818R8DOTNBI,515,Steel protective coating,107,26162,24718,0,0,1444
+B162818R8DOTNBI,515,Steel protective coating,311,105,0,0,0,105
+B162818R8DOTNBI,515,Steel protective coating,313,78,54,24,0,0
+B16298B85DOTNBI,12,Reinforced concrete deck,,1900,1900,0,0,0
+B16298B85DOTNBI,104,Prestressed concrete closed web/box girder,,476,459,17,0,0
+B16298B85DOTNBI,210,Reinforced concrete pier wall,,145,98,10,37,0
+B16298B85DOTNBI,302,Compression joint seal,,30,28,2,0,0
+B16298B85DOTNBI,310,Elastomeric bearing,,32,32,0,0,0
+B16298B85DOTNBI,330,Metal bridge railing,,62,62,0,0,0
+B16298B85DOTNBI,331,Reinforced concrete bridge railing,,123,68,55,0,0
+B16298B85DOTNBI,510,Wearing surface,12,1715,1715,0,0,0
+B16298B85DOTNBI,521,Concrete protective coating,104,155,90,0,0,65
+B16301B8FDOTNBI,12,Reinforced concrete deck,,3937,2537,300,1100,0
+B16301B8FDOTNBI,107,Steel open girder/beam,,555,480,75,0,0
+B16301B8FDOTNBI,205,Reinforced concrete column,,2,2,0,0,0
+B16301B8FDOTNBI,210,Reinforced concrete pier wall,,58,58,0,0,0
+B16301B8FDOTNBI,234,Reinforced concrete pier cap,,74,74,0,0,0
+B16301B8FDOTNBI,302,Compression joint seal,,98,43,40,15,0
+B16301B8FDOTNBI,311,Movable bearing,,10,10,0,0,0
+B16301B8FDOTNBI,313,Fixed bearing,,10,10,0,0,0
+B16301B8FDOTNBI,330,Metal bridge railing,,105,105,0,0,0
+B16301B8FDOTNBI,331,Reinforced concrete bridge railing,,125,74,50,1,0
+B16301B8FDOTNBI,510,Wearing surface,12,3463,2313,1100,50,0
+B16301B8FDOTNBI,515,Steel protective coating,313,40,40,0,0,0
+B16301B8FDOTNBI,515,Steel protective coating,311,40,40,0,0,0
+B16301B8FDOTNBI,515,Steel protective coating,107,4474,3974,0,0,500
+B16301B8FDOTNBI,515,Steel protective coating,330,400,400,0,0,0
+B16301B8HDOTNBI,12,Reinforced concrete deck,,5270,4444,826,0,0
+B16301B8HDOTNBI,107,Steel open girder/beam,,746,658,88,0,0
+B16301B8HDOTNBI,210,Reinforced concrete pier wall,,155,154,1,0,0
+B16301B8HDOTNBI,234,Reinforced concrete pier cap,,155,124,0,31,0
+B16301B8HDOTNBI,302,Compression joint seal,,152,0,151,1,0
+B16301B8HDOTNBI,311,Movable bearing,,12,5,7,0,0
+B16301B8HDOTNBI,313,Fixed bearing,,12,5,7,0,0
+B16301B8HDOTNBI,330,Metal bridge railing,,310,310,0,0,0
+B16301B8HDOTNBI,331,Reinforced concrete bridge railing,,310,260,50,0,0
+B16301B8HDOTNBI,510,Wearing surface,12,4620,3465,1105,50,0
+B16301B8HDOTNBI,515,Steel protective coating,311,48,20,0,0,28
+B16301B8HDOTNBI,515,Steel protective coating,107,5818,5368,0,0,450
+B16301B8HDOTNBI,515,Steel protective coating,313,48,20,0,0,28
+B163534RGDOTNBI,38,Reinforced concrete slab,,3274,2844,402,28,0
+B163534RGDOTNBI,215,Reinforced concrete abutment,,234,202,2,30,0
+B163534RGDOTNBI,331,Reinforced concrete bridge railing,,84,84,0,0,0
+B163534RGDOTNBI,510,Wearing surface,38,3190,3185,5,0,0
+B163554RPDOTNBI,12,Reinforced concrete deck,,5253,4045,1159,49,0
+B163554RPDOTNBI,107,Steel open girder/beam,,730,428,147,155,0
+B163554RPDOTNBI,205,Reinforced concrete column,,3,2,1,0,0
+B163554RPDOTNBI,210,Reinforced concrete pier wall,,54,0,16,38,0
+B163554RPDOTNBI,215,Reinforced concrete abutment,,91,74,12,5,0
+B163554RPDOTNBI,234,Reinforced concrete pier cap,,107,53,15,39,0
+B163554RPDOTNBI,300,Strip seal expansion joint,,124,0,60,38,26
+B163554RPDOTNBI,301,Pourable joint seal,,66,16,50,0,0
+B163554RPDOTNBI,311,Movable bearing,,20,0,10,10,0
+B163554RPDOTNBI,313,Fixed bearing,,20,0,10,10,0
+B163554RPDOTNBI,330,Metal bridge railing,,292,292,0,0,0
+B163554RPDOTNBI,331,Reinforced concrete bridge railing,,292,171,57,64,0
+B163554RPDOTNBI,510,Wearing surface,12,3794,3688,69,37,0
+B163554RPDOTNBI,515,Steel protective coating,311,160,0,0,80,80
+B163554RPDOTNBI,515,Steel protective coating,107,6248,2169,888,2763,428
+B163554RPDOTNBI,515,Steel protective coating,313,160,0,0,80,80
+B163604T4DOTNBI,12,Reinforced concrete deck,,1111,1100,11,0,0
+B163604T4DOTNBI,107,Steel open girder/beam,,1080,922,0,158,0
+B163604T4DOTNBI,215,Reinforced concrete abutment,,112,32,55,25,0
+B163604T4DOTNBI,300,Strip seal expansion joint,,96,0,94,0,2
+B163604T4DOTNBI,311,Movable bearing,,18,0,0,18,0
+B163604T4DOTNBI,313,Fixed bearing,,18,0,0,18,0
+B163604T4DOTNBI,330,Metal bridge railing,,130,130,0,0,0
+B163604T4DOTNBI,331,Reinforced concrete bridge railing,,130,79,30,21,0
+B163604T4DOTNBI,510,Wearing surface,12,948,946,0,2,0
+B163604T4DOTNBI,515,Steel protective coating,311,45,0,0,0,45
+B163604T4DOTNBI,515,Steel protective coating,313,45,0,0,0,45
+B163604T4DOTNBI,515,Steel protective coating,107,8089,5962,0,0,2127
+B163842CQMUNNBI,12,Reinforced concrete deck,,15646,15451,78,117,0
+B163842CQMUNNBI,107,Steel open girder/beam,,2262,2122,41,99,0
+B163842CQMUNNBI,210,Reinforced concrete pier wall,,48,48,0,0,0
+B163842CQMUNNBI,215,Reinforced concrete abutment,,84,76,0,8,0
+B163842CQMUNNBI,234,Reinforced concrete pier cap,,83,73,0,10,0
+B163842CQMUNNBI,300,Strip seal expansion joint,,64,0,64,0,0
+B163842CQMUNNBI,311,Movable bearing,,18,17,0,1,0
+B163842CQMUNNBI,313,Fixed bearing,,6,6,0,0,0
+B163842CQMUNNBI,330,Metal bridge railing,,754,748,0,6,0
+B163842CQMUNNBI,510,Wearing surface,12,12064,12064,0,0,0
+B163842CQMUNNBI,515,Steel protective coating,107,27992,17550,9929,468,45
+B163842CQMUNNBI,515,Steel protective coating,311,153,51,102,0,0
+B163842CQMUNNBI,515,Steel protective coating,313,51,0,51,0,0
+B163842CQMUNNBI,521,Concrete protective coating,215,1089,1089,0,0,0
+B163842CQMUNNBI,521,Concrete protective coating,234,1134,1134,0,0,0
+B163928QGDOTNBI,15,Prestressed concrete top flange,,14450,14356,94,0,0
+B163928QGDOTNBI,104,Prestressed concrete closed web/box girder,,340,324,10,6,0
+B163928QGDOTNBI,205,Reinforced concrete column,,4,4,0,0,0
+B163928QGDOTNBI,233,Prestressed concrete pier cap,,68,64,0,4,0
+B163928QGDOTNBI,303,Assembly joint with seal,,80,0,80,0,0
+B163928QGDOTNBI,310,Elastomeric bearing,,8,7,1,0,0
+B163928QGDOTNBI,331,Reinforced concrete bridge railing,,680,679,1,0,0
+B163928QGDOTNBI,510,Wearing surface,15,13600,13320,180,100,0
+B1639291RDOTNBI,12,Reinforced concrete deck,,20362,20362,0,0,0
+B1639291RDOTNBI,102,Steel closed web/box girder,,1489,1334,155,0,0
+B1639291RDOTNBI,210,Reinforced concrete pier wall,,70,70,0,0,0
+B1639291RDOTNBI,215,Reinforced concrete abutment,,50,50,0,0,0
+B1639291RDOTNBI,234,Reinforced concrete pier cap,,160,110,50,0,0
+B1639291RDOTNBI,300,Strip seal expansion joint,,90,0,87,2,1
+B1639291RDOTNBI,314,Pot bearing,,12,6,5,1,0
+B1639291RDOTNBI,331,Reinforced concrete bridge railing,,993,933,60,0,0
+B1639291RDOTNBI,510,Wearing surface,12,20362,19062,1300,0,0
+B1639291RDOTNBI,515,Steel protective coating,314,15,0,15,0,0
+B1639291RDOTNBI,515,Steel protective coating,102,62559,55659,6900,0,0
+B164574EEMDCNBI,12,Reinforced concrete deck,,35252,33307,1129,816,0
+B164574EEMDCNBI,38,Reinforced concrete slab,,18113,16504,538,1071,0
+B164574EEMDCNBI,107,Steel open girder/beam,,2960,2797,0,69,94
+B164574EEMDCNBI,215,Reinforced concrete abutment,,2555,2312,114,129,0
+B164574EEMDCNBI,305,Assembly joint without seal,,460,460,0,0,0
+B164574EEMDCNBI,330,Metal bridge railing,,70,70,0,0,0
+B164574EEMDCNBI,331,Reinforced concrete bridge railing,,70,0,0,70,0
+B165099RPDOTNBI,12,Reinforced concrete deck,,12838,12638,200,0,0
+B165099RPDOTNBI,109,Prestressed concrete open girder/beam,,1791,1715,66,10,0
+B165099RPDOTNBI,202,Steel column,,36,11,25,0,0
+B165099RPDOTNBI,210,Reinforced concrete pier wall,,60,59,1,0,0
+B165099RPDOTNBI,215,Reinforced concrete abutment,,79,70,9,0,0
+B165099RPDOTNBI,234,Reinforced concrete pier cap,,126,126,0,0,0
+B165099RPDOTNBI,300,Strip seal expansion joint,,70,0,70,0,0
+B165099RPDOTNBI,303,Assembly joint with seal,,60,0,60,0,0
+B165099RPDOTNBI,310,Elastomeric bearing,,54,50,4,0,0
+B165099RPDOTNBI,331,Reinforced concrete bridge railing,,398,338,60,0,0
+B165099RPDOTNBI,510,Wearing surface,12,12039,11539,500,0,0
+B165099RPDOTNBI,515,Steel protective coating,202,288,213,75,0,0
+B165748YQDOTNBI,38,Reinforced concrete slab,,965,965,0,0,0
+B165748YQDOTNBI,110,Reinforced concrete open girder/beam,,80,78,2,0,0
+B165748YQDOTNBI,204,Prestressed concrete column,,6,0,2,4,0
+B165748YQDOTNBI,215,Reinforced concrete abutment,,25,22,0,3,0
+B165748YQDOTNBI,300,Strip seal expansion joint,,44,44,0,0,0
+B165748YQDOTNBI,310,Elastomeric bearing,,12,12,0,0,0
+B165748YQDOTNBI,331,Reinforced concrete bridge railing,,80,40,40,0,0
+B165748YQDOTNBI,510,Wearing surface,38,873,135,738,0,0
+B165758YJDOTNBI,110,Reinforced concrete open girder/beam,,247,207,40,0,0
+B165758YJDOTNBI,205,Reinforced concrete column,,20,18,2,0,0
+B165758YJDOTNBI,215,Reinforced concrete abutment,,30,30,0,0,0
+B165758YJDOTNBI,234,Reinforced concrete pier cap,,60,34,14,12,0
+B165758YJDOTNBI,300,Strip seal expansion joint,,22,22,0,0,0
+B165758YJDOTNBI,313,Fixed bearing,,20,20,0,0,0
+B165758YJDOTNBI,331,Reinforced concrete bridge railing,,247,190,57,0,0
+B165758YJDOTNBI,515,Steel protective coating,313,60,60,0,0,0
+B165769EKDOTNBI,12,Reinforced concrete deck,,4750,4746,4,0,0
+B165769EKDOTNBI,109,Prestressed concrete open girder/beam,,760,760,0,0,0
+B165769EKDOTNBI,204,Prestressed concrete column,,10,10,0,0,0
+B165769EKDOTNBI,215,Reinforced concrete abutment,,77,77,0,0,0
+B165769EKDOTNBI,234,Reinforced concrete pier cap,,48,48,0,0,0
+B165769EKDOTNBI,300,Strip seal expansion joint,,45,37,8,0,0
+B165769EKDOTNBI,303,Assembly joint with seal,,45,0,45,0,0
+B165769EKDOTNBI,310,Elastomeric bearing,,16,16,0,0,0
+B165769EKDOTNBI,331,Reinforced concrete bridge railing,,190,145,45,0,0
+B165769EKDOTNBI,510,Wearing surface,12,3705,3705,0,0,0
+B165835VUDOTNBI,12,Reinforced concrete deck,,22520,22425,65,30,0
+B165835VUDOTNBI,107,Steel open girder/beam,,2464,2445,15,4,0
+B165835VUDOTNBI,205,Reinforced concrete column,,8,8,0,0,0
+B165835VUDOTNBI,215,Reinforced concrete abutment,,100,78,10,12,0
+B165835VUDOTNBI,231,Steel pier cap,,93,78,14,1,0
+B165835VUDOTNBI,234,Reinforced concrete pier cap,,99,97,2,0,0
+B165835VUDOTNBI,300,Strip seal expansion joint,,72,0,43,1,28
+B165835VUDOTNBI,303,Assembly joint with seal,,72,5,41,7,19
+B165835VUDOTNBI,311,Movable bearing,,22,12,7,3,0
+B165835VUDOTNBI,314,Pot bearing,,4,4,0,0,0
+B165835VUDOTNBI,330,Metal bridge railing,,450,448,1,1,0
+B165835VUDOTNBI,510,Wearing surface,12,16214,16114,100,0,0
+B165835VUDOTNBI,515,Steel protective coating,330,2700,2200,0,200,300
+B165835VUDOTNBI,515,Steel protective coating,231,1542,1528,9,5,0
+B165835VUDOTNBI,515,Steel protective coating,311,66,48,9,9,0
+B165835VUDOTNBI,515,Steel protective coating,107,33067,33048,9,10,0
+B16584911DOTNBI,12,Reinforced concrete deck,,71600,70721,157,721,1
+B16584911DOTNBI,107,Steel open girder/beam,,8532,8411,121,0,0
+B16584911DOTNBI,205,Reinforced concrete column,,13,12,1,0,0
+B16584911DOTNBI,210,Reinforced concrete pier wall,,99,97,2,0,0
+B16584911DOTNBI,215,Reinforced concrete abutment,,100,97,2,1,0
+B16584911DOTNBI,231,Steel pier cap,,372,289,81,2,0
+B16584911DOTNBI,234,Reinforced concrete pier cap,,99,97,2,0,0
+B16584911DOTNBI,300,Strip seal expansion joint,,324,0,0,269,55
+B16584911DOTNBI,303,Assembly joint with seal,,155,0,113,1,41
+B16584911DOTNBI,311,Movable bearing,,24,13,11,0,0
+B16584911DOTNBI,313,Fixed bearing,,24,24,0,0,0
+B16584911DOTNBI,314,Pot bearing,,9,3,6,0,0
+B16584911DOTNBI,330,Metal bridge railing,,1108,903,205,0,0
+B16584911DOTNBI,510,Wearing surface,12,54620,54238,202,180,0
+B16584911DOTNBI,515,Steel protective coating,330,10700,10500,110,90,0
+B16584911DOTNBI,515,Steel protective coating,313,72,72,0,0,0
+B16584911DOTNBI,515,Steel protective coating,311,72,62,0,10,0
+B16584911DOTNBI,515,Steel protective coating,231,10800,10720,30,50,0
+B16584911DOTNBI,515,Steel protective coating,107,104350,103710,515,125,0
+B1659057VMPANBI,15,Prestressed concrete top flange,,10304,10016,288,0,0
+B1659057VMPANBI,104,Prestressed concrete closed web/box girder,,322,298,22,2,0
+B1659057VMPANBI,205,Reinforced concrete column,,2,1,0,1,0
+B1659057VMPANBI,234,Reinforced concrete pier cap,,26,23,2,1,0
+B1659057VMPANBI,300,Strip seal expansion joint,,41,0,41,0,0
+B1659057VMPANBI,310,Elastomeric bearing,,4,4,0,0,0
+B1659057VMPANBI,331,Reinforced concrete bridge railing,,644,611,32,1,0
+B1659057VMPANBI,510,Wearing surface,15,9016,9015,0,1,0
+B165965VRDOTNBI,12,Reinforced concrete deck,,15444,15444,0,0,0
+B165965VRDOTNBI,107,Steel open girder/beam,,1846,1846,0,0,0
+B165965VRDOTNBI,215,Reinforced concrete abutment,,215,205,10,0,0
+B165965VRDOTNBI,306,Other joint,,208,208,0,0,0
+B165965VRDOTNBI,310,Elastomeric bearing,,26,15,11,0,0
+B165965VRDOTNBI,330,Metal bridge railing,,262,260,0,2,0
+B165965VRDOTNBI,510,Wearing surface,12,11520,11489,31,0,0
+B165965VRDOTNBI,515,Steel protective coating,330,1717,1717,0,0,0
+B165965VRDOTNBI,515,Steel protective coating,310,226,226,0,0,0
+B165965VRDOTNBI,515,Steel protective coating,107,22324,22292,32,0,0
+B166029E7DOTNBI,12,Reinforced concrete deck,,7026,6886,140,0,0
+B166029E7DOTNBI,107,Steel open girder/beam,,717,645,72,0,0
+B166029E7DOTNBI,202,Steel column,,4,0,4,0,0
+B166029E7DOTNBI,205,Reinforced concrete column,,1,1,0,0,0
+B166029E7DOTNBI,231,Steel pier cap,,88,81,5,2,0
+B166029E7DOTNBI,234,Reinforced concrete pier cap,,36,36,0,0,0
+B166029E7DOTNBI,303,Assembly joint with seal,,40,0,0,40,0
+B166029E7DOTNBI,311,Movable bearing,,4,0,4,0,0
+B166029E7DOTNBI,330,Metal bridge railing,,180,180,0,0,0
+B166029E7DOTNBI,331,Reinforced concrete bridge railing,,274,264,10,0,0
+B166029E7DOTNBI,510,Wearing surface,12,6485,6481,0,4,0
+B166029E7DOTNBI,515,Steel protective coating,311,8,6,1,1,0
+B166029E7DOTNBI,515,Steel protective coating,107,11267,6307,4412,548,0
+B166029E7DOTNBI,515,Steel protective coating,231,1132,1018,114,0,0
+B166029E7DOTNBI,515,Steel protective coating,202,3143,2953,158,32,0
+B166059U0DOTNBI,12,Reinforced concrete deck,,44356,43016,449,891,0
+B166059U0DOTNBI,102,Steel closed web/box girder,,1706,1398,308,0,0
+B166059U0DOTNBI,205,Reinforced concrete column,,7,7,0,0,0
+B166059U0DOTNBI,234,Reinforced concrete pier cap,,228,223,5,0,0
+B166059U0DOTNBI,303,Assembly joint with seal,,104,0,102,2,0
+B166059U0DOTNBI,313,Fixed bearing,,6,0,6,0,0
+B166059U0DOTNBI,314,Pot bearing,,6,0,6,0,0
+B166059U0DOTNBI,330,Metal bridge railing,,855,855,0,0,0
+B166059U0DOTNBI,331,Reinforced concrete bridge railing,,2559,2149,384,26,0
+B166059U0DOTNBI,510,Wearing surface,12,39238,39238,0,0,0
+B166059U0DOTNBI,515,Steel protective coating,314,86,86,0,0,0
+B166059U0DOTNBI,515,Steel protective coating,102,126816,123509,3307,0,0
+B166059U0DOTNBI,515,Steel protective coating,313,128,128,0,0,0
+B166059U0DOTNBI,515,Steel protective coating,330,914,887,27,0,0
+B16606633DOTNBI,12,Reinforced concrete deck,,30420,30420,0,0,0
+B16606633DOTNBI,102,Steel closed web/box girder,,1190,1165,25,0,0
+B16606633DOTNBI,205,Reinforced concrete column,,7,7,0,0,0
+B16606633DOTNBI,234,Reinforced concrete pier cap,,104,104,0,0,0
+B16606633DOTNBI,303,Assembly joint with seal,,88,88,0,0,0
+B16606633DOTNBI,314,Pot bearing,,12,12,0,0,0
+B16606633DOTNBI,331,Reinforced concrete bridge railing,,1186,1166,20,0,0
+B16606633DOTNBI,510,Wearing surface,12,25740,25714,26,0,0
+B16606633DOTNBI,515,Steel protective coating,102,52360,39450,12910,0,0
+B16606633DOTNBI,515,Steel protective coating,314,48,48,0,0,0
+B166078YKDOTNBI,12,Reinforced concrete deck,,9600,9600,0,0,0
+B166078YKDOTNBI,104,Prestressed concrete closed web/box girder,,368,325,43,0,0
+B166078YKDOTNBI,205,Reinforced concrete column,,4,1,3,0,0
+B166078YKDOTNBI,210,Reinforced concrete pier wall,,14,14,0,0,0
+B166078YKDOTNBI,215,Reinforced concrete abutment,,30,30,0,0,0
+B166078YKDOTNBI,234,Reinforced concrete pier cap,,52,52,0,0,0
+B166078YKDOTNBI,300,Strip seal expansion joint,,22,0,22,0,0
+B166078YKDOTNBI,303,Assembly joint with seal,,25,0,23,0,2
+B166078YKDOTNBI,310,Elastomeric bearing,,12,8,4,0,0
+B166078YKDOTNBI,331,Reinforced concrete bridge railing,,736,434,300,2,0
+B166078YKDOTNBI,510,Wearing surface,12,8100,7700,400,0,0
+B166078YPDOTNBI,15,Prestressed concrete top flange,,27832,26707,1125,0,0
+B166078YPDOTNBI,104,Prestressed concrete closed web/box girder,,784,737,47,0,0
+B166078YPDOTNBI,205,Reinforced concrete column,,8,6,2,0,0
+B166078YPDOTNBI,233,Prestressed concrete pier cap,,78,78,0,0,0
+B166078YPDOTNBI,303,Assembly joint with seal,,71,0,71,0,0
+B166078YPDOTNBI,310,Elastomeric bearing,,14,10,4,0,0
+B166078YPDOTNBI,331,Reinforced concrete bridge railing,,1568,1567,1,0,0
+B166078YPDOTNBI,510,Wearing surface,15,25872,24747,1125,0,0
+B166118Y3DOTNBI,15,Prestressed concrete top flange,,19972,19846,65,61,0
+B166118Y3DOTNBI,104,Prestressed concrete closed web/box girder,,697,264,416,17,0
+B166118Y3DOTNBI,205,Reinforced concrete column,,6,5,1,0,0
+B166118Y3DOTNBI,233,Prestressed concrete pier cap,,54,41,7,6,0
+B166118Y3DOTNBI,303,Assembly joint with seal,,56,0,46,10,0
+B166118Y3DOTNBI,310,Elastomeric bearing,,12,5,7,0,0
+B166118Y3DOTNBI,331,Reinforced concrete bridge railing,,1394,692,700,2,0
+B166118Y3DOTNBI,510,Wearing surface,15,18230,15451,1864,915,0
+B16620630DOTNBI,12,Reinforced concrete deck,,7818,7794,24,0,0
+B16620630DOTNBI,109,Prestressed concrete open girder/beam,,882,869,12,1,0
+B16620630DOTNBI,205,Reinforced concrete column,,6,6,0,0,0
+B16620630DOTNBI,210,Reinforced concrete pier wall,,38,38,0,0,0
+B16620630DOTNBI,215,Reinforced concrete abutment,,49,49,0,0,0
+B16620630DOTNBI,234,Reinforced concrete pier cap,,77,77,0,0,0
+B16620630DOTNBI,300,Strip seal expansion joint,,79,77,0,2,0
+B16620630DOTNBI,310,Elastomeric bearing,,30,12,17,1,0
+B16620630DOTNBI,331,Reinforced concrete bridge railing,,372,372,0,0,0
+B16620630DOTNBI,510,Wearing surface,12,7174,7174,0,0,0
+B1664392ADOTNBI,12,Reinforced concrete deck,,13361,13061,300,0,0
+B1664392ADOTNBI,102,Steel closed web/box girder,,1127,886,239,2,0
+B1664392ADOTNBI,205,Reinforced concrete column,,3,1,2,0,0
+B1664392ADOTNBI,210,Reinforced concrete pier wall,,220,170,50,0,0
+B1664392ADOTNBI,234,Reinforced concrete pier cap,,68,0,68,0,0
+B1664392ADOTNBI,300,Strip seal expansion joint,,215,10,203,1,1
+B1664392ADOTNBI,310,Elastomeric bearing,,18,12,6,0,0
+B1664392ADOTNBI,331,Reinforced concrete bridge railing,,400,330,70,0,0
+B1664392ADOTNBI,510,Wearing surface,12,11687,9934,1687,66,0
+B1664392ADOTNBI,515,Steel protective coating,102,24233,20076,0,3570,587
+B1664491UDOTNBI,12,Reinforced concrete deck,,1620,1620,0,0,0
+B1664491UDOTNBI,104,Prestressed concrete closed web/box girder,,368,368,0,0,0
+B1664491UDOTNBI,210,Reinforced concrete pier wall,,61,61,0,0,0
+B1664491UDOTNBI,215,Reinforced concrete abutment,,61,38,20,3,0
+B1664491UDOTNBI,300,Strip seal expansion joint,,122,0,122,0,0
+B1664491UDOTNBI,310,Elastomeric bearing,,32,32,0,0,0
+B1664491UDOTNBI,330,Metal bridge railing,,15,10,0,5,0
+B1664491UDOTNBI,331,Reinforced concrete bridge railing,,46,26,20,0,0
+B1664491UDOTNBI,510,Wearing surface,12,1380,799,579,2,0
+B166457LFDOTNBI,12,Reinforced concrete deck,,12816,11789,782,245,0
+B166457LFDOTNBI,102,Steel closed web/box girder,,356,352,4,0,0
+B166457LFDOTNBI,210,Reinforced concrete pier wall,,20,20,0,0,0
+B166457LFDOTNBI,215,Reinforced concrete abutment,,46,39,7,0,0
+B166457LFDOTNBI,234,Reinforced concrete pier cap,,46,46,0,0,0
+B166457LFDOTNBI,303,Assembly joint with seal,,36,0,36,0,0
+B166457LFDOTNBI,310,Elastomeric bearing,,6,0,6,0,0
+B166457LFDOTNBI,330,Metal bridge railing,,273,273,0,0,0
+B166457LFDOTNBI,331,Reinforced concrete bridge railing,,237,237,0,0,0
+B166457LFDOTNBI,510,Wearing surface,12,10680,10028,652,0,0
+B166457LFDOTNBI,515,Steel protective coating,102,8402,6302,2065,35,0
+B1664791JDOTNBI,12,Reinforced concrete deck,,9214,8748,466,0,0
+B1664791JDOTNBI,109,Prestressed concrete open girder/beam,,1155,1115,40,0,0
+B1664791JDOTNBI,210,Reinforced concrete pier wall,,48,48,0,0,0
+B1664791JDOTNBI,225,Steel pile,,42,0,42,0,0
+B1664791JDOTNBI,234,Reinforced concrete pier cap,,143,143,0,0,0
+B1664791JDOTNBI,300,Strip seal expansion joint,,82,82,0,0,0
+B1664791JDOTNBI,310,Elastomeric bearing,,36,36,0,0,0
+B1664791JDOTNBI,330,Metal bridge railing,,193,193,0,0,0
+B1664791JDOTNBI,331,Reinforced concrete bridge railing,,193,193,0,0,0
+B1664791JDOTNBI,510,Wearing surface,12,7770,7770,0,0,0
+B1664791JDOTNBI,515,Steel protective coating,330,19559,19559,0,0,0
+B1664791JDOTNBI,515,Steel protective coating,225,1319,527,396,396,0
+B1664891HDOTNBI,12,Reinforced concrete deck,,21325,19700,1625,0,0
+B1664891HDOTNBI,109,Prestressed concrete open girder/beam,,2585,2551,34,0,0
+B1664891HDOTNBI,215,Reinforced concrete abutment,,61,52,9,0,0
+B1664891HDOTNBI,225,Steel pile,,70,45,25,0,0
+B1664891HDOTNBI,234,Reinforced concrete pier cap,,184,159,25,0,0
+B1664891HDOTNBI,300,Strip seal expansion joint,,59,0,59,0,0
+B1664891HDOTNBI,310,Elastomeric bearing,,64,64,0,0,0
+B1664891HDOTNBI,331,Reinforced concrete bridge railing,,1202,1163,35,4,0
+B1664891HDOTNBI,510,Wearing surface,12,18496,16461,2035,0,0
+B1664891HDOTNBI,515,Steel protective coating,225,3299,2111,1188,0,0
+B1664991GDOTNBI,12,Reinforced concrete deck,,13784,13733,51,0,0
+B1664991GDOTNBI,109,Prestressed concrete open girder/beam,,1760,1714,46,0,0
+B1664991GDOTNBI,202,Steel column,,32,32,0,0,0
+B1664991GDOTNBI,210,Reinforced concrete pier wall,,62,47,15,0,0
+B1664991GDOTNBI,215,Reinforced concrete abutment,,64,44,20,0,0
+B1664991GDOTNBI,234,Reinforced concrete pier cap,,119,119,0,0,0
+B1664991GDOTNBI,303,Assembly joint with seal,,136,136,0,0,0
+B1664991GDOTNBI,310,Elastomeric bearing,,48,48,0,0,0
+B1664991GDOTNBI,330,Metal bridge railing,,158,158,0,0,0
+B1664991GDOTNBI,331,Reinforced concrete bridge railing,,419,383,36,0,0
+B1664991GDOTNBI,510,Wearing surface,12,12020,11872,142,6,0
+B1664991GDOTNBI,515,Steel protective coating,202,256,256,0,0,0
+B1664991GDOTNBI,515,Steel protective coating,330,948,948,0,0,0
+B1665491EDOTNBI,12,Reinforced concrete deck,,16276,16076,200,0,0
+B1665491EDOTNBI,109,Prestressed concrete open girder/beam,,1900,1855,45,0,0
+B1665491EDOTNBI,202,Steel column,,6,5,1,0,0
+B1665491EDOTNBI,210,Reinforced concrete pier wall,,80,40,40,0,0
+B1665491EDOTNBI,215,Reinforced concrete abutment,,80,80,0,0,0
+B1665491EDOTNBI,234,Reinforced concrete pier cap,,160,135,25,0,0
+B1665491EDOTNBI,300,Strip seal expansion joint,,80,28,52,0,0
+B1665491EDOTNBI,303,Assembly joint with seal,,80,80,0,0,0
+B1665491EDOTNBI,310,Elastomeric bearing,,60,28,32,0,0
+B1665491EDOTNBI,331,Reinforced concrete bridge railing,,377,302,75,0,0
+B1665491EDOTNBI,510,Wearing surface,12,15410,14710,700,0,0
+B1665491EDOTNBI,515,Steel protective coating,202,350,0,150,200,0
+B166569Q6DOTNBI,15,Prestressed concrete top flange,,37222,36942,223,57,0
+B166569Q6DOTNBI,104,Prestressed concrete closed web/box girder,,1267,1171,86,10,0
+B166569Q6DOTNBI,205,Reinforced concrete column,,9,7,2,0,0
+B166569Q6DOTNBI,210,Reinforced concrete pier wall,,62,62,0,0,0
+B166569Q6DOTNBI,234,Reinforced concrete pier cap,,78,34,43,1,0
+B166569Q6DOTNBI,303,Assembly joint with seal,,115,0,115,0,0
+B166569Q6DOTNBI,310,Elastomeric bearing,,20,14,6,0,0
+B166569Q6DOTNBI,331,Reinforced concrete bridge railing,,1267,1227,29,11,0
+B166569Q6DOTNBI,510,Wearing surface,15,35638,33538,217,377,1506
+B1665791BDOTNBI,12,Reinforced concrete deck,,15330,15130,200,0,0
+B1665791BDOTNBI,102,Steel closed web/box girder,,968,868,100,0,0
+B1665791BDOTNBI,205,Reinforced concrete column,,2,2,0,0,0
+B1665791BDOTNBI,210,Reinforced concrete pier wall,,94,94,0,0,0
+B1665791BDOTNBI,234,Reinforced concrete pier cap,,46,30,16,0,0
+B1665791BDOTNBI,300,Strip seal expansion joint,,80,79,0,1,0
+B1665791BDOTNBI,310,Elastomeric bearing,,9,9,0,0,0
+B1665791BDOTNBI,330,Metal bridge railing,,323,321,0,0,2
+B1665791BDOTNBI,331,Reinforced concrete bridge railing,,646,643,0,3,0
+B1665791BDOTNBI,510,Wearing surface,12,12910,12868,0,42,0
+B1665791BDOTNBI,515,Steel protective coating,102,13552,12452,1100,0,0
+B1665791BDOTNBI,515,Steel protective coating,330,485,485,0,0,0
+B166598MDDOTNBI,15,Prestressed concrete top flange,,17182,16140,925,117,0
+B166598MDDOTNBI,104,Prestressed concrete closed web/box girder,,701,645,47,9,0
+B166598MDDOTNBI,205,Reinforced concrete column,,6,5,1,0,0
+B166598MDDOTNBI,233,Prestressed concrete pier cap,,166,130,36,0,0
+B166598MDDOTNBI,234,Reinforced concrete pier cap,,33,30,3,0,0
+B166598MDDOTNBI,303,Assembly joint with seal,,49,0,49,0,0
+B166598MDDOTNBI,310,Elastomeric bearing,,2,0,2,0,0
+B166598MDDOTNBI,314,Pot bearing,,2,1,1,0,0
+B166598MDDOTNBI,331,Reinforced concrete bridge railing,,1402,1200,202,0,0
+B166598MDDOTNBI,510,Wearing surface,15,15079,15070,9,0,0
+B166598MDDOTNBI,515,Steel protective coating,314,20,20,0,0,0
+B166618R0DOTNBI,15,Prestressed concrete top flange,,30841,30624,217,0,0
+B166618R0DOTNBI,104,Prestressed concrete closed web/box girder,,1240,820,345,75,0
+B166618R0DOTNBI,205,Reinforced concrete column,,10,7,3,0,0
+B166618R0DOTNBI,233,Prestressed concrete pier cap,,248,149,59,40,0
+B166618R0DOTNBI,303,Assembly joint with seal,,100,74,22,4,0
+B166618R0DOTNBI,310,Elastomeric bearing,,4,2,1,1,0
+B166618R0DOTNBI,314,Pot bearing,,4,3,0,1,0
+B166618R0DOTNBI,331,Reinforced concrete bridge railing,,1238,1237,0,1,0
+B166618R0DOTNBI,510,Wearing surface,15,29602,29132,260,210,0
+B166629Q3DOTNBI,15,Prestressed concrete top flange,,13074,6933,6141,0,0
+B166629Q3DOTNBI,104,Prestressed concrete closed web/box girder,,560,449,83,28,0
+B166629Q3DOTNBI,205,Reinforced concrete column,,6,5,1,0,0
+B166629Q3DOTNBI,234,Reinforced concrete pier cap,,62,61,1,0,0
+B166629Q3DOTNBI,303,Assembly joint with seal,,39,0,39,0,0
+B166629Q3DOTNBI,310,Elastomeric bearing,,12,8,0,4,0
+B166629Q3DOTNBI,331,Reinforced concrete bridge railing,,560,560,0,0,0
+B166629Q3DOTNBI,510,Wearing surface,15,12237,12137,36,64,0
+B166629UTDOTNBI,15,Prestressed concrete top flange,,4020,3779,0,241,0
+B166629UTDOTNBI,104,Prestressed concrete closed web/box girder,,119,73,36,10,0
+B166629UTDOTNBI,205,Reinforced concrete column,,1,1,0,0,0
+B166629UTDOTNBI,233,Prestressed concrete pier cap,,54,49,5,0,0
+B166629UTDOTNBI,234,Reinforced concrete pier cap,,12,12,0,0,0
+B166629UTDOTNBI,300,Strip seal expansion joint,,67,0,67,0,0
+B166629UTDOTNBI,310,Elastomeric bearing,,4,4,0,0,0
+B166629UTDOTNBI,331,Reinforced concrete bridge railing,,239,239,0,0,0
+B166759QMDOTNBI,12,Reinforced concrete deck,,5185,5185,0,0,0
+B166759QMDOTNBI,152,Steel floor beam,,482,472,10,0,0
+B166759QMDOTNBI,205,Reinforced concrete column,,7,7,0,0,0
+B166759QMDOTNBI,215,Reinforced concrete abutment,,39,39,0,0,0
+B166759QMDOTNBI,234,Reinforced concrete pier cap,,270,242,28,0,0
+B166759QMDOTNBI,300,Strip seal expansion joint,,40,16,0,24,0
+B166759QMDOTNBI,310,Elastomeric bearing,,26,16,10,0,0
+B166759QMDOTNBI,330,Metal bridge railing,,130,93,9,28,0
+B166759QMDOTNBI,331,Reinforced concrete bridge railing,,130,110,20,0,0
+B166759QMDOTNBI,510,Wearing surface,12,3627,3430,197,0,0
+B166759QMDOTNBI,515,Steel protective coating,152,4196,4112,84,0,0
+B166759QMDOTNBI,515,Steel protective coating,330,323,290,33,0,0
+B1668182PDOTNBI,15,Prestressed concrete top flange,,40057,39980,65,12,0
+B1668182PDOTNBI,104,Prestressed concrete closed web/box girder,,1233,1123,66,44,0
+B1668182PDOTNBI,204,Prestressed concrete column,,2,2,0,0,0
+B1668182PDOTNBI,205,Reinforced concrete column,,5,5,0,0,0
+B1668182PDOTNBI,215,Reinforced concrete abutment,,44,44,0,0,0
+B1668182PDOTNBI,234,Reinforced concrete pier cap,,102,89,13,0,0
+B1668182PDOTNBI,303,Assembly joint with seal,,60,50,10,0,0
+B1668182PDOTNBI,311,Movable bearing,,10,6,4,0,0
+B1668182PDOTNBI,313,Fixed bearing,,2,1,1,0,0
+B1668182PDOTNBI,331,Reinforced concrete bridge railing,,2465,2462,3,0,0
+B1668182PDOTNBI,510,Wearing surface,15,35050,34700,350,0,0
+B1669168VDOTNBI,12,Reinforced concrete deck,,12206,11373,833,0,0
+B1669168VDOTNBI,102,Steel closed web/box girder,,431,431,0,0,0
+B1669168VDOTNBI,205,Reinforced concrete column,,3,3,0,0,0
+B1669168VDOTNBI,234,Reinforced concrete pier cap,,41,41,0,0,0
+B1669168VDOTNBI,303,Assembly joint with seal,,25,0,25,0,0
+B1669168VDOTNBI,313,Fixed bearing,,2,2,0,0,0
+B1669168VDOTNBI,314,Pot bearing,,4,1,3,0,0
+B1669168VDOTNBI,331,Reinforced concrete bridge railing,,889,859,30,0,0
+B1669168VDOTNBI,510,Wearing surface,12,10328,0,10328,0,0
+B1669168VDOTNBI,515,Steel protective coating,102,11206,11186,20,0,0
+B1669168VDOTNBI,515,Steel protective coating,313,12,12,0,0,0
+B167028W4DOTNBI,12,Reinforced concrete deck,,6366,6270,95,1,0
+B167028W4DOTNBI,109,Prestressed concrete open girder/beam,,285,235,50,0,0
+B167028W4DOTNBI,205,Reinforced concrete column,,39,7,30,2,0
+B167028W4DOTNBI,234,Reinforced concrete pier cap,,120,95,21,4,0
+B167028W4DOTNBI,331,Reinforced concrete bridge railing,,185,150,35,0,0
+B167028W4DOTNBI,510,Wearing surface,12,5946,5450,373,123,0
+B167038M6DOTNBI,12,Reinforced concrete deck,,5569,5437,132,0,0
+B167038M6DOTNBI,109,Prestressed concrete open girder/beam,,693,691,2,0,0
+B167038M6DOTNBI,204,Prestressed concrete column,,12,9,3,0,0
+B167038M6DOTNBI,215,Reinforced concrete abutment,,34,34,0,0,0
+B167038M6DOTNBI,234,Reinforced concrete pier cap,,57,49,8,0,0
+B167038M6DOTNBI,300,Strip seal expansion joint,,61,0,61,0,0
+B167038M6DOTNBI,310,Elastomeric bearing,,16,12,4,0,0
+B167038M6DOTNBI,331,Reinforced concrete bridge railing,,347,297,50,0,0
+B167038M6DOTNBI,510,Wearing surface,12,4829,4629,200,0,0
+C010084DMDOTNBI,12,Reinforced concrete deck,,3962,0,3391,571,0
+C010084DMDOTNBI,28,"Steel deck, open grid",,1697,1697,0,0,0
+C010084DMDOTNBI,107,Steel open girder/beam,,107,0,50,50,7
+C010084DMDOTNBI,113,Steel stringer,,1918,1893,20,5,0
+C010084DMDOTNBI,152,Steel floor beam,,196,196,0,0,0
+C010084DMDOTNBI,210,Reinforced concrete pier wall,,120,32,0,82,6
+C010084DMDOTNBI,217,Masonry abutment,,120,0,115,5,0
+C010084DMDOTNBI,311,Movable bearing,,38,0,38,0,0
+C010084DMDOTNBI,313,Fixed bearing,,38,0,0,37,1
+C010084DMDOTNBI,330,Metal bridge railing,,240,0,225,14,1
+C010084DMDOTNBI,510,Wearing surface,12,2727,206,2281,240,0
+C010084DMDOTNBI,515,Steel protective coating,28,5091,5091,0,0,0
+C010084DMDOTNBI,515,Steel protective coating,107,1819,0,0,945,874
+C010084DMDOTNBI,515,Steel protective coating,152,1544,1544,0,0,0
+C010084DMDOTNBI,515,Steel protective coating,311,108,0,0,108,0
+C010084DMDOTNBI,515,Steel protective coating,313,128,0,0,128,0
+C010084DMDOTNBI,515,Steel protective coating,330,1080,0,0,270,810
+C010084DMDOTNBI,515,Steel protective coating,113,2389,2389,0,0,0
+C010143FVDOT634,12,Reinforced concrete deck,,4719,348,4201,170,0
+C010143FVDOT634,107,Steel open girder/beam,,962,32,817,111,2
+C010143FVDOT634,215,Reinforced concrete abutment,,318,261,13,44,0
+C010143FVDOT634,217,Masonry abutment,,318,304,11,3,0
+C010143FVDOT634,301,Pourable joint seal,,141,141,0,0,0
+C010143FVDOT634,311,Movable bearing,,26,0,26,0,0
+C010143FVDOT634,313,Fixed bearing,,26,0,26,0,0
+C010143FVDOT634,330,Metal bridge railing,,72,51,16,5,0
+C010143FVDOT634,510,Wearing surface,12,3579,2688,670,221,0
+C010143FVDOT634,515,Steel protective coating,313,65,0,0,65,0
+C010143FVDOT634,515,Steel protective coating,311,65,0,0,65,0
+C010143FVDOT634,515,Steel protective coating,107,7624,2551,0,4452,621
+C010143FVDOT634,515,Steel protective coating,330,504,378,100,26,0
+C010143FVDOT634,521,Concrete protective coating,215,954,954,0,0,0
+C010314DRDOTNBI,12,Reinforced concrete deck,,4130,4130,0,0,0
+C010314DRDOTNBI,104,Prestressed concrete closed web/box girder,,940,824,36,53,27
+C010314DRDOTNBI,215,Reinforced concrete abutment,,133,107,20,6,0
+C010314DRDOTNBI,302,Compression joint seal,,96,0,66,30,0
+C010314DRDOTNBI,310,Elastomeric bearing,,15,15,0,0,0
+C010314DRDOTNBI,313,Fixed bearing,,15,15,0,0,0
+C010314DRDOTNBI,330,Metal bridge railing,,182,169,13,0,0
+C010314DRDOTNBI,510,Wearing surface,12,3360,2917,428,15,0
+C010394DNDOTNBI,12,Reinforced concrete deck,,22289,19240,1937,1068,44
+C010394DNDOTNBI,38,Reinforced concrete slab,,336,250,31,55,0
+C010394DNDOTNBI,109,Prestressed concrete open girder/beam,,4565,4018,299,248,0
+C010394DNDOTNBI,215,Reinforced concrete abutment,,130,74,43,13,0
+C010394DNDOTNBI,217,Masonry abutment,,217,207,0,10,0
+C010394DNDOTNBI,225,Steel pile,,170,0,169,0,1
+C010394DNDOTNBI,234,Reinforced concrete pier cap,,604,306,155,143,0
+C010394DNDOTNBI,301,Pourable joint seal,,567,340,111,116,0
+C010394DNDOTNBI,311,Movable bearing,,83,0,40,43,0
+C010394DNDOTNBI,313,Fixed bearing,,86,0,52,34,0
+C010394DNDOTNBI,330,Metal bridge railing,,1160,245,752,113,50
+C010394DNDOTNBI,331,Reinforced concrete bridge railing,,1160,830,45,285,0
+C010394DNDOTNBI,510,Wearing surface,12,19105,16769,902,1433,1
+C010394DNDOTNBI,510,Wearing surface,38,288,277,0,11,0
+C010394DNDOTNBI,515,Steel protective coating,330,2586,517,0,647,1422
+C010394DNDOTNBI,515,Steel protective coating,313,172,0,0,0,172
+C010394DNDOTNBI,515,Steel protective coating,225,4673,0,4670,0,3
+C010394DNDOTNBI,515,Steel protective coating,311,166,0,0,0,166
+C05025BGCDOTNBI,144,Reinforced concrete arch,,352,330,22,0,0
+C05025BGCDOTNBI,215,Reinforced concrete abutment,,132,132,0,0,0
+N050060A3DOTNBI,38,Reinforced concrete slab,,1186,1016,120,50,0
+N050060A3DOTNBI,215,Reinforced concrete abutment,,120,80,30,10,0
+N050060A3DOTNBI,331,Reinforced concrete bridge railing,,48,23,15,10,0
+N050060A3DOTNBI,510,Wearing surface,38,1065,1065,0,0,0
+N050090A1DOTNBI,12,Reinforced concrete deck,,2061,1861,160,40,0
+N050090A1DOTNBI,107,Steel open girder/beam,,387,66,301,20,0
+N050090A1DOTNBI,215,Reinforced concrete abutment,,201,147,40,10,4
+N050090A1DOTNBI,311,Movable bearing,,9,0,2,0,7
+N050090A1DOTNBI,313,Fixed bearing,,9,0,3,0,6
+N050090A1DOTNBI,331,Reinforced concrete bridge railing,,95,55,0,40,0
+N050090A1DOTNBI,510,Wearing surface,12,1891,1891,0,0,0
+N050090A1DOTNBI,515,Steel protective coating,311,27,0,0,0,27
+N050090A1DOTNBI,515,Steel protective coating,107,2950,0,2400,400,150
+N050090A1DOTNBI,515,Steel protective coating,313,27,0,0,0,27
+P100650B3DOTNBI,16,Reinforced concrete top flange,,1784,1574,210,0,0
+P100650B3DOTNBI,110,Reinforced concrete open girder/beam,,370,250,120,0,0
+P100650B3DOTNBI,215,Reinforced concrete abutment,,183,138,43,2,0
+P100650B3DOTNBI,331,Reinforced concrete bridge railing,,74,69,5,0,0
+P100650B3DOTNBI,510,Wearing surface,16,1346,1046,300,0,0
+S1000509RDOTNBI,16,Reinforced concrete top flange,,1811,1486,305,20,0
+S1000509RDOTNBI,110,Reinforced concrete open girder/beam,,344,150,176,15,3
+S1000509RDOTNBI,215,Reinforced concrete abutment,,145,0,37,108,0
+S1000509RDOTNBI,310,Elastomeric bearing,,4,4,0,0,0
+S1000509RDOTNBI,331,Reinforced concrete bridge railing,,101,81,0,20,0
+S1000509RDOTNBI,510,Wearing surface,16,1323,1323,0,0,0
+S1003409QDOTNBI,12,Reinforced concrete deck,,12244,12110,130,4,0
+S1003409QDOTNBI,107,Steel open girder/beam,,1618,1586,0,30,2
+S1003409QDOTNBI,210,Reinforced concrete pier wall,,122,50,72,0,0
+S1003409QDOTNBI,215,Reinforced concrete abutment,,195,0,173,22,0
+S1003409QDOTNBI,234,Reinforced concrete pier cap,,116,28,88,0,0
+S1003409QDOTNBI,302,Compression joint seal,,51,19,10,22,0
+S1003409QDOTNBI,311,Movable bearing,,20,0,16,4,0
+S1003409QDOTNBI,313,Fixed bearing,,20,0,16,4,0
+S1003409QDOTNBI,330,Metal bridge railing,,539,538,0,1,0
+S1003409QDOTNBI,331,Reinforced concrete bridge railing,,563,163,100,300,0
+S1003409QDOTNBI,510,Wearing surface,12,11150,11130,0,20,0
+S1003409QDOTNBI,515,Steel protective coating,107,24138,23888,100,100,50
+S1003409QDOTNBI,515,Steel protective coating,311,60,20,0,10,30
+S1003409QDOTNBI,515,Steel protective coating,313,60,20,0,10,30
+S170193GCDOT634,12,Reinforced concrete deck,,3616,3616,0,0,0
+S170193GCDOT634,107,Steel open girder/beam,,663,660,3,0,0
+S170193GCDOT634,217,Masonry abutment,,190,0,0,190,0
+S170193GCDOT634,310,Elastomeric bearing,,24,24,0,0,0
+S170193GCDOT634,331,Reinforced concrete bridge railing,,122,122,0,0,0
+S170193GCDOT634,510,Wearing surface,12,2825,2775,50,0,0
+S170193GCDOT634,515,Steel protective coating,107,1650,1641,0,9,0
+S170193GCDOT634,521,Concrete protective coating,12,2825,2825,0,0,0
+S170224E2DOTNBI,12,Reinforced concrete deck,,18920,18248,672,0,0
+S170224E2DOTNBI,113,Steel stringer,,4676,4561,60,36,19
+S170224E2DOTNBI,120,Steel truss,,516,0,386,70,60
+S170224E2DOTNBI,152,Steel floor beam,,790,691,67,10,22
+S170224E2DOTNBI,215,Reinforced concrete abutment,,238,0,154,73,11
+S170224E2DOTNBI,306,Other joint,,308,243,65,0,0
+S170224E2DOTNBI,311,Movable bearing,,3,0,0,3,0
+S170224E2DOTNBI,313,Fixed bearing,,3,0,0,3,0
+S170224E2DOTNBI,330,Metal bridge railing,,498,37,354,106,1
+S170224E2DOTNBI,510,Wearing surface,12,13760,12772,403,585,0
+S170224E2DOTNBI,515,Steel protective coating,120,19989,13069,200,5640,1080
+S170224E2DOTNBI,515,Steel protective coating,311,78,0,39,39,0
+S170224E2DOTNBI,515,Steel protective coating,152,9480,0,8700,96,684
+S170224E2DOTNBI,515,Steel protective coating,330,1040,32,664,308,36
+S170224E2DOTNBI,515,Steel protective coating,313,78,0,39,39,0
+S170224E2DOTNBI,515,Steel protective coating,113,23314,23045,0,0,269
+S170293BNDOTNBI,12,Reinforced concrete deck,,11329,10870,452,7,0
+S170293BNDOTNBI,107,Steel open girder/beam,,1491,1151,174,166,0
+S170293BNDOTNBI,215,Reinforced concrete abutment,,281,263,14,4,0
+S170293BNDOTNBI,302,Compression joint seal,,70,70,0,0,0
+S170293BNDOTNBI,303,Assembly joint with seal,,70,0,70,0,0
+S170293BNDOTNBI,306,Other joint,,139,139,0,0,0
+S170293BNDOTNBI,311,Movable bearing,,18,15,0,3,0
+S170293BNDOTNBI,313,Fixed bearing,,18,15,0,3,0
+S170293BNDOTNBI,330,Metal bridge railing,,163,163,0,0,0
+S170293BNDOTNBI,331,Reinforced concrete bridge railing,,163,117,0,16,30
+S170293BNDOTNBI,510,Wearing surface,12,10473,10391,82,0,0
+S170293BNDOTNBI,515,Steel protective coating,311,55,1,0,54,0
+S170293BNDOTNBI,515,Steel protective coating,107,13239,0,0,13239,0
+S170293BNDOTNBI,515,Steel protective coating,313,55,0,0,55,0
+S170333BLDOTNBI,12,Reinforced concrete deck,,13015,11590,748,677,0
+S170333BLDOTNBI,107,Steel open girder/beam,,165,50,43,67,5
+S170333BLDOTNBI,113,Steel stringer,,1980,1674,282,24,0
+S170333BLDOTNBI,210,Reinforced concrete pier wall,,66,37,14,15,0
+S170333BLDOTNBI,215,Reinforced concrete abutment,,54,22,16,16,0
+S170333BLDOTNBI,234,Reinforced concrete pier cap,,82,32,29,17,4
+S170333BLDOTNBI,302,Compression joint seal,,94,66,0,0,28
+S170333BLDOTNBI,311,Movable bearing,,12,0,8,4,0
+S170333BLDOTNBI,313,Fixed bearing,,6,0,6,0,0
+S170333BLDOTNBI,330,Metal bridge railing,,941,777,141,22,1
+S170333BLDOTNBI,331,Reinforced concrete bridge railing,,941,757,144,40,0
+S170333BLDOTNBI,510,Wearing surface,12,11650,11283,0,367,0
+S170333BLDOTNBI,515,Steel protective coating,313,30,15,6,9,0
+S170333BLDOTNBI,515,Steel protective coating,311,56,0,11,17,28
+S170333BLDOTNBI,515,Steel protective coating,107,1814,833,284,284,413
+S170333BLDOTNBI,515,Steel protective coating,113,19800,16980,2100,240,480
+S170394E6DOTNBI,12,Reinforced concrete deck,,26034,19498,6510,26,0
+S170394E6DOTNBI,38,Reinforced concrete slab,,8755,7879,876,0,0
+S170394E6DOTNBI,107,Steel open girder/beam,,5300,2076,3105,119,0
+S170394E6DOTNBI,110,Reinforced concrete open girder/beam,,204,201,0,3,0
+S170394E6DOTNBI,205,Reinforced concrete column,,12,2,5,5,0
+S170394E6DOTNBI,210,Reinforced concrete pier wall,,602,368,192,42,0
+S170394E6DOTNBI,215,Reinforced concrete abutment,,34,9,20,5,0
+S170394E6DOTNBI,231,Steel pier cap,,329,159,0,170,0
+S170394E6DOTNBI,234,Reinforced concrete pier cap,,248,151,79,18,0
+S170394E6DOTNBI,301,Pourable joint seal,,536,305,170,61,0
+S170394E6DOTNBI,311,Movable bearing,,59,48,2,9,0
+S170394E6DOTNBI,313,Fixed bearing,,66,59,5,2,0
+S170394E6DOTNBI,331,Reinforced concrete bridge railing,,2046,2041,5,0,0
+S170394E6DOTNBI,510,Wearing surface,12,23737,23509,218,10,0
+S170394E6DOTNBI,510,Wearing surface,38,7983,7853,100,30,0
+S170394E6DOTNBI,515,Steel protective coating,231,3247,3247,0,0,0
+S170394E6DOTNBI,515,Steel protective coating,313,99,99,0,0,0
+S170394E6DOTNBI,515,Steel protective coating,311,89,89,0,0,0
+S170394E6DOTNBI,515,Steel protective coating,107,47700,11350,0,26472,9878
+S260134H6DOTNBI,12,Reinforced concrete deck,,4823,4020,800,3,0
+S260134H6DOTNBI,107,Steel open girder/beam,,610,518,62,30,0
+S260134H6DOTNBI,205,Reinforced concrete column,,4,0,0,4,0
+S260134H6DOTNBI,215,Reinforced concrete abutment,,90,35,40,15,0
+S260134H6DOTNBI,234,Reinforced concrete pier cap,,90,25,22,43,0
+S260134H6DOTNBI,302,Compression joint seal,,42,0,26,16,0
+S260134H6DOTNBI,311,Movable bearing,,24,16,8,0,0
+S260134H6DOTNBI,313,Fixed bearing,,12,0,8,4,0
+S260134H6DOTNBI,331,Reinforced concrete bridge railing,,210,179,21,10,0
+S260134H6DOTNBI,510,Wearing surface,12,4073,3273,0,800,0
+S260134H6DOTNBI,515,Steel protective coating,311,72,0,48,24,0
+S260134H6DOTNBI,515,Steel protective coating,107,4575,0,4350,225,0
+S260134H6DOTNBI,515,Steel protective coating,313,36,0,24,12,0
+S260154H2DOTNBI,12,Reinforced concrete deck,,6943,6936,0,7,0
+S260154H2DOTNBI,107,Steel open girder/beam,,923,0,843,80,0
+S260154H2DOTNBI,205,Reinforced concrete column,,4,1,3,0,0
+S260154H2DOTNBI,215,Reinforced concrete abutment,,94,92,2,0,0
+S260154H2DOTNBI,234,Reinforced concrete pier cap,,91,70,17,4,0
+S260154H2DOTNBI,300,Strip seal expansion joint,,85,85,0,0,0
+S260154H2DOTNBI,301,Pourable joint seal,,85,43,42,0,0
+S260154H2DOTNBI,311,Movable bearing,,24,0,14,8,2
+S260154H2DOTNBI,313,Fixed bearing,,12,0,0,12,0
+S260154H2DOTNBI,331,Reinforced concrete bridge railing,,306,306,0,0,0
+S260154H2DOTNBI,510,Wearing surface,12,6480,3420,3030,30,0
+S260154H2DOTNBI,515,Steel protective coating,107,7952,290,5040,1152,1470
+S260154H2DOTNBI,515,Steel protective coating,311,96,0,0,64,32
+S260154H2DOTNBI,515,Steel protective coating,313,48,0,0,16,32
+W22007AUHDOTNBI,12,Reinforced concrete deck,,2826,2826,0,0,0
+W22007AUHDOTNBI,104,Prestressed concrete closed web/box girder,,436,436,0,0,0
+W22007AUHDOTNBI,215,Reinforced concrete abutment,,82,82,0,0,0
+W22007AUHDOTNBI,306,Other joint,,66,66,0,0,0
+W22007AUHDOTNBI,331,Reinforced concrete bridge railing,,172,172,0,0,0
+W22007AUHDOTNBI,510,Wearing surface,12,2261,2011,250,0,0
+W370050ABDOTNBI,16,Reinforced concrete top flange,,1321,996,277,45,3
+W370050ABDOTNBI,110,Reinforced concrete open girder/beam,,266,186,57,23,0
+W370050ABDOTNBI,215,Reinforced concrete abutment,,150,95,39,16,0
+W370050ABDOTNBI,331,Reinforced concrete bridge railing,,80,0,30,50,0
+W370050ABDOTNBI,510,Wearing surface,16,988,988,0,0,0
+W37015C4RDOTNBI,12,Reinforced concrete deck,,3406,3406,0,0,0
+W37015C4RDOTNBI,109,Prestressed concrete open girder/beam,,733,733,0,0,0
+W37015C4RDOTNBI,210,Reinforced concrete pier wall,,30,30,0,0,0
+W37015C4RDOTNBI,215,Reinforced concrete abutment,,57,57,0,0,0
+W37015C4RDOTNBI,310,Elastomeric bearing,,12,12,0,0,0
+W37015C4RDOTNBI,330,Metal bridge railing,,125,125,0,0,0
+W37015C4RDOTNBI,510,Wearing surface,12,2827,2827,0,0,0
+W37015C4RDOTNBI,515,Steel protective coating,330,1388,1388,0,0,0

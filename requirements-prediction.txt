@@ -1,0 +1,14 @@
+# Runtime dependencies of the prediction engine:
+# data_loader.py, prediction.py, backtest.py, survival.py, prediction_tool_specs.py
+# Tested with Python 3.13.7, pandas 2.3.3 and numpy 2.3.3.
+# (The root requirements.txt is for the Vercel function in api/ and is left unchanged.)
+pandas>=2.0,<3
+numpy>=1.24
+
+# Optional, tests only. Each cross-check is skipped when its package is missing:
+# - tests/test_backtest.py checks the metrics and the logistic-regression fit
+#   against scikit-learn (tested with 1.7.2).
+# - tests/test_survival.py checks Kaplan-Meier, the log-rank test and Byar's
+#   interval against SciPy (tested with 1.16.2; ecdf and logrank need >= 1.11).
+# scikit-learn>=1.3
+# scipy>=1.11
