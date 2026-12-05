@@ -9,18 +9,18 @@ export default function ImpactCounter({ row, year, actNow, budget, fundedCount, 
   const max = Math.max(dn, 1);
 
   return (
-    <div className="bg-hero relative overflow-hidden rounded-card p-6 text-white shadow-card">
-      <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+    <div className="bg-hero relative overflow-hidden rounded-card px-6 py-4 text-white shadow-card">
+      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-center">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-200/80">
             <Icon name="clock" className="h-4 w-4" /> {year === 0 ? "Today" : `In ${year} ${year === 1 ? "year" : "years"}`}
           </p>
           {year === 0 ? (
-            <p className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">
+            <p className="mt-1 text-xl font-bold leading-snug sm:text-2xl">
               <span className="text-gradient">{Math.round(dn)} bridges</span> are in Poor condition today.
             </p>
           ) : (
-            <p className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">
+            <p className="mt-1 text-xl font-bold leading-snug sm:text-2xl">
               ~<span className="text-gradient">{Math.round(dn)} bridges</span> likely Poor if we do nothing
               {actNow && (
                 <>
@@ -30,13 +30,13 @@ export default function ImpactCounter({ row, year, actNow, budget, fundedCount, 
               .
             </p>
           )}
-          <p className="mt-2 max-w-xl text-sm text-indigo-100/80">
+          <p className="mt-1 max-w-xl text-xs text-indigo-100/80 sm:text-sm">
             {actNow
               ? `Funding ${fundedCount} preventive projects avoids about ${fewer.toFixed(1)} Poor bridges by then, with an expected net benefit of ${money(netBenefit)} (${planYears}-year plan).`
               : "Switch to “Act now” to see how a preventive budget changes the picture."}
           </p>
         </div>
-        <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+        <div className="flex flex-col gap-2.5 rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur">
           {[
             ["Do nothing", dn, "linear-gradient(90deg,#f97316,#ef4444)"],
             ...(actNow ? [[`Act now (${money(budget)})`, an, "linear-gradient(90deg,#10b981,#06b6d4)"]] : []),

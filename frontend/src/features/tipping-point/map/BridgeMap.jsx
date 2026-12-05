@@ -21,7 +21,7 @@ function FitBounds({ points }) {
  * bridges: map-endpoint rows; probKey: "p_do_nothing" | "p_act_now"; year: index into the arrays.
  * focus: bridges to fit the view to (region filter).
  */
-export default function BridgeMap({ bridges, focus, probKey, year, thresholds, showFunded, selectedId, onSelect }) {
+export default function BridgeMap({ bridges, focus, probKey, year, thresholds, showFunded, selectedId, onSelect, changed }) {
   const points = useMemo(() => focus.map((b) => [b.lat, b.lon]), [focus]);
 
   return (
@@ -32,12 +32,13 @@ export default function BridgeMap({ bridges, focus, probKey, year, thresholds, s
         const p = b[probKey][year];
         const state = faceFor(p, thresholds);
         const selected = b.bridge_id === selectedId;
+        const pulse = changed?.has(b.bridge_id) ?? false;
         return (
           <Marker
             key={b.bridge_id}
             position={[b.lat, b.lon]}
-            icon={faceIcon(state, { funded: showFunded && b.funded, selected })}
-            zIndexOffset={selected ? 1000 : state === "red" ? 200 : state === "amber" ? 100 : 0}
+            icon={faceIcon(state, { funded: showFunded && b.funded, selected, pulse })}
+            zIndexOffset={selected ? 1000 : pulse ? 500 : state === "red" ? 200 : state === "amber" ? 100 : 0}
             eventHandlers={{ click: () => onSelect(b.bridge_id) }}
             title={`${shortId(b.bridge_id)}: ${FACE[state].label}`}
           >

@@ -162,6 +162,33 @@
 .tp-face:hover > div {
   transform: scale(1.15);
 }
+/* Ring that pulses out of a face whose state changed this year */
+.tp-pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 3px solid var(--pulse);
+  animation: tp-pulse 1s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes tp-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.tp-face-changed > div {
+  animation: tp-pop 0.45s ease-out;
+}
+@keyframes tp-pop {
+  50% {
+    transform: scale(1.35);
+  }
+}
 .leaflet-container {
   font-family: inherit;
 }

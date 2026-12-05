@@ -6,11 +6,36 @@ export const FACE = {
   red: { label: "Likely Poor", color: "#ef4444", ring: "#b91c1c" },
 };
 
+const RANK = { green: 0, amber: 1, red: 2 };
+
 /** Face state for a probability of being Poor. */
 export function faceFor(p, thresholds) {
   if (p >= thresholds.red) return "red";
   if (p >= thresholds.amber) return "amber";
   return "green";
+}
+
+/**
+ * Year-by-year face changes for one scenario.
+ * Returns [{ year, toRed, toAmber, improved, same, kept }] for years 1..max,
+ * where `kept` = bridges red under do-nothing but not red under this scenario.
+ */
+export function yearlyChanges(bridges, probKey, thresholds, maxYears) {
+  const out = [];
+  for (let t = 1; t <= maxYears; t++) {
+    const row = { year: t, toRed: 0, toAmber: 0, improved: 0, same: 0, kept: 0 };
+    for (const b of bridges) {
+      const prev = faceFor(b[probKey][t - 1], thresholds);
+      const now = faceFor(b[probKey][t], thresholds);
+      if (now === prev) row.same += 1;
+      else if (RANK[now] < RANK[prev]) row.improved += 1;
+      else if (now === "red") row.toRed += 1;
+      else row.toAmber += 1;
+      if (probKey === "p_act_now" && faceFor(b.p_do_nothing[t], thresholds) === "red" && now !== "red") row.kept += 1;
+    }
+    out.push(row);
+  }
+  return out;
 }
 
 const MOUTH = {
@@ -32,18 +57,22 @@ export function faceSvg(state, size = 28) {
 
 const cache = new Map();
 
-/** Leaflet divIcon for a face; funded bridges get a blue ring, the selected one is enlarged. */
-export function faceIcon(state, { funded = false, selected = false } = {}) {
-  const key = `${state}|${funded}|${selected}`;
+/**
+ * Leaflet divIcon for a face. Funded bridges get a blue ring, the selected one is
+ * enlarged, and `pulse` plays a ring animation (face changed this year).
+ */
+export function faceIcon(state, { funded = false, selected = false, pulse = false } = {}) {
+  const key = `${state}|${funded}|${selected}|${pulse}`;
   if (!cache.has(key)) {
     const size = selected ? 38 : 28;
     const ring = funded ? "box-shadow:0 0 0 3px #2563eb,0 2px 6px rgb(15 23 42/.35);" : "box-shadow:0 2px 6px rgb(15 23 42/.3);";
     const sel = selected ? "outline:3px solid #0f172a;outline-offset:2px;" : "";
+    const pulseEl = pulse ? `<span class="tp-pulse" style="--pulse:${FACE[state].color}"></span>` : "";
     cache.set(
       key,
       L.divIcon({
-        className: "tp-face",
-        html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;${ring}${sel}transition:transform .15s">${faceSvg(state, size)}</div>`,
+        className: pulse ? "tp-face tp-face-changed" : "tp-face",
+        html: `<div style="position:relative;width:${size}px;height:${size}px;border-radius:9999px;${ring}${sel}transition:transform .15s">${pulseEl}${faceSvg(state, size)}</div>`,
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
       }),
