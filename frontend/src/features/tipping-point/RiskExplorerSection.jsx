@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Card, CardBody, CardHeader, DataTable, Input, Select, Slider } from "../../components/ui";
 import { money, num, pct } from "../../lib/format.js";
-import { ConditionBadge, RiskBadge, shortId } from "./shared.jsx";
+import { BridgeLink, ConditionBadge, RiskBadge } from "./shared.jsx";
 
 const CONDITION_OPTIONS = [
   { value: "all", label: "All conditions" },
@@ -48,7 +48,7 @@ export default function RiskExplorerSection({ bridges, onSelectBridge }) {
           onRowClick={(r) => onSelectBridge(r.bridge_id)}
           initialSort={{ key: "risk_probability", dir: "desc" }}
           columns={[
-            { key: "bridge_id", label: "Bridge", render: (r) => <span className="font-medium">{shortId(r.bridge_id)}</span> },
+            { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
             { key: "town", label: "Town" },
             { key: "facility", label: "Carries", className: "max-w-48 truncate" },
             { key: "condition", label: "Condition", render: (r) => <ConditionBadge code={r.condition} /> },

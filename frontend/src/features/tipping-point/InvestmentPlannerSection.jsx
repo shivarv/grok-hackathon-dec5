@@ -3,13 +3,13 @@ import { tpApi } from "../../api/tippingPointApi.js";
 import { Card, CardBody, CardHeader, DataTable, Input, Slider, StatCard, Tabs } from "../../components/ui";
 import { useAsync, useDebounced } from "../../hooks/useAsync.js";
 import { money, num, pct } from "../../lib/format.js";
-import { ConditionBadge, List, LoadError, Loading, RiskBadge, shortId } from "./shared.jsx";
+import { BridgeLink, ConditionBadge, List, LoadError, Loading, RiskBadge } from "./shared.jsx";
 
 const MIN = 100_000;
 const MAX = 10_000_000;
 
 const columns = (onSelectBridge) => [
-  { key: "bridge_id", label: "Bridge", render: (r) => <button className="font-medium text-primary hover:underline" onClick={() => onSelectBridge(r.bridge_id)}>{shortId(r.bridge_id)}</button> },
+  { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
   { key: "town", label: "Town" },
   { key: "condition", label: "Condition", render: (r) => <ConditionBadge code={r.condition} /> },
   { key: "risk_probability", label: "Risk", align: "right", render: (r) => <RiskBadge p={r.risk_probability} /> },
