@@ -7,7 +7,7 @@ function Hero({ summary }) {
   const ratio = summary.total_preventive_investment ? summary.total_net_benefit / summary.total_preventive_investment : null;
   const total = summary.total_bridges || 1;
   return (
-    <div className="bg-hero animate-rise relative overflow-hidden rounded-card p-6 text-white shadow-card sm:p-8">
+    <div className="bg-hero relative overflow-hidden rounded-card p-6 text-white shadow-card sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-200/80">

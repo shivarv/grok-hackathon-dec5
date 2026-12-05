@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn.js";
 export function Card({ className, children, ...props }) {
   return (
     <div
-      className={cn("animate-rise rounded-card border border-border/70 bg-surface/95 shadow-card backdrop-blur", className)}
+      className={cn("rounded-card border border-border/70 bg-surface/95 shadow-card backdrop-blur", className)}
       {...props}
     >
       {children}

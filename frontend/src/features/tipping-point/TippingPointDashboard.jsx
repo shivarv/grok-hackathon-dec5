@@ -20,7 +20,7 @@ const SECTIONS = [
   { value: "assistant", label: "Grok assistant" },
 ];
 
-const HORIZONS = [1, 2, 3, 5, 7, 10].map((y) => ({ value: String(y), label: `${y}-year horizon` }));
+const HORIZONS = [1, 2, 3, 5, 7, 10].map((y) => ({ value: String(y), label: `${y} ${y === 1 ? "year" : "years"}` }));
 
 export default function TippingPointDashboard() {
   const [section, setSection] = useState("overview");
@@ -44,7 +44,7 @@ export default function TippingPointDashboard() {
           <Tabs options={SECTIONS} value={section} onChange={setSection} />
         </div>
         <div className="grid grid-cols-2 gap-4 lg:w-[28rem]">
-          <Select options={HORIZONS} value={String(years)} onChange={(v) => setYears(Number(v))} aria-label="Prediction horizon" />
+          <Select label="Horizon" options={HORIZONS} value={String(years)} onChange={(v) => setYears(Number(v))} />
           <Slider label="Effectiveness" value={effectiveness} onChange={setEffectiveness} min={0} max={1} step={0.05} format={(v) => pct(v)} />
         </div>
       </div>
@@ -54,7 +54,7 @@ export default function TippingPointDashboard() {
       {!data.data && data.loading && <Loading />}
 
       {summary && bridges && (
-        <div className={data.loading ? "opacity-60 transition-opacity" : ""}>
+        <div key={section} className={`animate-section ${data.loading ? "opacity-60 transition-opacity" : ""}`}>
           {section === "overview" && <OverviewSection summary={summary} bridges={bridges} onSelectBridge={openBridge} />}
           {section === "explorer" && <RiskExplorerSection bridges={bridges} onSelectBridge={openBridge} />}
           {section === "cost" && (
