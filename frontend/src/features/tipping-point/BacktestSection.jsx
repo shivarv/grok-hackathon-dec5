@@ -67,6 +67,7 @@ export default function BacktestSection() {
               <CardBody>
                 <DataTable
                   rows={d.top_predictions}
+                  pageSize={10}
                   rowKey={(r) => r.bridge_id}
                   columns={[
                     { key: "bridge_id", label: "Bridge", render: (r) => <span className="font-medium">{shortId(r.bridge_id)}</span> },

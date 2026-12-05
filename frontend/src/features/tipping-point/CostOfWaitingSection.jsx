@@ -2,9 +2,9 @@ import { useState } from "react";
 import { tpApi } from "../../api/tippingPointApi.js";
 import BarCompare from "../../components/charts/BarCompare.jsx";
 import LineChart from "../../components/charts/LineChart.jsx";
-import { Card, CardBody, CardHeader, Checkbox, DataTable, Input, Select, Slider, StatCard } from "../../components/ui";
+import { Alert, Card, CardBody, CardHeader, Checkbox, DataTable, Input, Select, Slider, StatCard } from "../../components/ui";
 import { useAsync, useDebounced } from "../../hooks/useAsync.js";
-import { money, pct } from "../../lib/format.js";
+import { money, num, pct } from "../../lib/format.js";
 import AuditControls from "./AuditControls.jsx";
 import { ConditionBadge, List, LoadError, Loading, MockNotice, shortId } from "./shared.jsx";
 
@@ -26,16 +26,49 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
     rehabilitation_cost: toNumberOrUndefined(rehab),
   });
 
-  const cost = useAsync(() => (bridgeId ? tpApi.cost(bridgeId, params) : Promise.resolve(null)), [bridgeId, JSON.stringify(params)]);
+  const bridge = bridges.find((b) => b.bridge_id === bridgeId);
+  // Poor / scour-critical bridges have no fair->poor risk to price: show a review summary instead.
+  const reviewOnly = Boolean(bridge && bridge.risk_probability === null);
+  const cost = useAsync(
+    () => (bridgeId && !reviewOnly ? tpApi.cost(bridgeId, params) : Promise.resolve(null)),
+    [bridgeId, reviewOnly, JSON.stringify(params)],
+  );
   const history = useAsync(() => (bridgeId ? tpApi.history(bridgeId) : Promise.resolve([])), [bridgeId]);
 
-  const options = bridges
-    .filter((b) => b.risk_probability !== null)
-    .sort((a, b) => b.risk_probability - a.risk_probability)
-    .map((b) => ({ value: b.bridge_id, label: `${shortId(b.bridge_id)} · ${b.town} · ${b.facility} (${pct(b.risk_probability)})` }));
-  const bridge = bridges.find((b) => b.bridge_id === bridgeId);
+  const options = [...bridges]
+    .sort((a, b) => (b.risk_probability ?? -1) - (a.risk_probability ?? -1))
+    .map((b) => ({
+      value: b.bridge_id,
+      label: `${shortId(b.bridge_id)} · ${b.town} · ${b.facility} (${b.risk_probability === null ? "engineering review" : pct(b.risk_probability)})`,
+    }));
   const r = cost.data;
   const net = r?.expected_net_benefit;
+
+  const historyCard = (
+    <Card>
+      <CardHeader title="Condition rating history (NBI)" description="Real inspection ratings, 0-9 scale. 4 or below is Poor." />
+      <CardBody>
+        {history.loading ? (
+          <Loading />
+        ) : (
+          <LineChart
+            data={history.data || []}
+            xKey="year"
+            yMin={0}
+            yMax={9}
+            tickStep={1}
+          area={false}
+            series={[
+              { key: "deck", label: "Deck", color: "var(--color-primary)" },
+              { key: "superstructure", label: "Superstructure", color: "var(--color-fair)" },
+              { key: "substructure", label: "Substructure", color: "var(--color-good)" },
+              { key: "culvert", label: "Culvert", color: "var(--color-muted)" },
+            ]}
+          />
+        )}
+      </CardBody>
+    </Card>
+  );
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_1fr]">
@@ -61,9 +94,31 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
       {/* Results */}
       <div className="flex min-w-0 flex-col gap-6">
         {!bridgeId && <Card><CardBody className="py-12 text-center text-muted">Pick a bridge to see the cost of doing nothing.</CardBody></Card>}
+        {reviewOnly && (
+          <>
+            <Card>
+              <CardHeader
+                title={`${shortId(bridge.bridge_id)} · ${bridge.town}`}
+                description={`${bridge.facility} over ${bridge.feature} · built ${bridge.year_built}`}
+                action={<ConditionBadge code={bridge.condition} />}
+              />
+              <CardBody className="flex flex-col gap-5">
+                <Alert variant="danger" title="Routed to engineering review">
+                  {bridge.mandatory_reason}. Preventive cost-of-waiting analysis does not apply, and the budget optimizer never trades this bridge off for money.
+                </Alert>
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+                  <StatCard label="Average daily traffic" value={num(bridge.adt)} tone="primary" />
+                  <StatCard label="Detour exposure" value={num(bridge.traffic_detour_exposure)} hint="Traffic × detour km" tone="poor" />
+                  <StatCard label="Year built" value={bridge.year_built ?? "—"} />
+                </div>
+              </CardBody>
+            </Card>
+            {historyCard}
+          </>
+        )}
         {bridgeId && cost.error && <LoadError error={cost.error} onRetry={cost.reload} />}
         {bridgeId && !r && cost.loading && <Loading />}
-        {bridgeId && r && (
+        {bridgeId && !reviewOnly && r && (
           <>
             <Card>
               <CardHeader
@@ -110,28 +165,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
               </CardBody>
             </Card>
 
-            <Card>
-              <CardHeader title="Condition rating history (NBI)" description="Real inspection ratings, 0-9 scale. 4 or below is Poor." />
-              <CardBody>
-                {history.loading ? (
-                  <Loading />
-                ) : (
-                  <LineChart
-                    data={history.data || []}
-                    xKey="year"
-                    yMin={0}
-                    yMax={9}
-                    tickStep={1}
-                    series={[
-                      { key: "deck", label: "Deck", color: "var(--color-primary)" },
-                      { key: "superstructure", label: "Superstructure", color: "var(--color-fair)" },
-                      { key: "substructure", label: "Substructure", color: "var(--color-good)" },
-                      { key: "culvert", label: "Culvert", color: "var(--color-muted)" },
-                    ]}
-                  />
-                )}
-              </CardBody>
-            </Card>
+            {historyCard}
 
             <Card>
               <CardHeader title="Human review" description="Every recommendation needs an engineer's sign-off. Actions are written to the audit log." />

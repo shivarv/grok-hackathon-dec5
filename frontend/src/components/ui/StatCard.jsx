@@ -2,20 +2,29 @@ import { cn } from "../../lib/cn.js";
 import Icon from "./Icon.jsx";
 
 const tones = {
-  neutral: { text: "text-foreground", bar: "from-slate-400 to-slate-300", chip: "bg-slate-100 text-slate-600" },
-  primary: { text: "text-primary", bar: "from-indigo-500 to-violet-500", chip: "bg-primary-soft text-primary" },
-  good: { text: "text-good", bar: "from-emerald-500 to-teal-400", chip: "bg-good-soft text-good" },
-  fair: { text: "text-fair", bar: "from-amber-500 to-orange-400", chip: "bg-fair-soft text-fair" },
-  poor: { text: "text-poor", bar: "from-rose-500 to-red-500", chip: "bg-poor-soft text-poor" },
+  neutral: { text: "text-foreground", bar: "from-slate-400 to-slate-300", chip: "bg-slate-100 text-slate-600", ring: "ring-slate-400" },
+  primary: { text: "text-primary", bar: "from-indigo-500 to-violet-500", chip: "bg-primary-soft text-primary", ring: "ring-indigo-500" },
+  good: { text: "text-good", bar: "from-emerald-500 to-teal-400", chip: "bg-good-soft text-good", ring: "ring-emerald-500" },
+  fair: { text: "text-fair", bar: "from-amber-500 to-orange-400", chip: "bg-fair-soft text-fair", ring: "ring-amber-500" },
+  poor: { text: "text-poor", bar: "from-rose-500 to-red-500", chip: "bg-poor-soft text-poor", ring: "ring-rose-500" },
 };
 
-/** KPI tile: gradient accent, optional icon, big value, hint line. */
-export default function StatCard({ label, value, hint, tone = "neutral", icon, className }) {
+/**
+ * KPI tile: gradient accent, optional icon, big value, hint line.
+ * Pass onClick to make it a filter toggle; `active` highlights the selected one.
+ */
+export default function StatCard({ label, value, hint, tone = "neutral", icon, className, onClick, active = false }) {
   const t = tones[tone];
+  const Tag = onClick ? "button" : "div";
   return (
-    <div
+    <Tag
+      type={onClick ? "button" : undefined}
+      onClick={onClick}
+      aria-pressed={onClick ? active : undefined}
       className={cn(
-        "group relative overflow-hidden rounded-card border border-border/70 bg-surface px-4 py-4 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lg",
+        "group relative overflow-hidden rounded-card border border-border/70 bg-surface px-4 py-4 text-left shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lg",
+        onClick && "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+        active && cn("ring-2 ring-offset-2 ring-offset-background", t.ring),
         className,
       )}
     >
@@ -30,6 +39,11 @@ export default function StatCard({ label, value, hint, tone = "neutral", icon, c
       </div>
       <p className={cn("mt-1 text-2xl font-bold tabular-nums tracking-tight", t.text)}>{value}</p>
       {hint && <p className="mt-0.5 text-xs text-muted">{hint}</p>}
-    </div>
+      {onClick && (
+        <p className={cn("mt-2 text-[11px] font-semibold transition-colors", active ? t.text : "text-slate-400 group-hover:text-primary")}>
+          {active ? "Showing in list below" : "Click to filter list"}
+        </p>
+      )}
+    </Tag>
   );
 }

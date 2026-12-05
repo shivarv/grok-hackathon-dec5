@@ -47,6 +47,7 @@ export default function RiskExplorerSection({ bridges, onSelectBridge }) {
           rowKey={(r) => r.bridge_id}
           onRowClick={(r) => onSelectBridge(r.bridge_id)}
           initialSort={{ key: "risk_probability", dir: "desc" }}
+          pageSize={20}
           columns={[
             { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
             { key: "town", label: "Location", render: (r) => <Location town={r.town} /> },

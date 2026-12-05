@@ -82,7 +82,7 @@ export default function InvestmentPlannerSection({ years, effectiveness, onSelec
               {view === "mandatory" && (
                 <p className="text-sm text-muted">Safety and engineering items are not ranked by financial benefit and do not use the preventive budget.</p>
               )}
-              <DataTable rows={lists[view]} rowKey={(r) => r.bridge_id} columns={columns(onSelectBridge)} />
+              <DataTable rows={lists[view]} rowKey={(r) => r.bridge_id} columns={columns(onSelectBridge)} pageSize={10} />
               <List title="Assumptions" items={p.assumptions} />
             </CardBody>
           </Card>

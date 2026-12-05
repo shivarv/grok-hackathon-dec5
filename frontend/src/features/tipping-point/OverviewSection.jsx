@@ -1,4 +1,5 @@
-import { Card, CardBody, CardHeader, DataTable, Icon, StatCard } from "../../components/ui";
+import { useMemo, useState } from "react";
+import { Badge, Card, CardBody, CardHeader, DataTable, Icon, StatCard } from "../../components/ui";
 import { money, num, pct } from "../../lib/format.js";
 import { BridgeLink, Location, CONDITION, ConditionBadge, RiskBadge } from "./shared.jsx";
 
@@ -47,44 +48,87 @@ function Hero({ summary }) {
   );
 }
 
+const SEGMENTS = {
+  all: { title: "All bridges", description: "Every bridge in the inventory, highest risk first.", filter: () => true },
+  elevated: {
+    title: "Elevated deterioration risk",
+    description: "Fair or Good bridges whose predicted chance of becoming Poor is at or above the threshold.",
+    filter: (b, s) => (b.risk_probability ?? 0) >= s.elevated_risk_threshold,
+  },
+  favorable: {
+    title: "Favorable preventive projects",
+    description: "Acting now beats waiting under the current assumptions.",
+    filter: (b) => !b.mandatory && (b.expected_net_benefit ?? 0) > 0,
+  },
+  review: {
+    title: "Engineering review",
+    description: "Poor or scour-critical bridges. Handled by engineers, never traded off for money.",
+    filter: (b) => b.mandatory,
+  },
+};
+
 export default function OverviewSection({ summary, bridges, onSelectBridge }) {
-  const top = bridges
-    .filter((b) => !b.mandatory && (b.expected_net_benefit ?? 0) > 0)
-    .sort((a, b) => b.risk_probability - a.risk_probability)
-    .slice(0, 8);
+  const [segment, setSegment] = useState("favorable");
+  const seg = SEGMENTS[segment];
+  const rows = useMemo(() => bridges.filter((b) => seg.filter(b, summary)), [bridges, seg, summary]);
+  const card = (key) => ({ active: segment === key, onClick: () => setSegment(key) });
 
   return (
     <div className="flex flex-col gap-6">
       <Hero summary={summary} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Total bridges" value={num(summary.total_bridges)} icon="bridge" />
+        <StatCard label="Total bridges" value={num(summary.total_bridges)} icon="bridge" {...card("all")} />
         <StatCard
           label="Elevated risk"
           value={num(summary.elevated_risk)}
           tone="primary"
           icon="trending"
           hint={`P(poor) ≥ ${pct(summary.elevated_risk_threshold)} in ${summary.horizon_years} yrs`}
+          {...card("elevated")}
         />
-        <StatCard label="Preventive investment" value={money(summary.total_preventive_investment)} tone="good" icon="dollar" hint={`${summary.favorable_projects} favorable projects`} />
-        <StatCard label="Engineering review" value={num(summary.mandatory_review)} tone="poor" icon="shield" hint="Poor or scour critical" />
+        <StatCard
+          label="Preventive investment"
+          value={money(summary.total_preventive_investment)}
+          tone="good"
+          icon="dollar"
+          hint={`${summary.favorable_projects} favorable projects`}
+          {...card("favorable")}
+        />
+        <StatCard label="Engineering review" value={num(summary.mandatory_review)} tone="poor" icon="shield" hint="Poor or scour critical" {...card("review")} />
       </div>
 
       <Card>
-        <CardHeader title="Highest-risk preventive candidates" description="Click a bridge to open its cost-of-waiting analysis." />
+        <CardHeader
+          title={`${seg.title} (${rows.length})`}
+          description={`${seg.description} Click a bridge to open its analysis.`}
+          action={
+            segment !== "all" && (
+              <button onClick={() => setSegment("all")} className="rounded-lg px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-soft">
+                Clear filter ✕
+              </button>
+            )
+          }
+        />
         <CardBody>
           <DataTable
-            rows={top}
+            rows={rows}
             rowKey={(r) => r.bridge_id}
             onRowClick={(r) => onSelectBridge(r.bridge_id)}
-            maxHeight="none"
+            initialSort={{ key: "risk_probability", dir: "desc" }}
+            pageSize={10}
             columns={[
               { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
               { key: "town", label: "Location", render: (r) => <Location town={r.town} /> },
-              { key: "facility", label: "Carries" },
+              { key: "facility", label: "Carries", className: "max-w-56 truncate" },
               { key: "condition", label: "Condition", render: (r) => <ConditionBadge code={r.condition} /> },
-              { key: "risk_probability", label: "Risk", align: "right", render: (r) => <RiskBadge p={r.risk_probability} /> },
+              { key: "risk_probability", label: "Risk", align: "right", render: (r) => (r.risk_probability == null ? <Badge variant="poor">Review</Badge> : <RiskBadge p={r.risk_probability} />) },
               { key: "preventive_cost", label: "Act now", align: "right", render: (r) => money(r.preventive_cost) },
-              { key: "expected_net_benefit", label: "Net benefit", align: "right", render: (r) => <span className="font-semibold text-good">{money(r.expected_net_benefit)}</span> },
+              {
+                key: "expected_net_benefit",
+                label: "Net benefit",
+                align: "right",
+                render: (r) => <span className={(r.expected_net_benefit ?? 0) < 0 ? "font-semibold text-danger" : "font-semibold text-good"}>{money(r.expected_net_benefit)}</span>,
+              },
             ]}
           />
         </CardBody>
