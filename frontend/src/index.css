@@ -158,4 +158,17 @@
   body {
     @apply bg-page text-foreground font-sans antialiased;
   }
+
+  /* Tailwind v4 resets buttons to the default cursor; anything clickable gets the hand. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  summary,
+  select:not(:disabled),
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
