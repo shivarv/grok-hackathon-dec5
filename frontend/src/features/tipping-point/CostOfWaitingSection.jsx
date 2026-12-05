@@ -243,6 +243,34 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
               </CardBody>
             </Card>
 
+            {r.prediction && !r.prediction.error && (
+              <Card>
+                <CardHeader
+                  title="Why this risk: model evidence"
+                  description={r.prediction.explanation || `Model: ${r.risk_model}`}
+                />
+                <CardBody className="flex flex-col gap-4">
+                  {Array.isArray(r.prediction.risk_interval_90) && (
+                    <p className="text-sm text-muted">
+                      90% interval {pct(r.prediction.risk_interval_90[0])}–{pct(r.prediction.risk_interval_90[1])} · state from the{" "}
+                      {r.prediction.observation_year} NBI record · trained on {num(r.prediction.training_observations)} bridge-year transitions
+                    </p>
+                  )}
+                  {Array.isArray(r.prediction.risk_factors) && <List title="Risk factors used by the model" items={r.prediction.risk_factors} />}
+                  {Array.isArray(r.prediction.evidence) && <List title="Supporting inspection evidence" items={r.prediction.evidence} />}
+                  {Array.isArray(r.prediction.context) && <List title="Context (not model inputs)" items={r.prediction.context} />}
+                  {Array.isArray(r.prediction.source_records) && (
+                    <List
+                      title="Source records"
+                      items={r.prediction.source_records.map(
+                        (src) => `${src.dataset}${src.years?.length ? `: NBI ${src.years[0]}–${src.years[src.years.length - 1]} (${src.years.length} rated years)` : ""}${src.note ? ` · ${src.note}` : ""}`,
+                      )}
+                    />
+                  )}
+                </CardBody>
+              </Card>
+            )}
+
             <Card>
               <CardHeader title="Preventive package priced from 2026 MassDOT bids" description={`Major rehabilitation reference: ${money(r.rehabilitation_cost, { compact: false })}`} />
               <CardBody className="flex flex-col gap-4">

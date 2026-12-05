@@ -33,6 +33,7 @@ def candidates(years: int = 5, effectiveness: float = 0.5) -> tuple[dict, ...]:
     bridges = dao.bridges()
     predictions = integrations.prediction().predict_all_bridges(years=years)
     probs = {str(p["bridge_id"]): integrations.probability_of(p) for p in predictions}
+    elevated = {str(p["bridge_id"]): p.get("elevated_risk") for p in predictions}
     rows = []
     for bid, b in bridges.iterrows():
         p = probs.get(bid)
@@ -55,6 +56,7 @@ def candidates(years: int = 5, effectiveness: float = 0.5) -> tuple[dict, ...]:
             "lat": b["LAT"],
             "lon": b["LON"],
             "mandatory": mandatory is not None,
+            "elevated_risk": elevated.get(bid) if elevated.get(bid) is not None else (p is not None and p >= ELEVATED_RISK),
             "mandatory_reason": mandatory,
         })
     return tuple(rows)
@@ -69,8 +71,13 @@ def summary(years: int = 5, effectiveness: float = 0.5) -> dict:
         "good": sum(r["condition"] == "G" for r in rows),
         "fair": sum(r["condition"] == "F" for r in rows),
         "poor": sum(r["condition"] == "P" for r in rows),
-        "elevated_risk": sum((r.get("risk_probability") or 0) >= ELEVATED_RISK for r in rows),
-        "elevated_risk_threshold": ELEVATED_RISK,
+        "elevated_risk": sum(bool(r.get("elevated_risk")) for r in rows),
+        # Real model: its own flag (top quarter of Fair bridges by risk); the threshold shown is the lowest
+        # flagged risk, so "P(poor) >= threshold" selects the same bridges. Mock: fixed 0.5.
+        "elevated_risk_threshold": min(
+            (r["risk_probability"] for r in rows if r.get("elevated_risk") and r.get("risk_probability") is not None),
+            default=ELEVATED_RISK,
+        ),
         "mandatory_review": sum(r["mandatory"] for r in rows),
         "favorable_projects": len(favorable),
         "total_preventive_investment": round(sum(r["preventive_cost"] for r in favorable), 2),
