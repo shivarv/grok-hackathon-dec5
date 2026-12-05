@@ -1,4 +1,6 @@
-const BASE_URL = "/api";
+// Locally / in Docker, "/api" is proxied by Vite. In production (Vercel) set
+// VITE_API_URL to the backend origin, e.g. https://grok-backend.onrender.com
+const BASE_URL = `${import.meta.env.VITE_API_URL || ""}/api`;
 
 export class ApiError extends Error {
   constructor(status, message) {
