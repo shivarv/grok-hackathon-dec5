@@ -35,6 +35,12 @@ const PATHS = {
   ),
   check: <path d="M20 6 9 17l-5-5" />,
   play: <polygon points="6 4 20 12 6 20 6 4" />,
+  pause: (
+    <>
+      <path d="M8 5v14" />
+      <path d="M16 5v14" />
+    </>
+  ),
   replay: (
     <>
       <path d="M3 12a9 9 0 1 0 2.6-6.4" />

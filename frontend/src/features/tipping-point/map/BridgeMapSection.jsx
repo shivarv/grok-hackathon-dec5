@@ -28,7 +28,8 @@ export default function BridgeMapSection({ effectiveness, onOpenBridge }) {
   const [scenario, setScenario] = useState("act");
   const [budget, setBudget] = useState(2_000_000);
   const [target, setTarget] = useState(5); // year chosen on the slider
-  const [shown, setShown] = useState(0); // year on screen; steps toward target one year at a time
+  const [shown, setShown] = useState(5); // year on screen
+  const [playing, setPlaying] = useState(false); // Start steps `shown` from today up to `target`
   const [region, setRegion] = useState("all");
   const [selectedId, setSelectedId] = useState(null);
   const debouncedBudget = useDebounced(budget, 400);
@@ -56,13 +57,27 @@ export default function BridgeMapSection({ effectiveness, onOpenBridge }) {
     );
   }, [d, probKey, year]);
 
-  // Animate: move the shown year one step toward the target.
-  const playing = Boolean(d) && shown !== target;
+  // Playback: while playing, advance one year per step until the target is reached.
   useEffect(() => {
-    if (!d || shown === target) return undefined;
-    const t = setTimeout(() => setShown((y) => y + Math.sign(target - y)), STEP_MS);
+    if (!playing) return undefined;
+    if (shown >= target) {
+      setPlaying(false);
+      return undefined;
+    }
+    const t = setTimeout(() => setShown((y) => y + 1), STEP_MS);
     return () => clearTimeout(t);
-  }, [d, shown, target]);
+  }, [playing, shown, target]);
+
+  const jumpTo = (y) => {
+    setPlaying(false);
+    setTarget(y);
+    setShown(y);
+  };
+  const start = () => {
+    setShown(0);
+    setPlaying(true);
+  };
+  const paused = !playing && shown < target;
 
   if (map.error) return <LoadError error={map.error} onRetry={map.reload} />;
   if (!d) return <Loading />;
@@ -80,18 +95,33 @@ export default function BridgeMapSection({ effectiveness, onOpenBridge }) {
             <Slider label="Preventive budget" value={budget} onChange={setBudget} min={100_000} max={10_000_000} step={100_000} format={(v) => money(v)} />
           </div>
           <div className="flex flex-col gap-2">
-            <Slider label="Years ahead" value={target} onChange={setTarget} min={0} max={d.max_years} format={(v) => (v === 0 ? "Today" : `${v} ${v === 1 ? "yr" : "yrs"}`)} />
+            <Slider label="Years ahead" value={target} onChange={jumpTo} min={0} max={d.max_years} format={(v) => (v === 0 ? "Today" : `${v} ${v === 1 ? "yr" : "yrs"}`)} />
             <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" variant="secondary" onClick={() => setShown(0)} disabled={target === 0}>
-                <Icon name="replay" className="h-4 w-4" /> Replay from today
-              </Button>
-              <Button size="sm" variant="ghost" onClick={() => setShown(target)} disabled={!playing}>
-                <Icon name="skip" className="h-4 w-4" /> Skip
-              </Button>
-              {playing && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary">
-                  <Icon name="play" className="h-3 w-3 animate-pulse" /> Playing year {shown} → {target}
-                </span>
+              {playing ? (
+                <Button size="sm" onClick={() => setPlaying(false)}>
+                  <Icon name="pause" className="h-4 w-4" /> Pause
+                </Button>
+              ) : paused ? (
+                <Button size="sm" onClick={() => setPlaying(true)}>
+                  <Icon name="play" className="h-4 w-4" /> Resume
+                </Button>
+              ) : (
+                <Button size="sm" onClick={start} disabled={target === 0}>
+                  <Icon name="play" className="h-4 w-4" /> Start {target > 0 && `(today → ${target} ${target === 1 ? "yr" : "yrs"})`}
+                </Button>
+              )}
+              {(playing || paused) && (
+                <>
+                  <Button size="sm" variant="secondary" onClick={start}>
+                    <Icon name="replay" className="h-4 w-4" /> Restart
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => jumpTo(target)}>
+                    <Icon name="skip" className="h-4 w-4" /> Skip
+                  </Button>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary">
+                    {playing && <Icon name="play" className="h-3 w-3 animate-pulse" />} Year {shown} of {target}
+                  </span>
+                </>
               )}
             </div>
           </div>
@@ -127,6 +157,8 @@ export default function BridgeMapSection({ effectiveness, onOpenBridge }) {
               selectedId={selectedId}
               onSelect={setSelectedId}
               changed={changed}
+              actNow={actNow}
+              onOpen={onOpenBridge}
             />
           </div>
           <div className="border-t border-border/70 px-4 py-3">
@@ -143,7 +175,7 @@ export default function BridgeMapSection({ effectiveness, onOpenBridge }) {
           action={<YearTimelineKey actNow={actNow} />}
         />
         <CardBody>
-          <YearTimeline changes={changes} shown={shown} target={target} actNow={actNow} onPick={(y) => setTarget(y)} />
+          <YearTimeline changes={changes} shown={shown} target={target} actNow={actNow} onPick={jumpTo} />
         </CardBody>
       </Card>
 

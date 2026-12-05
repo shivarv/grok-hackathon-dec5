@@ -192,6 +192,14 @@
 .leaflet-container {
   font-family: inherit;
 }
+/* Bridge info box on the map */
+.tp-popup .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgb(15 23 42 / 0.35);
+}
+.tp-popup .leaflet-popup-content {
+  margin: 12px 14px;
+}
 /* Mute the OSM basemap so the colored faces stand out */
 .tp-map .leaflet-tile-pane {
   filter: grayscale(0.85) brightness(1.06) contrast(0.92);
