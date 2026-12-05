@@ -1,2 +1,7 @@
 # Dependencies for the Vercel Python function in api/ (not the Docker backend).
+# SciPy is left out to stay under Vercel's function size limit; the optimizer
+# falls back to an exact dynamic-programming knapsack.
 fastapi==0.115.6
+pydantic-settings==2.6.1
+pandas==2.2.3
+numpy==2.1.3

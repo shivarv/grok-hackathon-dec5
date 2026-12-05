@@ -19,3 +19,6 @@ dist/
 # local backend env and hackathon data
 backend/.venv/
 backend/data/
+
+backend/data/audit_log.jsonl
+.vercel
