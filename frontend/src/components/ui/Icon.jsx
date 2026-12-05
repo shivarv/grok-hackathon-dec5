@@ -27,6 +27,12 @@ const PATHS = {
     </>
   ),
   shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
+  pin: (
+    <>
+      <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
   check: <path d="M20 6 9 17l-5-5" />,
   activity: <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
   sparkles: (

@@ -41,6 +41,17 @@ export function BridgeLink({ id, onOpen }) {
   );
 }
 
+/** Town with a map-pin icon. */
+export function Location({ town }) {
+  if (!town) return <span className="text-muted">—</span>;
+  return (
+    <span className="inline-flex items-center gap-1.5 text-foreground">
+      <Icon name="pin" className="h-4 w-4 shrink-0 text-rose-500" strokeWidth={2} />
+      {town}
+    </span>
+  );
+}
+
 export function Loading() {
   return (
     <div className="flex justify-center py-16 text-primary">

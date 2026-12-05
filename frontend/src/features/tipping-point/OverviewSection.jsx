@@ -1,6 +1,6 @@
 import { Card, CardBody, CardHeader, DataTable, Icon, StatCard } from "../../components/ui";
 import { money, num, pct } from "../../lib/format.js";
-import { BridgeLink, CONDITION, ConditionBadge, RiskBadge } from "./shared.jsx";
+import { BridgeLink, Location, CONDITION, ConditionBadge, RiskBadge } from "./shared.jsx";
 
 /** Dark gradient hero: the portfolio-level "cost of doing nothing" story. */
 function Hero({ summary }) {
@@ -79,7 +79,7 @@ export default function OverviewSection({ summary, bridges, onSelectBridge }) {
             maxHeight="none"
             columns={[
               { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
-              { key: "town", label: "Town" },
+              { key: "town", label: "Location", render: (r) => <Location town={r.town} /> },
               { key: "facility", label: "Carries" },
               { key: "condition", label: "Condition", render: (r) => <ConditionBadge code={r.condition} /> },
               { key: "risk_probability", label: "Risk", align: "right", render: (r) => <RiskBadge p={r.risk_probability} /> },
