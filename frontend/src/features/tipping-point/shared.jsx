@@ -1,4 +1,4 @@
-import { Alert, Badge, Spinner } from "../../components/ui";
+import { Alert, Badge, Icon, Spinner } from "../../components/ui";
 
 export const CONDITION = {
   G: { label: "Good", variant: "good", color: "var(--color-good)" },
@@ -45,8 +45,11 @@ export function LoadError({ error, onRetry }) {
 /** Shown whenever data comes from a placeholder instead of a teammate's real module. */
 export function MockNotice({ what }) {
   return (
-    <div className="rounded-lg border border-fair/30 bg-fair-soft px-3 py-2 text-xs text-fair">
-      <span className="font-semibold">MOCK:</span> {what}
+    <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-3 py-2 text-xs text-amber-800">
+      <Icon name="alert" className="h-4 w-4 shrink-0 text-amber-500" />
+      <span>
+        <span className="font-semibold">MOCK:</span> {what}
+      </span>
     </div>
   );
 }

@@ -5,6 +5,7 @@ export { Card, CardBody, CardHeader } from "./Card.jsx";
 export { default as Checkbox } from "./Checkbox.jsx";
 export { default as DataTable } from "./DataTable.jsx";
 export { default as EmptyState } from "./EmptyState.jsx";
+export { default as Icon } from "./Icon.jsx";
 export { default as Input } from "./Input.jsx";
 export { default as Select } from "./Select.jsx";
 export { default as Slider } from "./Slider.jsx";

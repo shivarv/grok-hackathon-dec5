@@ -56,10 +56,10 @@ export default function InvestmentPlannerSection({ years, effectiveness, onSelec
       {p && (
         <>
           <div className={`grid grid-cols-2 gap-3 md:grid-cols-4 ${plan.loading ? "opacity-60" : ""}`}>
-            <StatCard label="Bridges funded" value={num(p.selected_bridges.length)} tone="primary" />
-            <StatCard label="Allocated" value={money(p.allocated_budget)} hint={`${pct(p.allocated_budget / p.budget)} of budget`} />
-            <StatCard label="Remaining" value={money(p.remaining_budget)} />
-            <StatCard label="Expected net benefit" value={money(p.total_expected_net_benefit)} tone="good" />
+            <StatCard label="Bridges funded" value={num(p.selected_bridges.length)} tone="primary" icon="bridge" />
+            <StatCard label="Allocated" value={money(p.allocated_budget)} hint={`${pct(p.allocated_budget / p.budget)} of budget`} icon="layers" />
+            <StatCard label="Remaining" value={money(p.remaining_budget)} icon="clock" />
+            <StatCard label="Expected net benefit" value={money(p.total_expected_net_benefit)} tone="good" icon="dollar" />
           </div>
           <Card>
             <CardHeader

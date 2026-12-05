@@ -3,7 +3,7 @@ import { cn } from "../../lib/cn.js";
 export function Card({ className, children, ...props }) {
   return (
     <div
-      className={cn("rounded-card border border-border bg-surface shadow-sm", className)}
+      className={cn("animate-rise rounded-card border border-border/70 bg-surface/95 shadow-card backdrop-blur", className)}
       {...props}
     >
       {children}
@@ -13,10 +13,13 @@ export function Card({ className, children, ...props }) {
 
 export function CardHeader({ title, description, action, className }) {
   return (
-    <div className={cn("flex items-start justify-between gap-4 border-b border-border px-6 py-4", className)}>
-      <div>
-        <h2 className="text-base font-semibold text-foreground">{title}</h2>
-        {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
+    <div className={cn("flex flex-wrap items-start justify-between gap-4 border-b border-border/70 px-6 py-4", className)}>
+      <div className="flex items-start gap-3">
+        <span className="bg-brand mt-1 h-4 w-1 shrink-0 rounded-full" />
+        <div>
+          <h2 className="text-base font-semibold text-foreground">{title}</h2>
+          {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
+        </div>
       </div>
       {action}
     </div>

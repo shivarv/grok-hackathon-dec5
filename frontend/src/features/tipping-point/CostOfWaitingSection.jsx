@@ -82,8 +82,8 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
                 </div>
                 <BarCompare
                   bars={[
-                    { label: "Expected cost of acting now", value: r.expected_acting_cost, display: money(r.expected_acting_cost, { compact: false }), color: "var(--color-primary)" },
-                    { label: "Expected cost of waiting", value: r.expected_waiting_cost, display: money(r.expected_waiting_cost, { compact: false }), color: "var(--color-poor)" },
+                    { label: "Expected cost of acting now", value: r.expected_acting_cost, display: money(r.expected_acting_cost, { compact: false }), tone: "primary" },
+                    { label: "Expected cost of waiting", value: r.expected_waiting_cost, display: money(r.expected_waiting_cost, { compact: false }), tone: "poor" },
                   ]}
                 />
                 <List title="Warnings" items={r.warnings} tone="fair" />

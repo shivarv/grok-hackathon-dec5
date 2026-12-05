@@ -1,6 +1,51 @@
-import { Card, CardBody, CardHeader, DataTable, StatCard } from "../../components/ui";
+import { Card, CardBody, CardHeader, DataTable, Icon, StatCard } from "../../components/ui";
 import { money, num, pct } from "../../lib/format.js";
-import { ConditionBadge, RiskBadge, shortId } from "./shared.jsx";
+import { CONDITION, ConditionBadge, RiskBadge, shortId } from "./shared.jsx";
+
+/** Dark gradient hero: the portfolio-level "cost of doing nothing" story. */
+function Hero({ summary }) {
+  const ratio = summary.total_preventive_investment ? summary.total_net_benefit / summary.total_preventive_investment : null;
+  const total = summary.total_bridges || 1;
+  return (
+    <div className="bg-hero animate-rise relative overflow-hidden rounded-card p-6 text-white shadow-card sm:p-8">
+      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-200/80">
+            <Icon name="sparkles" className="h-4 w-4" /> Cost of doing nothing · {summary.horizon_years}-year horizon
+          </p>
+          <p className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            <span className="text-gradient">{money(summary.total_net_benefit)}</span>
+          </p>
+          <p className="mt-2 max-w-xl text-sm text-indigo-100/80">
+            Expected net benefit from funding {summary.favorable_projects} preventive projects now, for{" "}
+            <span className="font-semibold text-white">{money(summary.total_preventive_investment)}</span> of work
+            {ratio ? ` (about ${ratio.toFixed(1)}× return)` : ""}, assuming {pct(summary.assumed_effectiveness)} effectiveness.
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+          <p className="text-xs font-medium text-indigo-100/70">Network condition, {summary.total_bridges} bridges</p>
+          <div className="mt-3 flex h-3 overflow-hidden rounded-full bg-white/10">
+            {["good", "fair", "poor"].map((k, i) => (
+              <span key={k} style={{ width: `${(summary[k] / total) * 100}%`, backgroundColor: CONDITION["GFP"[i]].color }} />
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+            {[
+              ["Good", summary.good, "text-emerald-300"],
+              ["Fair", summary.fair, "text-amber-300"],
+              ["Poor", summary.poor, "text-rose-300"],
+            ].map(([label, n, cls]) => (
+              <div key={label}>
+                <p className={`text-xl font-bold ${cls}`}>{n}</p>
+                <p className="text-[11px] text-indigo-100/60">{label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function OverviewSection({ summary, bridges, onSelectBridge }) {
   const top = bridges
@@ -10,30 +55,18 @@ export default function OverviewSection({ summary, bridges, onSelectBridge }) {
 
   return (
     <div className="flex flex-col gap-6">
+      <Hero summary={summary} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Total bridges" value={num(summary.total_bridges)} />
-        <StatCard label="Good" value={num(summary.good)} tone="good" />
-        <StatCard label="Fair" value={num(summary.fair)} tone="fair" />
-        <StatCard label="Poor" value={num(summary.poor)} tone="poor" hint="Routed to engineering review" />
-      </div>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+        <StatCard label="Total bridges" value={num(summary.total_bridges)} icon="bridge" />
         <StatCard
-          label="Elevated deterioration risk"
+          label="Elevated risk"
           value={num(summary.elevated_risk)}
           tone="primary"
-          hint={`P(poor) ≥ ${pct(summary.elevated_risk_threshold)} within ${summary.horizon_years} yrs`}
+          icon="trending"
+          hint={`P(poor) ≥ ${pct(summary.elevated_risk_threshold)} in ${summary.horizon_years} yrs`}
         />
-        <StatCard
-          label="Preventive investment (favorable projects)"
-          value={money(summary.total_preventive_investment)}
-          hint={`${summary.favorable_projects} bridges with positive net benefit`}
-        />
-        <StatCard
-          label="Expected net benefit"
-          value={money(summary.total_net_benefit)}
-          tone="good"
-          hint={`Assumes ${pct(summary.assumed_effectiveness)} preventive effectiveness`}
-        />
+        <StatCard label="Preventive investment" value={money(summary.total_preventive_investment)} tone="good" icon="dollar" hint={`${summary.favorable_projects} favorable projects`} />
+        <StatCard label="Engineering review" value={num(summary.mandatory_review)} tone="poor" icon="shield" hint="Poor or scour critical" />
       </div>
 
       <Card>
@@ -51,7 +84,7 @@ export default function OverviewSection({ summary, bridges, onSelectBridge }) {
               { key: "condition", label: "Condition", render: (r) => <ConditionBadge code={r.condition} /> },
               { key: "risk_probability", label: "Risk", align: "right", render: (r) => <RiskBadge p={r.risk_probability} /> },
               { key: "preventive_cost", label: "Act now", align: "right", render: (r) => money(r.preventive_cost) },
-              { key: "expected_net_benefit", label: "Net benefit", align: "right", render: (r) => money(r.expected_net_benefit) },
+              { key: "expected_net_benefit", label: "Net benefit", align: "right", render: (r) => <span className="font-semibold text-good">{money(r.expected_net_benefit)}</span> },
             ]}
           />
         </CardBody>

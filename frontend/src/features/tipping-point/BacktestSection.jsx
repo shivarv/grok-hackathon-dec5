@@ -38,10 +38,10 @@ export default function BacktestSection() {
         <div className={`flex flex-col gap-6 ${bt.loading ? "opacity-60" : ""}`}>
           {d.is_mock && <MockNotice what="model ranking is a placeholder heuristic until Person 2's Markov model is connected. Outcomes and baselines use the real NBI rating history." />}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <StatCard label="Evaluated bridges" value={num(d.evaluated_bridges)} hint={`Fair in ${d.cutoff_year}`} />
-            <StatCard label="Excluded" value={num(excludedTotal)} hint="No record, not Fair, or no follow-up" />
-            <StatCard label="Actually became Poor" value={num(d.actual_events)} tone="poor" hint={`${d.cutoff_year + 1}–${d.end_year}`} />
-            <StatCard label="Model Brier score" value={d.model_brier_score ?? "—"} hint="Lower is better" />
+            <StatCard label="Evaluated bridges" value={num(d.evaluated_bridges)} hint={`Fair in ${d.cutoff_year}`} icon="bridge" />
+            <StatCard label="Excluded" value={num(excludedTotal)} hint="No record, not Fair, or no follow-up" icon="layers" />
+            <StatCard label="Actually became Poor" value={num(d.actual_events)} tone="poor" hint={`${d.cutoff_year + 1}–${d.end_year}`} icon="alert" />
+            <StatCard label="Model Brier score" value={d.model_brier_score ?? "—"} hint="Lower is better" tone="primary" icon="activity" />
           </div>
 
           <Card>

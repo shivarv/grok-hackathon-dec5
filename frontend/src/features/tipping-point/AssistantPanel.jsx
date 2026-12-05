@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { tpApi } from "../../api/tippingPointApi.js";
-import { Button, Card, CardBody, CardHeader, Spinner } from "../../components/ui";
+import { Button, Card, CardBody, CardHeader, Icon, Spinner } from "../../components/ui";
 import { cn } from "../../lib/cn.js";
 import { MockNotice } from "./shared.jsx";
 
@@ -43,7 +43,15 @@ export default function AssistantPanel() {
 
   return (
     <Card className="flex h-full flex-col">
-      <CardHeader title="Grok Investment Assistant" description="Ask about bridge investments" />
+      <CardHeader
+        title="Grok Investment Assistant"
+        description="Ask about bridge investments"
+        action={
+          <span className="bg-brand flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-glow">
+            <Icon name="sparkles" className="h-5 w-5" />
+          </span>
+        }
+      />
       <CardBody className="flex flex-1 flex-col gap-3">
         {isMock && <MockNotice what="Person 1's Grok agent is not connected; replies come from a rule-based stand-in." />}
         <div className="flex max-h-[28rem] min-h-48 flex-1 flex-col gap-3 overflow-y-auto">
@@ -51,7 +59,8 @@ export default function AssistantPanel() {
             <div className="flex flex-col gap-2">
               <p className="text-sm text-muted">Try:</p>
               {EXAMPLES.map((q) => (
-                <button key={q} onClick={() => send(q)} className="rounded-lg border border-border px-3 py-2 text-left text-sm text-foreground hover:bg-primary-soft">
+                <button key={q} onClick={() => send(q)} className="flex items-center gap-2 rounded-xl border border-border bg-gradient-to-r from-white to-indigo-50/60 px-3 py-2.5 text-left text-sm text-foreground transition hover:border-primary/40 hover:shadow-sm">
+                  <Icon name="sparkles" className="h-4 w-4 shrink-0 text-primary" />
                   {q}
                 </button>
               ))}
@@ -61,8 +70,8 @@ export default function AssistantPanel() {
             <div
               key={i}
               className={cn(
-                "max-w-[90%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm",
-                m.role === "user" ? "self-end bg-primary text-white" : "self-start bg-background text-foreground",
+                "max-w-[90%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm shadow-sm",
+                m.role === "user" ? "bg-brand self-end rounded-br-md text-white" : "self-start rounded-bl-md border border-border bg-white text-foreground",
                 m.error && "bg-danger-soft text-danger",
               )}
             >
