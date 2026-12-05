@@ -68,16 +68,24 @@ const SEGMENTS = {
 };
 
 export default function OverviewSection({ summary, bridges, onSelectBridge }) {
-  const [segment, setSegment] = useState("favorable");
-  const seg = SEGMENTS[segment];
+  // null = no card selected = show every bridge. Clicking the selected card again clears it.
+  const [segment, setSegment] = useState(null);
+  const seg = SEGMENTS[segment ?? "all"];
   const rows = useMemo(() => bridges.filter((b) => seg.filter(b, summary)), [bridges, seg, summary]);
-  const card = (key) => ({ active: segment === key, onClick: () => setSegment(key) });
+  const card = (key) => ({ active: segment === key, onClick: () => setSegment((s) => (s === key ? null : key)) });
 
   return (
     <div className="flex flex-col gap-6">
       <Hero summary={summary} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Total bridges" value={num(summary.total_bridges)} icon="bridge" {...card("all")} />
+        <StatCard
+          label="Total bridges"
+          value={num(summary.total_bridges)}
+          icon="bridge"
+          hint={segment ? "Click to show all" : "Showing all bridges"}
+          onClick={() => setSegment(null)}
+          actionHint={segment ? "Show everything" : "No filter applied"}
+        />
         <StatCard
           label="Elevated risk"
           value={num(summary.elevated_risk)}
@@ -102,8 +110,8 @@ export default function OverviewSection({ summary, bridges, onSelectBridge }) {
           title={`${seg.title} (${rows.length})`}
           description={`${seg.description} Click a bridge to open its analysis.`}
           action={
-            segment !== "all" && (
-              <button onClick={() => setSegment("all")} className="rounded-lg px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-soft">
+            segment && (
+              <button onClick={() => setSegment(null)} className="rounded-lg px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-soft">
                 Clear filter ✕
               </button>
             )
