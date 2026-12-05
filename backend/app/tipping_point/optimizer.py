@@ -9,6 +9,8 @@ they are reported separately and do not compete for the preventive budget.
 """
 from __future__ import annotations
 
+import math
+
 
 def _reason_excluded(c: dict) -> str | None:
     if c.get("mandatory"):
@@ -39,6 +41,39 @@ def _solve_milp(costs: list[float], benefits: list[float], budget: float) -> lis
     if not res.success:
         return None
     return [i for i, x in enumerate(res.x) if x > 0.5]
+
+
+DP_UNIT = 100  # dollars per DP weight unit
+
+
+def _solve_dp(costs: list[float], benefits: list[float], budget: float) -> list[int] | None:
+    """Exact 0/1 knapsack by dynamic programming (no SciPy needed, e.g. on Vercel).
+
+    Costs are rounded UP and the budget DOWN to $100 units, so the chosen set never
+    exceeds the real budget; the result is optimal for the rounded costs.
+    """
+    try:
+        import numpy as np
+    except ImportError:
+        return None
+    W = int(budget // DP_UNIT)
+    weights = [max(1, math.ceil(c / DP_UNIT)) for c in costs]
+    dp = np.zeros(W + 1)
+    keep = np.zeros((len(costs), W + 1), dtype=bool)
+    for i, (w, b) in enumerate(zip(weights, benefits)):
+        if w > W:
+            continue
+        cand = np.full(W + 1, -np.inf)
+        cand[w:] = dp[: W + 1 - w] + b
+        take = cand > dp
+        dp = np.where(take, cand, dp)
+        keep[i] = take
+    chosen, cap = [], W
+    for i in range(len(costs) - 1, -1, -1):
+        if keep[i, cap]:
+            chosen.append(i)
+            cap -= weights[i]
+    return sorted(chosen)
 
 
 def _solve_greedy(costs: list[float], benefits: list[float], budget: float) -> list[int]:
@@ -79,6 +114,9 @@ def optimize_budget(candidates: list[dict], budget: float) -> dict:
     benefits = [float(c["expected_net_benefit"]) for c in eligible]
     method = "MILP"
     chosen = _solve_milp(costs, benefits, budget) if eligible else []
+    if chosen is None:
+        method = "Exact 0/1 knapsack (dynamic programming, costs rounded up to $100)"
+        chosen = _solve_dp(costs, benefits, budget)
     if chosen is None:
         method = "Greedy benefit/cost ratio (HEURISTIC, not guaranteed optimal)"
         chosen = _solve_greedy(costs, benefits, budget)
