@@ -226,8 +226,18 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
                 <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
                   <StatCard label={`P(poor) ${r.horizon_years} yrs`} value={pct(r.risk_probability)} tone="primary" />
                   <StatCard label="Act now" value={money(r.expected_acting_cost)} hint={`incl. ${money(r.preventive_cost)} work`} />
-                  <StatCard label="Wait" value={money(r.expected_waiting_cost)} tone="poor" />
-                  <StatCard label="Net benefit" value={money(net)} tone={net > 0 ? "good" : "poor"} />
+                  <StatCard
+                    label="Wait"
+                    value={money(r.expected_waiting_cost)}
+                    tone="poor"
+                    hint={`${pct(r.risk_probability)} × ${money(r.rehabilitation_cost)}`}
+                  />
+                  <StatCard
+                    label="Net benefit"
+                    value={money(net)}
+                    tone={net > 0 ? "good" : "poor"}
+                    hint="= Wait − Act now"
+                  />
                   <StatCard label="Break-even E" value={pct(r.break_even_effectiveness, 1)} hint={`assumed ${pct(r.assumed_effectiveness)}`} />
                 </div>
                 {modified && baseline.data && <WhatIfComparison base={baseline.data} current={r} onReset={resetAssumptions} />}
