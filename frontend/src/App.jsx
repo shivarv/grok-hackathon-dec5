@@ -1,11 +1,10 @@
 import AppLayout from "./components/layout/AppLayout.jsx";
-import HelloPage from "./features/hello/HelloPage.jsx";
+import TippingPointDashboard from "./features/tipping-point/TippingPointDashboard.jsx";
 
-// Swap HelloPage for TasksPage (features/tasks/TasksPage.jsx) once the API is deployed.
 export default function App() {
   return (
     <AppLayout>
-      <HelloPage />
+      <TippingPointDashboard />
     </AppLayout>
   );
 }
