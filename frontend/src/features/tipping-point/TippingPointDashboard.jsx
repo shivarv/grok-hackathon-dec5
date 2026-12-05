@@ -8,12 +8,10 @@ import BacktestSection from "./BacktestSection.jsx";
 import CostOfWaitingSection from "./CostOfWaitingSection.jsx";
 import InvestmentPlannerSection from "./InvestmentPlannerSection.jsx";
 import OverviewSection from "./OverviewSection.jsx";
-import RiskExplorerSection from "./RiskExplorerSection.jsx";
 import { LoadError, Loading, MockNotice } from "./shared.jsx";
 
 const SECTIONS = [
   { value: "overview", label: "Overview" },
-  { value: "explorer", label: "Risk explorer" },
   { value: "cost", label: "Cost of waiting" },
   { value: "planner", label: "Investment planner" },
   { value: "backtest", label: "Backtesting" },
@@ -27,13 +25,18 @@ export default function TippingPointDashboard() {
   const [years, setYears] = useState(5);
   const [effectiveness, setEffectiveness] = useState(0.5);
   const [bridgeId, setBridgeId] = useState(null);
+  const [recent, setRecent] = useState([]); // most recently analyzed bridges, newest first
   const eff = useDebounced(effectiveness);
 
   const data = useAsync(() => Promise.all([tpApi.summary(years, eff), tpApi.bridges(years, eff)]), [years, eff]);
   const [summary, bridges] = data.data || [];
 
+  const selectBridge = (id) => {
+    setBridgeId(id || null);
+    if (id) setRecent((r) => [id, ...r.filter((x) => x !== id)].slice(0, 6));
+  };
   const openBridge = (id) => {
-    setBridgeId(id);
+    selectBridge(id);
     setSection("cost");
   };
 
@@ -56,9 +59,8 @@ export default function TippingPointDashboard() {
       {summary && bridges && (
         <div key={section} className={`animate-section ${data.loading ? "opacity-60 transition-opacity" : ""}`}>
           {section === "overview" && <OverviewSection summary={summary} bridges={bridges} onSelectBridge={openBridge} />}
-          {section === "explorer" && <RiskExplorerSection bridges={bridges} onSelectBridge={openBridge} />}
           {section === "cost" && (
-            <CostOfWaitingSection key={`${years}-${eff}`} bridges={bridges} bridgeId={bridgeId} onSelectBridge={setBridgeId} years={years} effectiveness={eff} />
+            <CostOfWaitingSection key={`${years}-${eff}`} bridges={bridges} bridgeId={bridgeId} onSelectBridge={selectBridge} recent={recent} years={years} effectiveness={eff} />
           )}
           {section === "planner" && <InvestmentPlannerSection years={years} effectiveness={eff} onSelectBridge={openBridge} />}
           {section === "backtest" && <BacktestSection />}

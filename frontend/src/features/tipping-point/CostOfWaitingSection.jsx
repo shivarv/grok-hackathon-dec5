@@ -2,15 +2,52 @@ import { useState } from "react";
 import { tpApi } from "../../api/tippingPointApi.js";
 import BarCompare from "../../components/charts/BarCompare.jsx";
 import LineChart from "../../components/charts/LineChart.jsx";
-import { Alert, Card, CardBody, CardHeader, Checkbox, DataTable, Input, Select, Slider, StatCard } from "../../components/ui";
+import { Alert, Button, Card, CardBody, CardHeader, Checkbox, DataTable, Icon, Input, Select, Slider, StatCard } from "../../components/ui";
 import { useAsync, useDebounced } from "../../hooks/useAsync.js";
 import { money, num, pct } from "../../lib/format.js";
 import AuditControls from "./AuditControls.jsx";
+import RiskExplorerSection from "./RiskExplorerSection.jsx";
 import { ConditionBadge, List, LoadError, Loading, MockNotice, shortId } from "./shared.jsx";
 
 const toNumberOrUndefined = (v) => (v === "" || v === null ? undefined : Number(v));
 
-export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge, years, effectiveness }) {
+/** Original (model) vs what-if values, shown whenever an assumption is changed. */
+function WhatIfComparison({ base, current, onReset }) {
+  const rows = [
+    ["P(poor)", base.risk_probability, current.risk_probability, (v) => pct(v)],
+    ["Act now", base.expected_acting_cost, current.expected_acting_cost, (v) => money(v)],
+    ["Wait", base.expected_waiting_cost, current.expected_waiting_cost, (v) => money(v)],
+    ["Net benefit", base.expected_net_benefit, current.expected_net_benefit, (v) => money(v)],
+    ["Break-even E", base.break_even_effectiveness, current.break_even_effectiveness, (v) => pct(v, 1)],
+  ];
+  return (
+    <div className="rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-white p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <Icon name="layers" className="h-4 w-4 text-primary" /> What-if vs original
+        </p>
+        <Button size="sm" variant="secondary" onClick={onReset}>
+          Reset to original
+        </Button>
+      </div>
+      <div className="grid grid-cols-[auto_1fr_1fr] gap-x-6 gap-y-1.5 text-sm">
+        <span />
+        <span className="text-right text-[11px] font-semibold uppercase tracking-wider text-muted">Original</span>
+        <span className="text-right text-[11px] font-semibold uppercase tracking-wider text-primary">What-if</span>
+        {rows.map(([label, a, b, fmt]) => (
+          <div key={label} className="contents">
+            <span className="text-muted">{label}</span>
+            <span className="text-right tabular-nums text-slate-500">{fmt(a)}</span>
+            <span className={`text-right font-semibold tabular-nums ${a !== b ? "text-primary" : "text-foreground"}`}>{fmt(b)}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge, recent = [], years, effectiveness }) {
+  const [browseOpen, setBrowseOpen] = useState(!bridgeId);
   const [localYears, setLocalYears] = useState(years);
   const [localEff, setLocalEff] = useState(effectiveness);
   const [useElementData, setUseElementData] = useState(true);
@@ -34,6 +71,26 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
     [bridgeId, reviewOnly, JSON.stringify(params)],
   );
   const history = useAsync(() => (bridgeId ? tpApi.history(bridgeId) : Promise.resolve([])), [bridgeId]);
+
+  // Any assumption changed from the dashboard defaults? Then also fetch the original numbers.
+  const modified = localYears !== years || localEff !== effectiveness || !useElementData || preventive !== "" || rehab !== "";
+  const baseline = useAsync(
+    () => (bridgeId && !reviewOnly && modified ? tpApi.cost(bridgeId, { years, effectiveness }) : Promise.resolve(null)),
+    [bridgeId, reviewOnly, modified, years, effectiveness],
+  );
+  const resetAssumptions = () => {
+    setLocalYears(years);
+    setLocalEff(effectiveness);
+    setUseElementData(true);
+    setShare(0.1);
+    setPreventive("");
+    setRehab("");
+  };
+  const choose = (id) => {
+    onSelectBridge(id);
+    if (id) setBrowseOpen(false);
+  };
+  const recentOthers = recent.filter((id) => id !== bridgeId).slice(0, 5);
 
   const options = [...bridges]
     .sort((a, b) => (b.risk_probability ?? -1) - (a.risk_probability ?? -1))
@@ -71,12 +128,46 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
   );
 
   return (
+    <div className="flex flex-col gap-6">
+    {browseOpen && <RiskExplorerSection bridges={bridges} onSelectBridge={choose} selectedKey={bridgeId} onClose={bridgeId ? () => setBrowseOpen(false) : undefined} />}
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_1fr]">
       {/* Controls */}
       <Card className="h-fit">
         <CardHeader title="What-if controls" />
         <CardBody className="flex flex-col gap-5">
-          <Select label="Bridge" options={[{ value: "", label: "Select a bridge…" }, ...options]} value={bridgeId || ""} onChange={onSelectBridge} />
+          <div className="flex flex-col gap-2">
+            <Select label="Bridge" options={[{ value: "", label: "Select a bridge…" }, ...options]} value={bridgeId || ""} onChange={choose} />
+            <button
+              onClick={() => setBrowseOpen((o) => !o)}
+              className="inline-flex items-center gap-1.5 self-start rounded-lg px-1 text-xs font-semibold text-primary hover:underline"
+            >
+              <Icon name="layers" className="h-3.5 w-3.5" />
+              {browseOpen ? "Hide bridge list" : "Browse all bridges"}
+            </button>
+            {recentOthers.length > 0 && (
+              <div className="mt-1">
+                <p className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  <Icon name="clock" className="h-3.5 w-3.5" /> Recently viewed
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {recentOthers.map((id) => {
+                    const b = bridges.find((x) => x.bridge_id === id);
+                    return (
+                      <button
+                        key={id}
+                        onClick={() => choose(id)}
+                        title={b ? `${b.town} · ${b.facility}` : id}
+                        className="inline-flex items-center gap-1 rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
+                      >
+                        <Icon name="bridge" className="h-3.5 w-3.5" strokeWidth={1.8} />
+                        {shortId(id)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
           <Slider label="Prediction horizon" value={localYears} onChange={setLocalYears} min={1} max={10} format={(v) => `${v} ${v === 1 ? "yr" : "yrs"}`} />
           <Slider label="Preventive effectiveness (E)" value={localEff} onChange={setLocalEff} min={0} max={1} step={0.05} format={(v) => pct(v)} hint="Assumption: share of rehab risk avoided by acting now." />
           <label className="flex items-center gap-2 text-sm">
@@ -135,6 +226,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
                   <StatCard label="Net benefit" value={money(net)} tone={net > 0 ? "good" : "poor"} />
                   <StatCard label="Break-even E" value={pct(r.break_even_effectiveness, 1)} hint={`assumed ${pct(r.assumed_effectiveness)}`} />
                 </div>
+                {modified && baseline.data && <WhatIfComparison base={baseline.data} current={r} onReset={resetAssumptions} />}
                 <BarCompare
                   bars={[
                     { label: "Expected cost of acting now", value: r.expected_acting_cost, display: money(r.expected_acting_cost, { compact: false }), tone: "primary" },
@@ -181,6 +273,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
           </>
         )}
       </div>
+    </div>
     </div>
   );
 }

@@ -15,7 +15,8 @@ const CLUSTER_OPTIONS = [
   { value: "Western MA", label: "Western MA" },
 ];
 
-export default function RiskExplorerSection({ bridges, onSelectBridge }) {
+/** Searchable, filterable bridge list. Embedded in Cost of waiting as the bridge browser. */
+export default function RiskExplorerSection({ bridges, onSelectBridge, selectedKey, onClose, pageSize = 10 }) {
   const [condition, setCondition] = useState("all");
   const [cluster, setCluster] = useState("all");
   const [minRisk, setMinRisk] = useState(0);
@@ -34,7 +35,17 @@ export default function RiskExplorerSection({ bridges, onSelectBridge }) {
 
   return (
     <Card>
-      <CardHeader title="Bridge risk explorer" description={`${rows.length} of ${bridges.length} bridges. Click a row for details.`} />
+      <CardHeader
+        title="Browse all bridges"
+        description={`${rows.length} of ${bridges.length} bridges. Click one to analyze it.`}
+        action={
+          onClose && (
+            <button onClick={onClose} className="rounded-lg px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-soft">
+              Hide list ✕
+            </button>
+          )
+        }
+      />
       <CardBody className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <Input label="Search" placeholder="Town, road, bridge ID…" value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -47,7 +58,8 @@ export default function RiskExplorerSection({ bridges, onSelectBridge }) {
           rowKey={(r) => r.bridge_id}
           onRowClick={(r) => onSelectBridge(r.bridge_id)}
           initialSort={{ key: "risk_probability", dir: "desc" }}
-          pageSize={20}
+          pageSize={pageSize}
+          selectedKey={selectedKey}
           columns={[
             { key: "bridge_id", label: "Bridge", render: (r) => <BridgeLink id={r.bridge_id} onOpen={onSelectBridge} /> },
             { key: "town", label: "Location", render: (r) => <Location town={r.town} /> },
