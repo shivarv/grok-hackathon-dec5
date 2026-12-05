@@ -34,6 +34,25 @@ const PATHS = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  play: <polygon points="6 4 20 12 6 20 6 4" />,
+  pause: (
+    <>
+      <path d="M8 5v14" />
+      <path d="M16 5v14" />
+    </>
+  ),
+  replay: (
+    <>
+      <path d="M3 12a9 9 0 1 0 2.6-6.4" />
+      <polyline points="3 3 3 8 8 8" />
+    </>
+  ),
+  skip: (
+    <>
+      <polygon points="5 4 15 12 5 20 5 4" />
+      <path d="M19 5v14" />
+    </>
+  ),
   activity: <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
   sparkles: (
     <>

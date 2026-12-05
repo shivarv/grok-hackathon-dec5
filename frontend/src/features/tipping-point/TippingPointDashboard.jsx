@@ -7,11 +7,13 @@ import AssistantPanel from "./AssistantPanel.jsx";
 import BacktestSection from "./BacktestSection.jsx";
 import CostOfWaitingSection from "./CostOfWaitingSection.jsx";
 import InvestmentPlannerSection from "./InvestmentPlannerSection.jsx";
+import BridgeMapSection from "./map/BridgeMapSection.jsx";
 import OverviewSection from "./OverviewSection.jsx";
 import { LoadError, Loading, MockNotice } from "./shared.jsx";
 
 const SECTIONS = [
   { value: "overview", label: "Overview" },
+  { value: "map", label: "Bridge map" },
   { value: "cost", label: "Cost of waiting" },
   { value: "planner", label: "Investment planner" },
   { value: "backtest", label: "Backtesting" },
@@ -62,6 +64,7 @@ export default function TippingPointDashboard() {
           {section === "cost" && (
             <CostOfWaitingSection key={`${years}-${eff}`} bridges={bridges} bridgeId={bridgeId} onSelectBridge={selectBridge} recent={recent} years={years} effectiveness={eff} />
           )}
+          {section === "map" && <BridgeMapSection effectiveness={eff} onOpenBridge={openBridge} />}
           {section === "planner" && <InvestmentPlannerSection years={years} effectiveness={eff} onSelectBridge={openBridge} />}
           {section === "backtest" && <BacktestSection />}
           {section === "assistant" && <AssistantPanel />}
