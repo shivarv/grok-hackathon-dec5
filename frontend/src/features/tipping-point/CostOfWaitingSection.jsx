@@ -44,7 +44,7 @@ export default function CostOfWaitingSection({ bridges, bridgeId, onSelectBridge
         <CardHeader title="What-if controls" />
         <CardBody className="flex flex-col gap-5">
           <Select label="Bridge" options={[{ value: "", label: "Select a bridge…" }, ...options]} value={bridgeId || ""} onChange={onSelectBridge} />
-          <Slider label="Prediction horizon" value={localYears} onChange={setLocalYears} min={1} max={10} format={(v) => `${v} yrs`} />
+          <Slider label="Prediction horizon" value={localYears} onChange={setLocalYears} min={1} max={10} format={(v) => `${v} ${v === 1 ? "yr" : "yrs"}`} />
           <Slider label="Preventive effectiveness (E)" value={localEff} onChange={setLocalEff} min={0} max={1} step={0.05} format={(v) => pct(v)} hint="Assumption: share of rehab risk avoided by acting now." />
           <label className="flex items-center gap-2 text-sm">
             <Checkbox checked={useElementData} onChange={(e) => setUseElementData(e.target.checked)} />
