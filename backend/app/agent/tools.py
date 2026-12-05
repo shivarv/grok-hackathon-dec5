@@ -1,8 +1,8 @@
 """Tool registry and dispatcher for the bridge agent.
 
 Used by Grok's native tool calling (``get_grok_tools()`` gives the
-OpenAI-compatible schemas) and by the future rule-based agent (both call
-``dispatch(name, arguments)``).
+OpenAI-compatible schemas) and by the rule-based agent in ``app.agent.agent``
+(both call ``dispatch(name, arguments)``).
 
 Tools the model may call (LLM-facing):
     search_bridges, get_bridge_history, predict_risk, get_backtest_summary,
@@ -11,9 +11,11 @@ Tools the model may call (LLM-facing):
 Internal-only functions (never in the schemas, rejected by the dispatcher):
     estimate_cost, optimize_budget, predict_all_bridges
 They take or return risk probabilities and dollar figures, which the model must
-never supply. ``plan_portfolio`` calls them inside Python: it gets the risk
-probabilities from the prediction module, prices each bridge with the financial
-module and passes the result to the optimizer.
+never supply. ``plan_portfolio`` runs them inside Python through the dashboard's
+own pipeline: ``app.tipping_point.portfolio.candidates()`` (prediction module ->
+``app.tipping_point.financial.estimate_cost``, mandatory-review flags) and then
+``app.tipping_point.optimizer.optimize_budget``. That is exactly what
+``POST /tp/optimize`` runs, so the agent's numbers equal the dashboard's.
 
 Every call returns the same envelope::
 
@@ -23,16 +25,21 @@ Every call returns the same envelope::
      "is_mock": bool, "warnings": [str, ...]}
 
 Analytics functions are imported lazily from teammates' modules
-(``ANALYTICS_MODULES``). A module that does not exist yet gives an
-``unavailable`` envelope: nothing is estimated or made up in its place. Mock
+(``ANALYTICS_MODULES``). The prediction module is the one named by the
+``PREDICTION_MODULE`` setting, loaded through ``integrations.prediction()`` like
+the dashboard does; its default is the labeled mock, so results are labeled
+mock until ``PREDICTION_MODULE=prediction_engine`` is set. A module that cannot
+be imported gives an ``unavailable`` envelope: nothing is estimated or made up
+in its place. Mock
 functions can only be supplied explicitly through
 ``ToolDispatcher(mock_dependencies=...)``, and every result they produce is
 labeled ``source="mock"`` and ``is_mock=True``. A real module that sets
 ``IS_MOCK = True`` is labeled the same way.
 
 Bridge lookup and rating history are read here, straight from the official
-CSV files with the csv module, so every value stays a string until it is
-converted on purpose and IDs keep any leading zeros.
+CSV files in the ``BRIDGE_DATA_DIR`` setting (``bridge_data_dir``) with the csv
+module, so every value stays a string until it is converted on purpose and IDs
+keep any leading zeros.
 """
 
 from __future__ import annotations
@@ -46,24 +53,30 @@ import threading
 from pathlib import Path
 from typing import Any, Callable
 
-from app.agent.evidence import DEFAULT_DATA_DIR
+from app.agent.evidence import configured_data_dir
 from app.agent.evidence import retrieve_evidence as _real_retrieve_evidence
 
 # ---- constants -------------------------------------------------------------
 
+# Stands for "the module named by the PREDICTION_MODULE setting", loaded through
+# app.tipping_point.integrations.prediction() so the agent and the dashboard use
+# the same prediction module.
+PREDICTION_FROM_SETTINGS = "<PREDICTION_MODULE setting>"
+
 # The single place teammates' module paths are defined. Override per dispatcher
 # with ToolDispatcher(analytics_modules={"prediction": "..."}).
+# The financial engine (app.tipping_point.financial) is reached through
+# portfolio.candidates(), which prices every bridge with its estimate_cost().
 ANALYTICS_MODULES: dict[str, str] = {
-    "prediction": "app.analytics.prediction",
-    "financial": "app.analytics.financial",
-    "optimizer": "app.analytics.optimizer",
+    "prediction": PREDICTION_FROM_SETTINGS,
+    "portfolio": "app.tipping_point.portfolio",
+    "optimizer": "app.tipping_point.optimizer",
 }
-# Which module (key of ANALYTICS_MODULES) each agreed function is imported from.
+# Which module (key of ANALYTICS_MODULES) each function is imported from.
 ANALYTICS_FUNCTIONS: dict[str, str] = {
     "predict_risk": "prediction",
-    "predict_all_bridges": "prediction",
     "run_backtest": "prediction",
-    "estimate_cost": "financial",
+    "candidates": "portfolio",  # prediction -> financial -> mandatory flags, as the dashboard builds them
     "optimize_budget": "optimizer",
 }
 INJECTABLE = frozenset(ANALYTICS_FUNCTIONS) | {"retrieve_evidence"}
@@ -86,7 +99,6 @@ MAX_BUDGET = 10_000_000_000  # $10B: well above any district budget; guards agai
 MAX_HORIZON_YEARS = 20
 CONDITIONS = {"Good": "G", "Fair": "F", "Poor": "P"}
 CONDITION_NAMES = {v: k for k, v in CONDITIONS.items()}
-SCOUR_CRITICAL_CODES = {"0", "1", "2", "3"}  # NBI Item 113: 3 or lower is scour critical
 LABEL_ORDER = ("PUBLIC", "DERIVED", "SIMULATED")
 LIST_LIMIT = 10  # list items kept in a compacted analytics result
 SELECTED_LIMIT = 25  # funded bridges listed by plan_portfolio
@@ -247,8 +259,8 @@ def get_grok_tools() -> list[dict]:
 class BridgeDataset:
     """The 200 bridges and their rating history, read lazily from the official CSVs."""
 
-    def __init__(self, data_dir: Path | str = DEFAULT_DATA_DIR):
-        self.data_dir = Path(data_dir)
+    def __init__(self, data_dir: Path | str | None = None):
+        self.data_dir = Path(data_dir) if data_dir is not None else configured_data_dir()
         self._lock = threading.Lock()
         self._bridges: dict[str, dict[str, str]] | None = None
         self._history: dict[str, list[dict[str, str]]] | None = None
@@ -525,7 +537,7 @@ class ToolDispatcher:
     def __init__(
         self,
         *,
-        data_dir: Path | str = DEFAULT_DATA_DIR,
+        data_dir: Path | str | None = None,
         mock_dependencies: dict[str, Callable] | None = None,
         analytics_modules: dict[str, str] | None = None,
     ):
@@ -541,7 +553,8 @@ class ToolDispatcher:
             raise ValueError(f"Unknown analytics module key(s) {unknown_modules}; expected {sorted(ANALYTICS_MODULES)}.")
         self._mocks = mocks
         self._modules = {**ANALYTICS_MODULES, **(analytics_modules or {})}
-        self.dataset = BridgeDataset(data_dir) if Path(data_dir) != DEFAULT_DATA_DIR else _dataset()
+        # None: the BRIDGE_DATA_DIR setting, through the shared (cached) dataset.
+        self.dataset = BridgeDataset(data_dir) if data_dir is not None else _dataset()
         self._handlers: dict[str, Callable[[dict], dict]] = {
             "search_bridges": self._search_bridges,
             "get_bridge_history": self._get_bridge_history,
@@ -606,7 +619,13 @@ class ToolDispatcher:
             return _Dependency(_real_retrieve_evidence, is_mock=False, origin="app.agent.evidence")
         path = self._modules[ANALYTICS_FUNCTIONS[name]]
         try:
-            module = importlib.import_module(path)
+            if path == PREDICTION_FROM_SETTINGS:
+                from app.tipping_point import integrations
+
+                module = integrations.prediction()
+                path = module.__name__
+            else:
+                module = importlib.import_module(path)
         except ModuleNotFoundError as exc:
             if exc.name and (path == exc.name or path.startswith(exc.name + ".")):
                 raise _Unavailable(f"{name} is unavailable: module {path} does not exist yet.") from None
@@ -725,16 +744,22 @@ class ToolDispatcher:
         if not isinstance(result, dict):
             raise TypeError(f"run_backtest returned {type(result).__name__}, expected dict")
         # Summary metrics only: scalars and small tables of scalars; per-bridge lists are dropped.
+        # A table that also holds lists (e.g. model_metrics with its calibration bins) keeps its scalar parts.
+        def _scalar_table(v: Any) -> bool:
+            return _is_scalar(v) or (isinstance(v, dict) and all(_is_scalar(x) for x in v.values()))
+
         summary, dropped = {}, []
         for key, value in result.items():
             if key in ("warnings", "data_labels"):
                 continue
             if _is_scalar(value):
                 summary[key] = value
-            elif isinstance(value, dict) and all(
-                _is_scalar(v) or (isinstance(v, dict) and all(_is_scalar(x) for x in v.values())) for v in value.values()
-            ):
-                summary[key] = value
+            elif isinstance(value, dict):
+                kept = {k: v for k, v in value.items() if _scalar_table(v)}
+                if kept:
+                    summary[key] = kept
+                if len(kept) < len(value):
+                    dropped.append(key if not kept else f"{key} (lists inside it)")
             elif isinstance(value, (list, tuple)) and all(isinstance(v, str) for v in value):
                 summary[key] = list(value)[:LIST_LIMIT]
             else:
@@ -753,100 +778,47 @@ class ToolDispatcher:
         )
 
     def _plan_portfolio(self, args: dict) -> dict:
+        """The dashboard's pipeline, unchanged: portfolio.candidates() then optimize_budget().
+
+        Identical to POST /tp/optimize for the same budget, years and effectiveness.
+        """
         budget, years, effectiveness = float(args["budget"]), args["years"], float(args["effectiveness"])
-        # Resolve all three first: no partial plan if any module is missing.
+        # Resolve both first: no partial plan if either module is missing.
         missing, deps = [], {}
-        for name in ("predict_all_bridges", "estimate_cost", "optimize_budget"):
+        for name in ("candidates", "optimize_budget"):
             try:
                 deps[name] = self._resolve(name)
             except _Unavailable as exc:
                 missing.append(str(exc))
         if missing:
-            raise _Unavailable("plan_portfolio needs the prediction, financial and optimizer modules. " + " ".join(missing))
+            raise _Unavailable("plan_portfolio needs the portfolio and optimizer modules. " + " ".join(missing))
 
-        bridges = self.dataset.bridges()
-        warnings: list[str] = []
-        labels: list[str] = ["DERIVED"]
+        # Risk probabilities, costs and mandatory flags all come from portfolio.candidates().
+        candidates = deps["candidates"].func(years, effectiveness)
+        if not isinstance(candidates, (list, tuple)):
+            raise TypeError(f"candidates returned {type(candidates).__name__}, expected list")
+        candidates = list(candidates)
+        prediction_mock = self._prediction_is_mock() if not deps["candidates"].is_mock else True
+        result_mock = any(self._result_is_mock(c) for c in candidates)
 
-        # 1. Risk probabilities come from the prediction module only.
-        predictions = deps["predict_all_bridges"].func(years=years, as_of_year=LATEST_NBI_YEAR)
-        if not isinstance(predictions, (list, tuple)):
-            raise TypeError(f"predict_all_bridges returned {type(predictions).__name__}, expected list")
-        probs: dict[str, float | None] = {}
-        unknown_ids, bad = 0, 0
-        result_mock = False
-        for p in predictions:
-            if not isinstance(p, dict):
-                bad += 1
-                continue
-            result_mock |= self._result_is_mock(p)
-            bid = str(p.get("bridge_id", "")).strip()
-            if bid not in bridges:
-                unknown_ids += 1
-                continue
-            try:
-                _, probs[bid] = _probability(p)
-            except ValueError:
-                bad += 1
-        if unknown_ids:
-            warnings.append(f"Ignored {unknown_ids} prediction(s) for bridge IDs outside the 200.")
-        if bad:
-            warnings.append(f"Ignored {bad} prediction(s) with a missing or invalid probability.")
-
-        # 2. Costs come from the financial module, using those probabilities.
-        candidates, cost_failures = [], 0
-        for bid, row in bridges.items():
-            p = probs.get(bid)
-            mandatory_reason = None
-            if row.get("BRIDGE_CONDITION") == "P":
-                mandatory_reason = "Poor condition: route to engineering review, not preventive optimization"
-            elif (row.get("SCOUR_CRITICAL_113") or "").strip() in SCOUR_CRITICAL_CODES:
-                mandatory_reason = "Scour critical (NBI Item 113): engineering action required"
-            base = {
-                "bridge_id": bid,
-                "risk_probability": None,
-                "preventive_cost": None,
-                "expected_net_benefit": None,
-            }
-            if p is not None:
-                try:
-                    est = deps["estimate_cost"].func(bid, p, years, effectiveness)
-                    if not isinstance(est, dict):
-                        raise TypeError("estimate_cost did not return a dict")
-                    result_mock |= self._result_is_mock(est)
-                    base = {**base, **est, "bridge_id": bid, "risk_probability": p}
-                except Exception:
-                    cost_failures += 1
-            candidates.append(
-                {
-                    **base,
-                    "town": row.get("TOWN"),
-                    "condition": row.get("BRIDGE_CONDITION"),
-                    "mandatory": mandatory_reason is not None,
-                    "mandatory_reason": mandatory_reason,
-                }
-            )
-        if cost_failures:
-            warnings.append(f"estimate_cost failed for {cost_failures} bridge(s); they are not funded.")
-
-        # 3. Selection comes from the optimizer.
         plan = deps["optimize_budget"].func(candidates, budget)
         if not isinstance(plan, dict):
             raise TypeError(f"optimize_budget returned {type(plan).__name__}, expected dict")
         result_mock |= self._result_is_mock(plan)
-        labels += list(plan.get("data_labels") or [])
-        warnings += [str(w) for w in plan.get("warnings") or []]
 
+        warnings: list[str] = [str(w) for w in plan.get("warnings") or []]
+        labels: list[str] = ["DERIVED", *(plan.get("data_labels") or [])]
         data: dict[str, Any] = {
             "budget": budget,
             "horizon_years": years,
             "assumed_effectiveness": effectiveness,
             "as_of_year": LATEST_NBI_YEAR,
+            "risk_model": self._prediction_name(),
             "pipeline": {
-                "bridges": len(bridges),
-                "with_risk_probability": sum(1 for v in probs.values() if v is not None),
+                "bridges": len(candidates),
+                "with_risk_probability": sum(1 for c in candidates if c.get("risk_probability") is not None),
                 "costed": sum(1 for c in candidates if c.get("preventive_cost") is not None),
-                "mandatory_review": sum(1 for c in candidates if c["mandatory"]),
+                "mandatory_review": sum(1 for c in candidates if c.get("mandatory")),
             },
         }
         for key, value in plan.items():
@@ -861,7 +833,9 @@ class ToolDispatcher:
             else:
                 data[key] = _compact(value, depth=1)
 
-        is_mock = result_mock or any(d.is_mock for d in deps.values())
+        is_mock = result_mock or prediction_mock or any(d.is_mock for d in deps.values())
+        if prediction_mock and not deps["candidates"].is_mock:
+            warnings.append("Risk probabilities come from a MOCK prediction module (PREDICTION_MODULE is not the real model).")
         return _envelope(
             True,
             data,
@@ -870,6 +844,23 @@ class ToolDispatcher:
             is_mock=is_mock,
             warnings=warnings,
         )
+
+    def _prediction_is_mock(self) -> bool:
+        # portfolio.candidates() always uses the PREDICTION_MODULE setting (as the dashboard does).
+        from app.tipping_point import integrations
+
+        try:
+            return integrations.is_mock(integrations.prediction())
+        except Exception:
+            return True  # unknown provenance is never presented as real
+
+    def _prediction_name(self) -> str | None:
+        from app.tipping_point import integrations
+
+        try:
+            return integrations.module_name(integrations.prediction())
+        except Exception:
+            return None
 
 
 _default_dispatcher: ToolDispatcher | None = None

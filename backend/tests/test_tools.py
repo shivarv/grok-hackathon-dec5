@@ -1,9 +1,12 @@
 """Tests for app.agent.tools: schemas, validation, dispatch, dataset tools and portfolio orchestration.
 
-Analytics modules (app.analytics.*) do not exist yet, so:
-* the production dispatcher must answer "unavailable" for them, and
+Analytics come from the team modules: the PREDICTION_MODULE setting (labeled
+mock by default), app.tipping_point.portfolio and app.tipping_point.optimizer.
+* a module that cannot be imported must give "unavailable" (tested by pointing
+  the dispatcher at a module path that does not exist),
 * orchestration is tested with explicitly injected MOCK functions, which must
-  be labeled mock in every result.
+  be labeled mock in every result, and
+* plan_portfolio must return exactly what the dashboard's optimizer returns.
 """
 
 import json
@@ -14,7 +17,9 @@ import pytest
 
 from app.agent import tools
 from app.agent.evidence import DEFAULT_DATA_DIR
-from app.agent.tools import INTERNAL_TOOL_NAMES, LLM_TOOL_NAMES, ToolDispatcher, get_grok_tools
+from app.agent.tools import INJECTABLE, INTERNAL_TOOL_NAMES, LLM_TOOL_NAMES, ToolDispatcher, get_grok_tools
+
+MISSING_MODULE = "app.analytics.does_not_exist"
 
 pytestmark = pytest.mark.skipif(
     not (DEFAULT_DATA_DIR / "DERIVED_bridges.csv").exists(), reason="bridges dataset not in backend/data/bridges"
@@ -208,7 +213,9 @@ def test_unknown_tools(dispatcher, name):
 @pytest.mark.parametrize("name", sorted(INTERNAL_TOOL_NAMES))
 def test_internal_tools_rejected_even_when_named(name):
     # Even with working (mock) functions injected, the model cannot reach them by name.
-    d = ToolDispatcher(mock_dependencies={name: lambda *a, **k: {"is_mock": True}})
+    # (estimate_cost and predict_all_bridges are not injectable any more: portfolio.candidates() calls them.)
+    injected = {name: lambda *a, **k: {"is_mock": True}} if name in INJECTABLE else {}
+    d = ToolDispatcher(mock_dependencies=injected)
     args = {"bridge_id": "B160524FEDOTNBI", "risk_probability": 0.9, "candidates": [], "budget": 1}
     r = _check_envelope(d.dispatch(name, args))
     assert not r["ok"] and r["error"]["code"] == "internal_tool"
@@ -226,11 +233,46 @@ def test_internal_tools_rejected_even_when_named(name):
         ("plan_portfolio", {"budget": 5_000_000}),
     ],
 )
-def test_missing_analytics_modules_are_unavailable(dispatcher, tool, args):
-    r = _check_envelope(dispatcher.dispatch(tool, args))
+def test_missing_analytics_modules_are_unavailable(tool, args):
+    d = ToolDispatcher(analytics_modules={key: MISSING_MODULE for key in tools.ANALYTICS_MODULES})
+    r = _check_envelope(d.dispatch(tool, args))
     assert not r["ok"] and r["source"] == "unavailable" and r["error"]["code"] == "unavailable"
     assert r["data"] is None  # nothing fabricated
     assert "does not exist yet" in r["error"]["message"]
+
+
+def test_analytics_point_at_team_modules():
+    assert tools.ANALYTICS_MODULES["prediction"] == tools.PREDICTION_FROM_SETTINGS
+    assert tools.ANALYTICS_MODULES["portfolio"] == "app.tipping_point.portfolio"
+    assert tools.ANALYTICS_MODULES["optimizer"] == "app.tipping_point.optimizer"
+
+
+def test_prediction_comes_from_the_dashboard_setting(dispatcher):
+    from app.tipping_point import integrations
+
+    model = integrations.prediction()
+    r = _check_envelope(dispatcher.dispatch("predict_risk", {"bridge_id": "A130250FJMUNNBI"}))
+    assert r["ok"]
+    assert r["is_mock"] == integrations.is_mock(model)
+    assert r["source"] == ("mock" if integrations.is_mock(model) else "analytics_module")
+    expected = integrations.probability_of(model.predict_risk("A130250FJMUNNBI", years=5, as_of_year=2025))
+    assert r["data"]["risk_probability"] == expected
+
+
+def test_plan_portfolio_matches_dashboard_optimizer(dispatcher):
+    # Same pipeline as POST /tp/optimize: portfolio.candidates() -> optimize_budget().
+    from app.tipping_point import integrations, portfolio
+    from app.tipping_point.optimizer import optimize_budget
+
+    r = _check_envelope(dispatcher.dispatch("plan_portfolio", {"budget": 2_000_000}))
+    assert r["ok"]
+    expected = optimize_budget(list(portfolio.candidates(5, 0.5)), 2_000_000.0)
+    data = r["data"]
+    assert [b["bridge_id"] for b in data["selected_bridges"]] == [b["bridge_id"] for b in expected["selected_bridges"]]
+    assert data["allocated_budget"] == expected["allocated_budget"]
+    assert data["total_expected_net_benefit"] == expected["total_expected_net_benefit"]
+    assert data["mandatory_bridges_count"] == len(expected["mandatory_bridges"])
+    assert r["is_mock"] == integrations.is_mock(integrations.prediction())
 
 
 def test_module_without_function_is_unavailable(monkeypatch):
@@ -275,35 +317,31 @@ def test_bad_mock_configuration_is_refused():
 
 
 class MockAnalytics:
-    """MOCK prediction, cost and optimizer functions for orchestration tests only.
+    """MOCK prediction, portfolio-candidate and optimizer functions for orchestration tests only.
 
     Values are arbitrary test fixtures, not estimates of anything real.
     """
 
     def __init__(self):
-        self.calls = {"predict_all_bridges": [], "estimate_cost": [], "optimize_budget": []}
+        self.calls = {"candidates": [], "optimize_budget": []}
 
     def predict_risk(self, bridge_id, years=5, as_of_year=2025):
         return {"bridge_id": bridge_id, "risk_probability": 0.25, "horizon_years": years, "as_of_year": as_of_year,
                 "risk_factors": {"age": 60}, "warnings": ["MOCK prediction"]}
 
-    def predict_all_bridges(self, years=5, as_of_year=2025):
-        self.calls["predict_all_bridges"].append((years, as_of_year))
-        preds = [
-            {"bridge_id": "B160524FEDOTNBI", "risk_probability": 0.40},  # Poor: must become mandatory review
-            {"bridge_id": "A130250FJMUNNBI", "probability": 0.30},  # alternative key name
-            {"bridge_id": "B160174WYDOTNBI", "risk_probability": 0.10},
-            {"bridge_id": "C010314DRDOTNBI", "risk_probability": None},  # no probability
-            {"bridge_id": "ZZZ_NOT_A_BRIDGE", "risk_probability": 0.9},  # unknown: ignored
-            {"bridge_id": "S170093G6DOT634", "risk_probability": 3.0},  # invalid: ignored
-        ]
-        return preds
-
-    def estimate_cost(self, bridge_id, risk_probability, years=5, effectiveness=0.5):
-        self.calls["estimate_cost"].append((bridge_id, risk_probability, years, effectiveness))
-        cost = 100_000.0
-        return {"bridge_id": bridge_id, "risk_probability": risk_probability, "preventive_cost": cost,
-                "expected_net_benefit": round(risk_probability * effectiveness * 1_000_000 - cost, 2)}
+    def candidates(self, years=5, effectiveness=0.5):
+        self.calls["candidates"].append((years, effectiveness))
+        return (
+            {"bridge_id": "B160524FEDOTNBI", "risk_probability": None, "preventive_cost": None,
+             "expected_net_benefit": None, "town": "Boston", "condition": "P", "mandatory": True,
+             "mandatory_reason": "Poor condition: route to engineering review, not preventive optimization"},
+            {"bridge_id": "A130250FJMUNNBI", "risk_probability": 0.30, "preventive_cost": 100_000.0,
+             "expected_net_benefit": 50_000.0, "town": "Ashfield", "condition": "F", "mandatory": False,
+             "mandatory_reason": None},
+            {"bridge_id": "B160174WYDOTNBI", "risk_probability": 0.10, "preventive_cost": 100_000.0,
+             "expected_net_benefit": 10_000.0, "town": "Boston", "condition": "F", "mandatory": False,
+             "mandatory_reason": None},
+        )
 
     def optimize_budget(self, candidates, budget):
         self.calls["optimize_budget"].append((candidates, budget))
@@ -320,12 +358,12 @@ class MockAnalytics:
             "budget": budget,
             "allocated_budget": spent,
             "selected_bridges": [{**c, "nested": {"dropped": True}} for c in selected],
-            "mandatory_bridges": [c for c in candidates if c["mandatory"]],
+            "mandatory_bridges": [c for c in candidates if c["mandatory"]] * 12,  # 12 copies: exercises the list limit
             "optimization_method": "MOCK greedy",
         }
 
     def deps(self):
-        return {name: getattr(self, name) for name in ("predict_risk", "predict_all_bridges", "estimate_cost", "optimize_budget")}
+        return {name: getattr(self, name) for name in ("predict_risk", "candidates", "optimize_budget")}
 
 
 def test_plan_portfolio_orchestration_with_injected_mocks():
@@ -335,45 +373,31 @@ def test_plan_portfolio_orchestration_with_injected_mocks():
 
     assert r["ok"] and r["is_mock"] and r["source"] == "mock" and "DERIVED" in r["data_labels"]
 
-    # Python called the prediction module once, with the tool's horizon.
-    assert mock.calls["predict_all_bridges"] == [(7, 2025)]
-    # Costs were computed only from the module's own probabilities, with the tool's years/effectiveness.
-    priced = {c[0]: c[1:] for c in mock.calls["estimate_cost"]}
-    assert priced == {
-        "B160524FEDOTNBI": (0.40, 7, 0.6),
-        "A130250FJMUNNBI": (0.30, 7, 0.6),
-        "B160174WYDOTNBI": (0.10, 7, 0.6),
-    }
-    # The optimizer got all 200 bridges, the budget, and mandatory flags from the official dataset.
+    # Python built the candidates once, with the tool's horizon and effectiveness.
+    assert mock.calls["candidates"] == [(7, 0.6)]
+    # The optimizer got exactly those candidates and the budget.
     (candidates, budget), = mock.calls["optimize_budget"]
-    assert budget == 150_000.0 and len(candidates) == 200
-    by_id = {c["bridge_id"]: c for c in candidates}
-    assert by_id["B160524FEDOTNBI"]["mandatory"] is True  # Poor in DERIVED_bridges.csv
-    assert by_id["S170093G6DOT634"]["risk_probability"] is None  # invalid probability not passed on
-    assert by_id["C010314DRDOTNBI"]["preventive_cost"] is None
+    assert budget == 150_000.0 and [c["bridge_id"] for c in candidates] == [
+        "B160524FEDOTNBI", "A130250FJMUNNBI", "B160174WYDOTNBI"]
 
     data = r["data"]
-    assert data["pipeline"]["with_risk_probability"] == 3
-    assert data["pipeline"]["costed"] == 3
-    # Budget 150k fits one 100k project; A13025 (p=0.30) beats B16017 (p=0.10); B16052 is Poor -> review.
+    assert data["pipeline"] == {"bridges": 3, "with_risk_probability": 2, "costed": 2, "mandatory_review": 1}
+    # Budget 150k fits one 100k project; A13025 (higher benefit) wins; B16052 is Poor -> review.
     assert data["selected_bridges_count"] == 1
     assert data["selected_bridges"][0]["bridge_id"] == "A130250FJMUNNBI"
     assert "nested" not in data["selected_bridges"][0]  # compact: scalars only
-    # All Poor / scour-critical bridges go to review; the compact list shows at most 10 of them.
-    assert data["mandatory_bridges_count"] == data["pipeline"]["mandatory_review"] >= 39
-    assert len(data["mandatory_bridges"]) == 10
+    assert data["mandatory_bridges_count"] == 12 and len(data["mandatory_bridges"]) == 10
     assert any("mandatory_bridges: showing 10" in w for w in r["warnings"])
-    assert any("outside the 200" in w for w in r["warnings"])
-    assert any("invalid probability" in w for w in r["warnings"])
 
 
 def test_plan_portfolio_is_unavailable_if_any_module_missing():
     mock = MockAnalytics()
     deps = mock.deps()
-    del deps["optimize_budget"]  # optimizer module still missing
-    r = ToolDispatcher(mock_dependencies=deps).dispatch("plan_portfolio", {"budget": 1_000_000})
+    del deps["optimize_budget"]  # optimizer module missing
+    d = ToolDispatcher(mock_dependencies=deps, analytics_modules={"optimizer": MISSING_MODULE})
+    r = d.dispatch("plan_portfolio", {"budget": 1_000_000})
     assert not r["ok"] and r["error"]["code"] == "unavailable" and "optimize_budget" in r["error"]["message"]
-    assert mock.calls["predict_all_bridges"] == []  # nothing ran: no partial plan
+    assert mock.calls["candidates"] == []  # nothing ran: no partial plan
 
 
 def test_predict_risk_and_backtest_with_injected_mocks():

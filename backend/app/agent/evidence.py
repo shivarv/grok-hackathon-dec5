@@ -4,6 +4,8 @@ Public entry point: ``retrieve_evidence(bridge_id, query=None, max_results=5)``.
 
 How it works
 ------------
+* The data folder is the ``bridge_data_dir`` setting (env ``BRIDGE_DATA_DIR``,
+  default ``backend/data/bridges``), the same folder the dashboard reads.
 * Valid bridge IDs are the 200 ``STRUCTURE_NUMBER_008`` values in
   ``DERIVED_bridges.csv`` (read as strings, never as numbers).
 * Inspection PDFs are read from three folders only:
@@ -468,6 +470,19 @@ def _snippet(text: str, terms: list[str], default: bool = False) -> str:
     return ("…" if start > 0 else "") + text[start:end].strip() + ("…" if end < len(text) else "")
 
 
+def configured_data_dir() -> Path:
+    """The ``bridge_data_dir`` setting (env ``BRIDGE_DATA_DIR``), the folder the dashboard reads too.
+
+    Falls back to ``DEFAULT_DATA_DIR`` (the setting's own default) if the settings cannot be loaded.
+    """
+    try:
+        from app.core.config import get_settings
+
+        return Path(get_settings().bridge_data_dir)
+    except Exception:
+        return DEFAULT_DATA_DIR
+
+
 _default_index: EvidenceIndex | None = None
 _default_lock = threading.Lock()
 
@@ -476,7 +491,7 @@ def get_index() -> EvidenceIndex:
     global _default_index
     with _default_lock:
         if _default_index is None:
-            _default_index = EvidenceIndex()
+            _default_index = EvidenceIndex(data_dir=configured_data_dir())
         return _default_index
 
 

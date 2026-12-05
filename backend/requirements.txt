@@ -7,3 +7,7 @@ pydantic-settings==2.6.1
 pandas==2.2.3
 numpy==2.1.3
 scipy==1.14.1
+# Agent (app/agent): inspection-PDF text extraction, xAI Grok client, .env loading
+pymupdf==2.2
+openai==3.65.0
+python-dotenv==1.2.4
